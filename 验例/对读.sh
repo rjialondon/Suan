@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# 只对文字与行号，不用香炉，不参与计算。无参数时对读全部题表。
+set -eu
+base=$(cd "$(dirname "$0")" && pwd)
+if [ "$#" -eq 0 ]; then set -- "$base"/*.tsv; fi
+awk -F '\t' '
+function fail(why) {
+    printf "%s 第 %d 行 %s %s\n", FILENAME, FNR, $1, why > "/dev/stderr"
+    bad=1
+}
+function excerpt(span,    r,k,s) {
+    if (span !~ /^[0-9]+-[0-9]+$/) return ""
+    split(span,r,"-")
+    if (r[1]+0<1 || r[1]+0>r[2]+0 || r[2]+0>last) return ""
+    for(k=r[1]+0;k<=r[2]+0;k++) s=s book[k]
+    return s
+}
+NR==FNR {book[FNR]=$0; last=FNR; next}
+FNR==1 {
+    for (key in col) delete col[key]
+    width=NF
+    for(i=1;i<=NF;i++) {
+        if ($i in col) fail("列名重复")
+        col[$i]=i
+    }
+    ask=col["九章原问"] ? col["九章原问"] : col["原问"]
+    ans=col["九章原答"] ? col["九章原答"] : col["原答"]
+    where=col["九章问答行"]
+    note=col["注中所求"]
+    lines=col["九章术注行"]
+    if ($1!="题号" || !ans || (!(ask && where) && !(note && lines))) fail("请核题表列名")
+    next
+}
+{
+    if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
+    if (ask && where) {
+        text=excerpt($where)
+        # 圆田、环田问中及方田答后的括注另读。只去成对的单层圆括注。
+        gsub(/\([^()]*\)/,"",text)
+        if (!$ask || (text!=($ask "荅曰" $ans) && text!=($ask "答曰" $ans))) {
+            fail("九章 " $where " 原问或原答不合"); next
+        }
+        questions++
+    } else if (note && lines) {
+        text=excerpt($lines)
+        # 割圆两积在夹注中。相邻两行的括号去掉后，积辞与所求须前后相接。
+        gsub(/[()]/,"",text)
+        if (!$note || !index(text,"得羃" $ans "卽" $note "也")) {
+            fail("九章 " $lines " 注积或所求不合"); next
+        }
+        notes++
+    }
+}
+END {
+    if (bad || !(questions+notes)) exit 1
+    printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
+}
+' "$base/../文本底稿/九章算术.md" "$@"
