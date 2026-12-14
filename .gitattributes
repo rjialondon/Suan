@@ -1,0 +1,8 @@
+* text=auto
+*.dao text eol=lf
+*.sh text eol=lf
+# 行尾制表符代表末栏留空
+*.tsv text eol=lf whitespace=-blank-at-eol
+*.应 text eol=lf
+# 逐字节保留署名、异文与原有行尾
+文本底稿/** -text whitespace=-blank-at-eof
