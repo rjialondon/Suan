@@ -56,21 +56,49 @@ check() {
     [ "$count" -gt 0 ] || die "空验卷 $expected"
     if [ "$group" = 验 ]; then
         [ -f "../验例/$name.tsv" ] || die "缺题表 $name"
-        # 按题号与答案栏核原答，只拼字，不计算也不生成 .应。
+        # 核对三制是否立在术篇中，只认头注，不接受后文出现同名词。
+        awk '
+          BEGIN {split("原制 算制 还制", names, " ")}
+          NR>=10 && NR<=12 {
+            prefix="# " names[NR-9] "："
+            if (index($0,prefix)!=1) exit 1
+            $0=substr($0,length(prefix)+1)
+            if ($0 !~ /[^[:space:]]/ || $0 ~ /待校/) exit 1
+          }
+          END {if (NR<12) exit 1}
+        ' "术/$name.dao" || die "$name 须在样后依次写原制、算制、还制。"
+
+        # 只拼接题表已有的各栏。折升、计算和还制均由道码完成。
         awk -F '\t' '
-          NR == 1 {
+          NR==1 {
+            width=NF
             for (i=1;i<=NF;i++) {
+              if (col[$i]) exit 1
+              col[$i]=i
               if ($i ~ /^答.*子$/) num=i
               if ($i ~ /^答.*母$/) den=i
             }
-            if (!num || !den || $1!="题号") exit 1
+            a=col["原制"]; b=col["算制"]; c=col["还制"]
+            book=col["原答"] ? col["原答"] : col["九章原答"]
+            other=col["对读原答"] ? col["对读原答"] : col["孙子原答"]
+            inNum=col["入升子"]; inDen=col["入升母"]
+            if ($1!="题号" || !num || !den || !a || !b || !c || !book) exit 1
+            if ((inNum==0)!=(inDen==0)) exit 1
             next
           }
-          { if (!$1 || seen[$1]++) exit 1
-            print $1 " " $num "/" $den }
+          {
+            if (NF!=width || !$1 || seen[$1]++) exit 1
+            if ($a !~ /[^[:space:]]/ || $b !~ /[^[:space:]]/ || $c !~ /[^[:space:]]/) exit 1
+            if ($a $b $c ~ /待校/ || $book=="") exit 1
+            line=$1 " " $num "/" $den
+            if (inNum) line=line " 入" $inNum "/" $inDen "升"
+            line=line " " $book
+            if (other && $other!="") line=line " " $other
+            print line
+          }
           END { print "rc0" }
-        ' "../验例/$name.tsv" >"$work/书答" || die "$name 题表列名或题号异常"
-        cmp -s "$expected" "$work/书答" || die "$name 题表与应答不合，请核对题号、子母及题数。"
+        ' "../验例/$name.tsv" >"$work/书答" || die "$name 请查题表列名、题号和三制。待校项须单列。"
+        cmp -s "$expected" "$work/书答" || die "$name 题表与应答不合，请核对题号、子母、入量和原答。"
     fi
     rc=0
     "$lu" "$src" >"$work/实得" 2>&1 || rc=$?
