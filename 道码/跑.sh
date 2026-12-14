@@ -75,6 +75,11 @@ check() {
             for (i=1;i<=NF;i++) {
               if (col[$i]) exit 1
               col[$i]=i
+              # 同题另有注答或中间量时，按题表列序逐字比对。
+              if (index($i,"并验·")==1) {
+                label[i]=substr($i,length("并验·")+1)
+                if (label[i]=="") exit 1
+              }
               if ($i ~ /^答.*子$/) num=i
               if ($i ~ /^答.*母$/) den=i
             }
@@ -94,6 +99,10 @@ check() {
             if (inNum) line=line " 入" $inNum "/" $inDen "升"
             line=line " " $book
             if (other && $other!="") line=line " " $other
+            for (i=1;i<=width;i++) if (i in label) {
+              if ($i !~ /[^[:space:]]/ || $i ~ /待校/) exit 1
+              line=line " " label[i] "=" $i
+            }
             print line
           }
           END { print "rc0" }
