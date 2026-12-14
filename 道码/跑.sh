@@ -36,6 +36,53 @@ else
 fi
 [ -f "$lu" ] && [ -x "$lu" ] || die "香炉不可执行 $lu"
 cd "$base"
+
+# 公开术篇与验卷都只走普通卷可用的口。正常题不一定经过拒绝分支。
+awk '/^[[:space:]]*#/ {next}
+     /【雷火丰卦】[[:space:]]+鸣停([[:space:]]|$)/ {
+         print FILENAME ":" FNR " 仍在调用库私口鸣停"; bad=1
+     }
+     END {if (bad) exit 1}' 术/*.dao 验/*.dao 自验/*.dao 验用/*.dao 停验/*.dao >&2 ||
+    die '请按格式中的「先鸣后讼」修订。'
+
+if [ "${1:-}" = --停验 ]; then
+    [ "$#" -eq 1 ] || die '停验覆盖各术，请单独运行 bash 道码/跑.sh --停验。'
+    for name in 直停 接险; do
+        src="停验/$name.dao"
+        expected="停验/$name.应"
+        [ -f "$src" ] && [ -f "$expected" ] || die "缺停验卷或应答 $name"
+        printf '验  %s\n' "$src"
+        rc=0
+        "$lu" "$src" >"$work/出" 2>"$work/鸣" || rc=$?
+        if [ "$name" = 直停 ]; then
+            # 不能把找不到函数、语法错、退出码恰为 1 算作守住了条件。
+            if [ "$rc" -ne 1 ] || [ -s "$work/出" ] ||
+               ! grep -Fq '断不立：「所有率子」当不等于 0，实为 0' "$work/鸣"; then
+                cat "$work/出" "$work/鸣" >&2
+                exit 1
+            fi
+            head -n 1 "$work/鸣" >"$work/实得"
+        else
+            # 每条原定鸣讯须在标准错误中出现一次，化块逐次输出讼败，最后另有一行正常实得。
+            count=$(awk 'END {print NR-2}' "$expected")
+            if [ "$rc" -ne 0 ] || ! awk -v n="$count" '
+                NR<=n && !/^讼败：/ {bad=1}
+                END {if (bad || n<1 || NR!=n+1) exit 1}
+            ' "$work/出"; then
+                cat "$work/出" "$work/鸣" >&2
+                exit 1
+            fi
+            cat "$work/鸣" >"$work/实得"
+            tail -n 1 "$work/出" >>"$work/实得"
+        fi
+        printf 'rc%s\n' "$rc" >>"$work/实得"
+        diff -u "$expected" "$work/实得" || exit 1
+        printf '过  %s\n' "$src"
+    done
+    printf '直停 1 次，接险 %s 次，接后复算相合\n' "$count"
+    exit 0
+fi
+
 if [ "$#" -eq 0 ]; then
     for path in 术/*.dao; do
         [ -f "$path" ] || die '未找到术篇。'
