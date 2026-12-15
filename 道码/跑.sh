@@ -168,6 +168,27 @@ check() {
         failed=$((failed + 1))
     fi
 }
+if [ "${1:-}" = --待校 ]; then
+    [ "$#" -eq 1 ] || die '待校单独运行，不与术名合用。'
+    bash ../验例/对读.sh
+    # 先比完整输出，再摘报这四条的实算行。不可只检查某一行的字样。
+    check 自验 衰分术
+    [ "$failed" -eq 0 ] || exit 1
+    grep '^北乡 ' "$work/实得"
+    grep '^实得比底稿北乡 ' "$work/实得"
+    check 自验 刍童术
+    [ "$failed" -eq 0 ] || exit 1
+    grep '^童01依术 ' "$work/实得"
+    grep '^童01底稿 ' "$work/实得"
+    grep '^童01所差 ' "$work/实得"
+    check 验用 句股异数
+    [ "$failed" -eq 0 ] || exit 1
+    printf '以下各行依次为术数、底稿数、两者之差、代回的幂差。\n'
+    grep '^方版 ' "$work/实得"
+    grep '^系索 ' "$work/实得"
+    printf '四条差异复现，仍列待校。\n'
+    exit 0
+fi
 for name in "$@"; do
     case "$name" in ''|*/*|.|..) die '请给术名，例如 今有术。' ;; esac
     [ -f "术/$name.dao" ] || die "缺术篇 $name"
