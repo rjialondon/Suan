@@ -53,7 +53,7 @@ function mark(span,   r,k,n,v) {
     v=volume[r[1]+0]
     if (v<1 || v>9 || v!=volume[r[2]+0]) fail("原问须落在正文同一卷")
     counted[v]++
-    if (v==6 || v==7 || v==8) {
+    if (v==6 || v==7 || v==8 || v==9) {
         for (k=r[1]+0;k<=r[2]+0;k++) if (answerline(k)) {
             if (k in entryat) fail("重复收录第 " k " 行")
             entryat[k]=FILENAME
@@ -88,17 +88,23 @@ function checkvolume(   k,starts,answers) {
     if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
 # 已算部分必须挂上题表。待算部分也要有问、答的正确位置。
-function checkindex(ch,first,endline,total,done,file,   k,m,a,line,row,n,entry,href,qpos,apos) {
+# 卷九先有第九问。跳着收题时用逗号隔开的已收问次，仍逐问核正次序。
+function checkindex(ch,first,endline,total,done,file,slots,   k,m,a,line,row,n,entry,href,qpos,apos,required) {
     for(k=first;k<=endline;k++) {
-        if (book[k] ~ /^今有/) qpos[++m]=k
+        if (ch=="卷九" && k==3212) {
+            if (book[k] ~ /^有木去人/) qpos[++m]=k
+        } else if (ch=="卷九" && k==3220) {
+            if (book[k] ~ /^有山居木西/) qpos[++m]=k
+        } else if (book[k] ~ /^今有/) qpos[++m]=k
         if (answerline(k)) apos[++a]=k
     }
     while ((getline line < file)>0) {
         if (line !~ /^[|] [0-9]+ [|]/) continue
         split(line,row,/[|]/)
         k=apos[++n]
-        entry="待算"
-        if (n<=done) {
+        entry=(ch=="卷九" && (n==4 || n==7)) ? "待校" : "待算"
+        required=(slots=="" ? (n<=done) : index("," slots ",", "," n ","))
+        if (required) {
             if (!(k in entryat) || startat[k]!=qpos[n]) {
                 print ch "全表对读 缺第 " n " 问或问首有误，答首 " k > "/dev/stderr"
                 bad=1
@@ -108,7 +114,7 @@ function checkindex(ch,first,endline,total,done,file,   k,m,a,line,row,n,entry,h
         }
         href="](../文本底稿/九章算术.md#L" qpos[n] ") "
         if (row[2]!=" " n " " || !index(row[3],href) || row[4]!=" " k " " ||
-            row[5]!=" " entry " " || (n>done && k in entryat)) {
+            row[5]!=" " entry " " || (!required && k in entryat)) {
             print ch "全表对读 请核第 " n " 问，答首 " k "，应列 " entry > "/dev/stderr"
             bad=1
         }
@@ -232,6 +238,7 @@ END {
         checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
         checkindex("卷七",2224,2478,20,20,base "/盈不足问次.md")
         checkindex("卷八",2537,2845,18,18,base "/方程问次.md")
+        checkindex("卷九",3003,3257,24,1,base "/句股问次.md","9")
     }
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
