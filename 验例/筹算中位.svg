@@ -1,0 +1,163 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1240' height='780' viewBox='0 0 1240 780' role='img' aria-labelledby='题 说'>
+<title id='题'>四笔入中，三笔扣尽</title>
+<desc id='说'>每行记录一步后的中位。左侧从六千四百起逐笔相加，得六千五百六十一。右侧先试千位，再逐笔减去六千三百、一百八十和八十一，得商七百二十九，余零。</desc>
+<rect width='1240' height='780' fill='#f8f5eb'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif' fill='#213c38'>
+<text x='48' y='72' font-size='40' font-weight='600'>四笔入中，三笔扣尽</text>
+<text x='1190' y='69' text-anchor='end' font-size='21'>孫子算經　卷上　·　第 126–142 行</text>
+<path d='M48 103H1192 M620 138V674 M48 698H1192' stroke='#b4b7a6'/>
+<text x='48' y='160' fill='#14675b' font-weight='600' font-size='28'>乘　81 × 81</text>
+<text x='641' y='160' fill='#a1482f' font-weight='600' font-size='28'>除　6561 ÷ 9</text>
+<g transform='translate(44 0)'>
+<text x='75' y='211' font-size='20' text-anchor='middle' fill='#14675b'>所入</text>
+<text x='182' y='211' font-size='20' text-anchor='middle' fill='#14675b'>千</text>
+<text x='254' y='211' font-size='20' text-anchor='middle' fill='#14675b'>百</text>
+<text x='326' y='211' font-size='20' text-anchor='middle' fill='#14675b'>十</text>
+<text x='398' y='211' font-size='20' text-anchor='middle' fill='#14675b'>个</text>
+<text x='502' y='211' font-size='20' text-anchor='middle' fill='#14675b'>中位</text>
+<rect x='146' y='231' width='288' height='360' rx='4' fill='#fefdf7'/>
+<path d='M0 231H556 M0 321H556 M0 411H556 M0 501H556 M0 591H556 M146 231V591 M218 231V591 M290 231V591 M362 231V591 M434 231V591' stroke='#c6c7b8' fill='none'/>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#14675b' transform='translate(254 276) rotate(0)'>
+<path d='M-15 -19V19'/>
+<path d='M-5 -19V19'/>
+<path d='M5 -19V19'/>
+<path d='M15 -19V19'/>
+</g>
+<g stroke='#14675b' transform='translate(182 276) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+</g>
+<text x='75' y='285' font-size='28' text-anchor='middle' fill='#14675b'>6400</text>
+<text x='502' y='285' font-size='28' text-anchor='middle' fill='#14675b'>6400</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#14675b' transform='translate(326 366) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M-10 -8V19'/>
+<path d='M0 -8V19'/>
+<path d='M10 -8V19'/>
+</g>
+<g stroke='#14675b' transform='translate(254 366) rotate(0)'>
+<path d='M-15 -19V19'/>
+<path d='M-5 -19V19'/>
+<path d='M5 -19V19'/>
+<path d='M15 -19V19'/>
+</g>
+<g stroke='#14675b' transform='translate(182 366) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+</g>
+<text x='75' y='375' font-size='28' text-anchor='middle' fill='#14675b'>80</text>
+<text x='502' y='375' font-size='28' text-anchor='middle' fill='#14675b'>6480</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#14675b' transform='translate(326 456) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+<g stroke='#14675b' transform='translate(254 456) rotate(0)'>
+<path d='M-20 -19V19'/>
+<path d='M-10 -19V19'/>
+<path d='M0 -19V19'/>
+<path d='M10 -19V19'/>
+<path d='M20 -19V19'/>
+</g>
+<g stroke='#14675b' transform='translate(182 456) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+</g>
+<text x='75' y='465' font-size='28' text-anchor='middle' fill='#14675b'>80</text>
+<text x='502' y='465' font-size='28' text-anchor='middle' fill='#14675b'>6560</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#14675b' transform='translate(398 546) rotate(0)'>
+<path d='M0 -19V19'/>
+</g>
+<g stroke='#14675b' transform='translate(326 546) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+<g stroke='#14675b' transform='translate(254 546) rotate(0)'>
+<path d='M-20 -19V19'/>
+<path d='M-10 -19V19'/>
+<path d='M0 -19V19'/>
+<path d='M10 -19V19'/>
+<path d='M20 -19V19'/>
+</g>
+<g stroke='#14675b' transform='translate(182 546) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+</g>
+<text x='75' y='555' font-size='28' text-anchor='middle' fill='#14675b'>1</text>
+<text x='502' y='555' font-size='28' text-anchor='middle' fill='#14675b'>6561</text>
+</g>
+<g transform='translate(640 0)'>
+<text x='75' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>所扣</text>
+<text x='182' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>千</text>
+<text x='254' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>百</text>
+<text x='326' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>十</text>
+<text x='398' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>个</text>
+<text x='502' y='211' font-size='20' text-anchor='middle' fill='#a1482f'>中位</text>
+<rect x='146' y='231' width='288' height='360' rx='4' fill='#fefdf7'/>
+<path d='M0 231H556 M0 321H556 M0 411H556 M0 501H556 M0 591H556 M146 231V591 M218 231V591 M290 231V591 M362 231V591 M434 231V591' stroke='#c6c7b8' fill='none'/>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#a1482f' transform='translate(398 276) rotate(0)'>
+<path d='M0 -19V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(326 276) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(254 276) rotate(0)'>
+<path d='M-20 -19V19'/>
+<path d='M-10 -19V19'/>
+<path d='M0 -19V19'/>
+<path d='M10 -19V19'/>
+<path d='M20 -19V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(182 276) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+</g>
+<text x='75' y='285' font-size='22' text-anchor='middle' fill='#a1482f'>试千位</text>
+<text x='502' y='285' font-size='28' text-anchor='middle' fill='#a1482f'>6561</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#a1482f' transform='translate(398 366) rotate(0)'>
+<path d='M0 -19V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(326 366) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M0 -8V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(254 366) rotate(0)'>
+<path d='M-5 -19V19'/>
+<path d='M5 -19V19'/>
+</g>
+</g>
+<text x='75' y='375' font-size='28' text-anchor='middle' fill='#a1482f'>6300</text>
+<text x='502' y='375' font-size='28' text-anchor='middle' fill='#a1482f'>261</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+<g stroke='#a1482f' transform='translate(398 456) rotate(0)'>
+<path d='M0 -19V19'/>
+</g>
+<g stroke='#a1482f' transform='translate(326 456) rotate(90)'>
+<path d='M-19 -18H19'/>
+<path d='M-10 -8V19'/>
+<path d='M0 -8V19'/>
+<path d='M10 -8V19'/>
+</g>
+</g>
+<text x='75' y='465' font-size='28' text-anchor='middle' fill='#a1482f'>180</text>
+<text x='502' y='465' font-size='28' text-anchor='middle' fill='#a1482f'>81</text>
+<g stroke-width='4.5' stroke-linecap='round' fill='none'>
+</g>
+<text x='75' y='555' font-size='28' text-anchor='middle' fill='#a1482f'>81</text>
+<text x='502' y='555' font-size='28' text-anchor='middle' fill='#a1482f'>0</text>
+</g>
+<text x='322' y='647' font-size='26' text-anchor='middle' fill='#14675b'>中位积 6561</text>
+<text x='918' y='647' font-size='26' text-anchor='middle' fill='#a1482f'>上位商 729，中位余 0</text>
+<text x='48' y='744' fill='#5a645b' font-size='20'>每行画一步之后的中位。个位、百位用纵筹，十位、千位横置。格中无筹记零。摆法为示意。</text>
+</g></svg>

@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/筹算*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,33 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --筹算 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --筹算。'
+    bash ../验例/对读.sh ../验例/筹算乘除术.tsv
+    bash ../验例/筹算对读.sh
+    check 验 筹算乘除术
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    for item in 筹算逐位 筹算九九 筹算互核 筹算长积; do
+        printf '验  %s\n' "$item"
+        check 验用 "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$item" in
+            筹算九九) sed -n '6p;11p;18p;42p;55p' "$work/实得";;
+            筹算互核) printf '原生互核（乘、除）／长积（积位、商位、余）／先约还余（商、余位）\n'; sed '$d' "$work/实得";;
+            筹算长积) printf '自拟续算，次、积位数、积、商、余\n'; sed '$d' "$work/实得";;
+            *) sed '$d' "$work/实得";;
+        esac
+    done
+    if ! "$lu" 验用/筹算视图.dao >"$work/筹算.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/筹算中位.svg "$work/筹算.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/筹算中位.svg "$work/筹算.svg" >&2 || :
+        die '筹算中位复图有异。'
+    fi
+    printf '过  验用/筹算视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --递乘 ]; then
