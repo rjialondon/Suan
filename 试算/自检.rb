@@ -39,5 +39,39 @@ module Suan
       end
     end
     puts '过  8 组不合输入，均未起卷'
+    check_machine(lu)
+  end
+
+  def self.check_machine(lu)
+    require_relative '机读'
+    require 'stringio'
+    machine = Machine.new(lu)
+    abort '术篇未列齐。' unless machine.list('约分术')[:items].map { |i| i[:fn] }.sort == %w[约分 等数].sort
+
+    # 首尾各一笔，中间的坏行都只能影响本行。整数越过常用浮点的连续整数范围。
+    lines = [
+      '{"id":"甲","fn":"约分","values":{"分母":2,"分子":"9007199254740993"}}',
+      '{"id":"乙","fn":"约分","values":[17,0]}',
+      '{"fn":"约分","values":[1.5,3]}',
+      '{"fn":"正负","fn":"约分","values":[1,2]}',
+      '{"fn":"约分","values":{"分子":3,"分母":4,"多余":0}}',
+      '{"fn":"合分","values":[["\udc00",2]]}',
+      'x' * 70_000,
+      '{"id":"丙","fn":"合分","mode":"both","values":[[1,2,1,7]]}'
+    ]
+    output = StringIO.new
+    rc = machine.execute(['--jsonl'],StringIO.new(lines.join("\n")),output)
+    rows = output.string.lines.map { |s| JSON.parse(s) }
+    statuses = %w[ok stopped invalid invalid invalid invalid invalid ok]
+    abort '逐行收发有异。' unless rc == 1 && rows.map { |r| r['status'] } == statuses
+    abort '回单有异。' unless rows.map { |r| r['id'] }.compact == %w[甲 乙 丙] &&
+      rows[0].dig('result','base') == %w[9007199254740993 2] && rows[0]['code'].include?('9007199254740993 2') &&
+      !rows[1].key?('result') && rows[1]['output'].include?('母为零') &&
+      rows.last['same'] && rows.last['result'] == {'base'=>%w[9 14], 'alt'=>%w[9 14]}
+
+    first = machine.answer('fn'=>'逐等商余', 'values'=>[35983,437,[10,10]])
+    back = machine.answer('fn'=>'逐等还实', 'values'=>[first.dig(:result,'base'),437,[10,10]])
+    abort '逐等未能还实。' unless first.dig(:result,'base') == %w[82 3 4 42] && back.dig(:result,'base') == '35983'
+    puts '过  机读逐行回单、长整数、坏题续算、同算与逐等还实'
   end
 end

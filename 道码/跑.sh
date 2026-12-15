@@ -3,6 +3,14 @@
 set -eu
 die() { printf '%s\n' "$*" >&2; exit 2; }
 base=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = --试算 ]; then
+    command -v ruby >/dev/null || die '本机需 Ruby 2.6 或更高版本。请参阅 试算/README.md。'
+    # 查术单只读道码源码，未安装香炉也可查。
+    if [ "${2:-}" = --list ]; then
+        shift
+        exec ruby -EUTF-8:UTF-8 "$base/../试算/开门.rb" '' "$@"
+    fi
+fi
 work=$(mktemp -d "${TMPDIR:-/tmp}/suan.XXXXXXXX") || exit 2
 trap 'rm -rf -- "$work"' EXIT
 trap 'exit 2' HUP INT TERM
@@ -39,7 +47,6 @@ cd "$base"
 
 if [ "${1:-}" = --试算 ]; then
     shift
-    command -v ruby >/dev/null || die '本机需 Ruby 2.6 或更高版本。请参阅 试算/README.md。'
     ruby -EUTF-8:UTF-8 "$base/../试算/开门.rb" "$lu" "$@"
     exit 0
 fi

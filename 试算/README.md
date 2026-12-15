@@ -1,6 +1,6 @@
 # 算 · 古算试算台
 
-[回到算](../README.md) · [香炉与运行方法](../道码/README.md) · [术单](术单.tsv)
+[回到算](../README.md) · [香炉与运行方法](../道码/README.md) · [术单](术单.tsv) · [程序调用与批算](机读.md)
 
 ## 先改一个数
 
@@ -38,7 +38,7 @@ bash 道码/跑.sh --试算
 
 ## 运行环境
 
-沿用[跑.sh](../道码/跑.sh)的望天成品包校验或 `XL` 指定的香炉。另需 Ruby 2.6 及以上和 WEBrick。缺 WEBrick 时可运行 `gem install webrick --user-install`。不自动下载香炉或安装依赖。
+沿用[跑.sh](../道码/跑.sh)的望天成品包校验或 `XL` 指定的香炉。另需 Ruby 2.6 及以上。浏览器界面还需要 WEBrick。缺 WEBrick 时可运行 `gem install webrick --user-install`。不自动下载香炉或安装依赖。
 
 ```bash
 # 指定香炉，打印本机地址，自己打开浏览器

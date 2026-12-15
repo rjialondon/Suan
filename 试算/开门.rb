@@ -3,12 +3,16 @@ require_relative '起卷'
 require 'json'
 require 'securerandom'
 lu = ARGV.shift
+if %w[--list --run --jsonl].include?(ARGV.first)
+  require_relative '机读'
+  exit Suan::Machine.new(lu).execute(ARGV)
+end
 if ARGV == ['--自检']
   require_relative '自检'
   Suan.check(lu)
   exit
 end
-abort '用法：./试算.command [--不打开 | --自检]' unless ARGV.empty? || ARGV == ['--不打开']
+abort '用法：./试算.command [--不打开 | --自检 | --list [术篇或益名] | --run [--alt | --both] 益名 输入… | --jsonl]' unless ARGV.empty? || ARGV == ['--不打开']
 begin
   require 'webrick'
 rescue LoadError
