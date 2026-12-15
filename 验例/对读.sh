@@ -4,7 +4,7 @@ set -eu
 base=$(cd "$(dirname "$0")" && pwd)
 all=0
 if [ "$#" -eq 0 ]; then all=1; set -- "$base"/*.tsv; fi
-awk -F '\t' -v all="$all" '
+awk -F '\t' -v all="$all" -v indexfile="$base/均输问次.md" '
 function fail(why) {
     printf "%s 第 %d 行 %s %s\n", FILENAME, FNR, $1, why > "/dev/stderr"
     bad=1
@@ -42,9 +42,24 @@ function checkgrain(t,   kind,terms,n,li,lh,both,prefix,middle,first) {
             $(col["并验·徽积辞"])!="三十三尺四百七十一分尺之四百五十七") fail("委米异数已变，须重校")
     } else if (li!=$(col["并验·徽积辞"])) fail("徽术积辞不合")
 }
-# 单表可独验。全表另按卷五原答所在行逐一销号，题号不同也不能重复认同一答。
-function mark(span,   r,k,n) {
+# 单表可独验。全表按商功、均输的原答所在行逐一销号。
+function mark(span,   r,k,n,v) {
     split(span,r,"-")
+    v=volume[r[1]+0]
+    if (v<1 || v>9 || v!=volume[r[2]+0]) fail("原问须落在正文同一卷")
+    counted[v]++
+    if (r[1]+0>=1711 && r[1]+0<=2187) {
+        for (k=r[1]+0;k<=r[2]+0;k++) if (book[k] ~ /^荅曰/) {
+            if (k in name6) fail("重复收录均输第 " k " 行")
+            name6[k]=FILENAME
+            sub(/^.*\//,"",name6[k])
+            name6[k]="[" $1 "](" name6[k] ")"
+            start6[k]=r[1]+0
+            n++
+        }
+        if (n!=1) fail("均输问答段应恰含一条荅曰")
+        return
+    }
     if (r[2]+0<1341 || r[1]+0>1692) return
     for (k=r[1]+0;k<=r[2]+0;k++) if (book[k] ~ /^荅曰/) {
         if (seen[k]++) fail("重复收录商功第 " k " 行")
@@ -67,7 +82,41 @@ function checkvolume(   k,starts,answers) {
     }
     if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
-NR==FNR {book[FNR]=$0; last=FNR; next}
+# 卷六还在收题。只从原文定问序，核对问次表的链接、答首和已入表的题号。
+function check6(   k,m,a,line,row,n,entry,href) {
+    for(k=1711;k<=2187;k++) {
+        if (book[k] ~ /^今有/) q6[++m]=k
+        if (book[k] ~ /^荅曰/) a6[++a]=k
+    }
+    while ((getline line < indexfile)>0) {
+        if (line !~ /^[|] [0-9]+ [|]/) continue
+        split(line,row,/[|]/)
+        k=a6[++n]
+        entry=((k in name6)?name6[k]:"待算")
+        href="](../文本底稿/九章算术.md#L" q6[n] ") "
+        if (row[2]!=" " n " " || !index(row[3],href) || row[4]!=" " k " " ||
+            row[5]!=" " entry " " || (k in name6 && start6[k]!=q6[n])) {
+            print "卷六全表对读 请核第 " n " 问，答首 " k "，应列 " entry > "/dev/stderr"
+            bad=1
+        }
+    }
+    close(indexfile)
+    if (n!=28 || a!=28 || m!=28) {
+        print "卷六全表对读 目录、起题与答辞须各二十八条" > "/dev/stderr"
+        bad=1
+    }
+}
+NR==FNR {
+    if ($0 ~ /^## 分卷[0-9][0-9][0-9]/) {
+        current=$0
+        sub(/^## 分卷/,"",current)
+        current=substr(current,1,3)+0
+    }
+    volume[FNR]=current
+    book[FNR]=$0
+    last=FNR
+    next
+}
 FNR==1 {
     for (key in col) delete col[key]
     width=NF
@@ -152,8 +201,13 @@ FNR==1 {
     }
 }
 END {
-    if (all) checkvolume()
+    if (all) {checkvolume();check6()}
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
+    if (all) {
+        printf "正文分卷"
+        for (v=1;v<=9;v++) printf "  卷%d=%d",v,counted[v]
+        printf "\n"
+    }
 }
 ' "$base/../文本底稿/九章算术.md" "$@"
