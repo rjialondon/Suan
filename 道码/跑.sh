@@ -94,7 +94,7 @@ fi
 passed=0
 failed=0
 check() {
-    local group=$1 name=$2 src expected rc count
+    local group=$1 name=$2 art=${3:-$2} src expected rc count
     src="$group/$name.dao"
     expected="$group/$name.应"
     [ -f "$src" ] && [ -f "$expected" ] || die "缺验卷或应答 $group/$name"
@@ -113,7 +113,7 @@ check() {
             if ($0 !~ /[^[:space:]]/ || $0 ~ /待校/) exit 1
           }
           END {if (NR<12) exit 1}
-        ' "术/$name.dao" || die "$name 须在样后依次写原制、算制、还制。"
+        ' "术/$art.dao" || die "$art 须在样后依次写原制、算制、还制。"
 
         # 只拼接题表已有的各栏。折升、计算和还制均由道码完成。
         awk -F '\t' '
@@ -172,6 +172,8 @@ for name in "$@"; do
     case "$name" in ''|*/*|.|..) die '请给术名，例如 今有术。' ;; esac
     [ -f "术/$name.dao" ] || die "缺术篇 $name"
     check 验 "$name"
+    # 同术异卷。卷二粟米独验入升，卷三各题依本量还制。缺一卷也要报出。
+    if [ "$name" = 今有术 ]; then check 验 今有术·卷三 "$name"; fi
     if [ -e "自验/$name.dao" ] || [ -e "自验/$name.应" ]; then check 自验 "$name"; fi
 done
 printf '共 %s 卷，过 %s，异 %s\n' "$((passed + failed))" "$passed" "$failed"
