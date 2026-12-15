@@ -28,6 +28,7 @@ BEGIN {
     source["衍07"]="数书九章 187-190 191-205"
     source["衍08"]="数书九章 137-138 139-139"
     source["衍09"]="数书九章 353-355 356-358"
+    source["衍10"]="数书九章 414-415 416-478"
 }
 function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     title=$foreign
@@ -334,4 +335,5 @@ if [ "$all" -eq 1 ]; then
     bash "$base/粟米连读.sh"
     bash "$base/九章总账.sh"
     bash "$base/七库对读.sh"
+    bash "$base/演纪对读.sh"
 fi

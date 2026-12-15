@@ -190,7 +190,7 @@ check() {
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
-            验用/七库*|验用/商余互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -240,6 +240,38 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --演纪 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --演纪。'
+    bash ../验例/对读.sh ../验例/治历演纪术.tsv
+    bash ../验例/演纪对读.sh
+    check 验 治历演纪术
+    [ "$failed" -eq 0 ] || exit 1
+    head -n 1 "$work/实得"
+    printf '验  原问二十三事\n'
+    check 验用 演纪二十三事
+    [ "$failed" -eq 0 ] || exit 1
+    printf '答末与嘉泰复算各列一遍。再查三处积年，后两项是气骨、闰骨。\n'
+    grep '^積年' "$work/实得"
+    tail -n 4 "$work/实得" | head -n 3
+    printf '验  又法和三法的长数\n'
+    check 验用 演纪长数
+    [ "$failed" -eq 0 ] || exit 1
+    printf '前积、后积、合年、周期  '
+    tail -n 2 "$work/实得" | head -n 1
+    printf '验  逐年累加与两路合余\n'
+    rc=0
+    "$lu" 验用/演纪逐年.dao >"$work/出" 2>"$work/鸣" || rc=$?
+    printf 'rc%s\n' "$rc" >>"$work/出"
+    if [ "$rc" -ne 0 ] || ! diff -u 验用/演纪逐年.应 "$work/出" ||
+       ! awk '$0=="治历演纪术：所求不尽等数" {a++;next}
+              $0=="大衍总数术：余差不尽公等" {b++;next}
+              {bad=1} END {if (bad || a!=167 || b!=29) exit 1}' "$work/鸣"; then
+        tail -n 6 "$work/出" "$work/鸣" >&2
+        die '逐年互核的答数、停数或鸣讯与预录不合。'
+    fi
+    printf '逐年 315 组，217 组首年与周期相合，98 组两路均停。原问末答仍待校。\n'
     exit 0
 fi
 if [ "${1:-}" = --行砖 ]; then
