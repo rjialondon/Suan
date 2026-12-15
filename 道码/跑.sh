@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/筹算*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,32 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --粮率 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --粮率。'
+    bash ../验例/对读.sh ../验例/今有术.tsv
+    bash ../验例/粟米连读.sh
+    bash ../验例/粮率对读.sh
+    for item in 孙子粮率 粮率互核 粮率长分 筹留因互核 粟米通率; do
+        case "$item" in
+            孙子粮率) printf '原句、约率、待查一端、物率、物名。明为两名俱明，推为依表试读。\n';;
+            粮率互核) printf '九章五问，入升、得升与原答。另核倒求及中途只留整升。\n';;
+            粮率长分) printf '自拟长分，两次分别放大初量的子、母。\n';;
+            筹留因互核) printf '筹留因上下各自倒序，分别核小因和长因组数。\n';;
+            粟米通率) printf '另验二十物两两相换，组数如下。\n';;
+        esac
+        check 验用 "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        sed '$d' "$work/实得"
+    done
+    if ! "$lu" 验用/粮率视图.dao >"$work/粮率.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/米余成饭.svg "$work/粮率.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/米余成饭.svg "$work/粮率.svg" >&2 || :
+        die '米余成饭复图有异。'
+    fi
+    printf '过  验用/粮率视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --筹算 ]; then

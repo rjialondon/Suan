@@ -50,7 +50,8 @@ FILENAME=="道码/验/今有术.dao" {
         fail("请核 " key " 的验卷物名与两率")
     next
 }
-FILENAME=="道码/验用/粟米通率.dao" {
+FILENAME=="道码/验用/粟米列率.dao" {
+    sub(/^    /,"")
     if (index($0,"小畜 \"诸物\" ")==1) {
         width=split($0,f," ")
         for (k=3;k<=width;k++) {
@@ -130,5 +131,5 @@ END {
     if (bad) exit 1
     print "粟米连读  " r " 物  " n " 问"
 }
-' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米通率.dao \
+' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米列率.dao \
     验例/粟米问次.md 验例/经率术.tsv 验例/其率术.tsv 验例/反其率术.tsv 开卷.html

@@ -410,6 +410,7 @@ END {
 ' "$base/../文本底稿/九章算术.md" "$@"
 if [ "$all" -eq 1 ]; then
     bash "$base/粟米连读.sh"
+    bash "$base/粮率对读.sh"
     bash "$base/九章总账.sh"
     bash "$base/七库对读.sh"
     bash "$base/演纪对读.sh"

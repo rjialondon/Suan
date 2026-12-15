@@ -1,0 +1,215 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1240 680' width='1240' height='680' role='img' aria-labelledby='题 说'>
+<title id='题'>米余四格，正得两升饭</title>
+<desc id='说'>二十三升粟得六十九个五分之一升米。每一格米能换半升饭。若只取十三整升米，最后四格丢了，饭就少了两升。</desc>
+<rect width='1240' height='680' fill='#faf6eb'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif' fill='#193d38'>
+<text x='66' y='76' font-size='40' font-weight='600'>米余四格，正得两升饭</text>
+<text x='1170' y='72' text-anchor='end' font-size='21'>九章算術　卷二　·　孫子算經　卷上</text>
+<path d='M67 105H1171 M67 506H1171' stroke='#bdbba9'/>
+<text x='66' y='151' font-size='24'>同取二斗三升粟。上排五格是一升米，下排两格是一升饭。竖着看，一格米恰换一格饭。</text>
+<rect x='1100' y='208' width='78' height='263' rx='9' fill='#f4dfd2' stroke='#ae4128' stroke-dasharray='4 5'/>
+<g font-size='26' font-weight='600'>
+<text x='66' y='221'>糲米　69 / 5 升</text>
+<text x='66' y='377'>糲饭　69 / 2 升</text>
+</g>
+<g transform='translate(68 243)'>
+<rect x='0' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M-1 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='16' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='32' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='48' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='64' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='80' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M79 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='96' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='112' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='128' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='144' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='160' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M159 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='176' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='192' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='208' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='224' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='240' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M239 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='256' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='272' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='288' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='304' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='320' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M319 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='336' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='352' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='368' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='384' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='400' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M399 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='416' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='432' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='448' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='464' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='480' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M479 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='496' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='512' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='528' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='544' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='560' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M559 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='576' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='592' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='608' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='624' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='640' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M639 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='656' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='672' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='688' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='704' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='720' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M719 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='736' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='752' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='768' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='784' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='800' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M799 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='816' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='832' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='848' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='864' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='880' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M879 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='896' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='912' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='928' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='944' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='960' width='14' height='52' rx='2' fill='#91702b'/>
+<path d='M959 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='976' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='992' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='1008' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='1024' width='14' height='52' rx='2' fill='#91702b'/>
+<rect x='1040' width='14' height='52' rx='2' fill='#ae4128'/>
+<path d='M1039 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='1056' width='14' height='52' rx='2' fill='#ae4128'/>
+<rect x='1072' width='14' height='52' rx='2' fill='#ae4128'/>
+<rect x='1088' width='14' height='52' rx='2' fill='#ae4128'/>
+</g>
+<g transform='translate(68 399)'>
+<rect x='0' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M-1 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='16' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='32' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M31 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='48' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='64' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M63 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='80' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='96' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M95 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='112' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='128' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M127 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='144' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='160' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M159 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='176' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='192' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M191 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='208' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='224' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M223 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='240' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='256' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M255 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='272' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='288' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M287 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='304' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='320' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M319 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='336' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='352' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M351 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='368' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='384' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M383 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='400' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='416' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M415 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='432' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='448' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M447 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='464' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='480' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M479 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='496' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='512' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M511 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='528' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='544' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M543 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='560' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='576' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M575 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='592' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='608' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M607 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='624' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='640' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M639 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='656' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='672' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M671 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='688' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='704' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M703 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='720' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='736' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M735 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='752' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='768' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M767 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='784' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='800' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M799 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='816' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='832' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M831 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='848' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='864' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M863 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='880' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='896' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M895 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='912' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='928' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M927 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='944' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='960' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M959 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='976' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='992' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M991 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='1008' width='14' height='52' rx='2' fill='#287468'/>
+<rect x='1024' width='14' height='52' rx='2' fill='#287468'/>
+<path d='M1023 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='1040' width='14' height='52' rx='2' fill='#ae4128'/>
+<rect x='1056' width='14' height='52' rx='2' fill='#ae4128'/>
+<path d='M1055 57v12' stroke='#425450' stroke-width='2'/>
+<rect x='1072' width='14' height='52' rx='2' fill='#ae4128'/>
+<rect x='1088' width='14' height='52' rx='2' fill='#ae4128'/>
+<path d='M1087 57v12' stroke='#425450' stroke-width='2'/>
+</g>
+<g font-size='22' fill='#88311c' text-anchor='end'>
+<text x='1081' y='221'>十三整升之外，还余四格</text>
+<text x='1081' y='377'>这四格正好够两升</text>
+</g>
+<text x='67' y='556' font-size='22'>只拿整升去换</text>
+<text x='493' y='556' font-size='22'>把余分一同换完</text>
+<text x='946' y='556' font-size='22' fill='#88311c'>两者相差</text>
+<g font-size='32' font-weight='600'>
+<text x='67' y='610'>65 / 2 升饭</text><text x='493' y='610'>69 / 2 升饭</text><text x='946' y='610' fill='#ae4128'>2 升饭</text>
+</g></g></svg>
