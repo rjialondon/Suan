@@ -248,6 +248,14 @@ if [ "${1:-}" = --七库 ]; then
     head -n 1 "$work/实得"
     exit 0
 fi
+if [ "${1:-}" = --轻重 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --轻重。'
+    bash ../验例/轻重对读.sh
+    check 验用 称轻重
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
 if [ "${1:-}" = --卷下 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --卷下。'
     bash ../验例/对读.sh ../验例/损益术.tsv ../验例/定脚价术.tsv ../验例/进退位术.tsv
