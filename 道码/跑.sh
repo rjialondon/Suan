@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,43 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --景差 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --景差。'
+    bash ../验例/对读.sh ../验例/景差术.tsv
+    for item in 景差术 景差原草 景差半寸 景差造景 景差拆法; do
+        case "$item" in
+            景差术)   dir=验;   printf '验  方邑与波口，原序与先约\n' ;;
+            景差原草) dir=验用; printf '验  按注文换尺，再与通尺的答案相校\n' ;;
+            景差半寸) dir=验用; printf '验  方邑只动半寸，波口只动一寸\n' ;;
+            景差造景) dir=验用; printf '验  先定邑方、去远与口广，再从两处引视线\n' ;;
+            景差拆法) dir=验用; printf '验  两段除法与直乘对读，另验上界三例\n' ;;
+        esac
+        check "$dir" "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$item" in
+            景差造景)
+                printf '造景组数  '
+                head -n 1 "$work/实得"
+                printf '去远为整、去远有分  '
+                sed -n '2p' "$work/实得" ;;
+            景差拆法)
+                printf '拆法对读组数  '
+                head -n 1 "$work/实得"
+                printf '以有号上界为表间  大段商、小段商、余\n'
+                sed -n '2,4p' "$work/实得" ;;
+            *) sed '$d' "$work/实得" ;;
+        esac
+    done
+    printf '验  道码按六个实算步数出图\n'
+    if ! "$lu" 验用/景差尺图.dao >"$work/景差.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/景差半寸.svg "$work/景差.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/景差半寸.svg "$work/景差.svg" >&2 || :
+        exit 1
+    fi
+    printf '过  验用/景差尺图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --重差 ]; then

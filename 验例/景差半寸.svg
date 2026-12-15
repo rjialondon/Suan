@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='740' viewBox='0 0 1180 740' role='img' aria-labelledby='title desc'>
+<title id='title'>入索改半寸，方邑的边长能差多少步？</title>
+<desc id='desc'>原题用朱色，试改入索用青色。左栏为索上的读数，条长为道码所求的步数。两图共用同一把尺。</desc>
+<rect width='1180' height='740' rx='16' fill='#faf8f0'/>
+<g fill='#173f40' font-family='PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif' font-size='20'>
+<text x='54' y='49' fill='#9b381d' font-size='17' letter-spacing='3'>海岛算经　 /　 景差术　 ·　 两次测望</text>
+<text x='52' y='101' font-size='34' font-weight='bold'>入索改半寸，方邑的边长能差多少步？</text>
+<path d='M54 127H1126 M54 391H1126' stroke='#cdd7cc'/>
+<g font-size='17' fill='#526b64' text-anchor='middle'>
+<text x='230' y='175'>0</text><text x='470' y='175'>500</text><text x='710' y='175'>1000</text><text x='950' y='175'>1500 步</text>
+<text x='230' y='436'>0</text><text x='470' y='436'>500</text><text x='710' y='436'>1000</text><text x='950' y='436'>1500 步</text>
+</g>
+<g font-weight='bold'><text x='54' y='175'>方邑 · 入索</text><text x='54' y='436'>波口 · 入索</text>
+<text x='1126' y='175' text-anchor='end'>邑方</text><text x='1126' y='436' text-anchor='end'>波口广</text></g>
+<path d='M230 193V359M470 193V359M710 193V359M950 193V359M230 454V620M470 454V620M710 454V620M950 454V620' stroke='#d3dcd2'/>
+<g transform='translate(0 221)'>
+<text x='205' y='7' text-anchor='end'>226 寸</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='33900' fill='#80a49b'/>
+<text x='1126' y='7' text-anchor='end'>1412 又 1/2 步</text>
+</g>
+<g transform='translate(0 276)'>
+<text x='205' y='7' text-anchor='end'>226 寸半</text>
+<text x='54' y='6' fill='#9b381d' font-size='16' font-weight='bold'>原题</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='22650' fill='#ac4525'/>
+<text x='1126' y='7' text-anchor='end'>943 又 3/4 步</text>
+</g>
+<g transform='translate(0 331)'>
+<text x='205' y='7' text-anchor='end'>227 寸</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='17025' fill='#80a49b'/>
+<text x='1126' y='7' text-anchor='end'>709 又 3/8 步</text>
+</g>
+<g transform='translate(0 482)'>
+<text x='205' y='7' text-anchor='end'>401 寸</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='24000' fill='#80a49b'/>
+<text x='1126' y='7' text-anchor='end'>1000 步</text>
+</g>
+<g transform='translate(0 537)'>
+<text x='205' y='7' text-anchor='end'>402 寸</text>
+<text x='54' y='6' fill='#9b381d' font-size='16' font-weight='bold'>原题</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='12000' fill='#ac4525'/>
+<text x='1126' y='7' text-anchor='end'>500 步</text>
+</g>
+<g transform='translate(0 592)'>
+<text x='205' y='7' text-anchor='end'>403 寸</text>
+<rect transform='translate(230 0) scale(0.02 1)' y='-11' height='22' width='8000' fill='#80a49b'/>
+<text x='1126' y='7' text-anchor='end'>333 又 1/3 步</text>
+</g>
+<rect x='54' y='650' width='1072' height='60' rx='8' fill='#e8ede4'/>
+<text x='80' y='688' font-size='19'>同一把步尺　·　方邑每次只改半寸，波口每次只改一寸。其余读数不变，朱色为原题。</text>
+</g></svg>
