@@ -31,6 +31,11 @@ FNR==1 {
     hui=col["并验·徽周"]
     mi=col["并验·密周"]
     attached=col["随答夹注"]
+    ha=col["并验·徽辞"]
+    ma=col["并验·密辞"]
+    if (FILENAME ~ /圆堢壔术\.tsv$/ && (!ha || !ma)) fail("缺圆堢壔注答")
+    if (FILENAME ~ /圆亭术\.tsv$/ && (!ha || !ma)) fail("缺圆亭注答")
+    if (FILENAME ~ /圆锥术\.tsv$/ && (!ha || !ma)) fail("缺圆锥注答")
     if (FILENAME ~ /开立圆术\.tsv$/ && !attached) fail("缺立圆的随答夹注")
     if (FILENAME ~ /城垣术\.tsv$/ && !attached) fail("缺城垣的随答夹注")
     if (FILENAME ~ /开圆术\.tsv$/ && (!hui || !mi)) fail("缺开圆的徽周或密周")
@@ -41,6 +46,16 @@ FNR==1 {
     if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
     if (ask && where) {
         text=excerpt($where)
+        if (ha || ma) {
+            joined=text
+            gsub(/[()]/,"",joined)
+            between["堢02"]="臣淳風等謹按依密率積"
+            between["亭02"]="也按密率爲積"
+            between["锥02"]="依密率爲積"
+            if (!ha || !ma || !$ha || !$ma || !($1 in between) || joined!=($ask "荅曰" $ans "於徽術當積" $ha between[$1] $ma)) {
+                fail("九章 " $where " 商功徽积或密积不合"); next
+            }
+        }
         if (attached) {
             # 立圆首问问中亦有夹注。这里只取答辞后的整段，不判断注中数值。
             joined=text
