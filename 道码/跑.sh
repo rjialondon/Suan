@@ -56,7 +56,7 @@ awk '/^[[:space:]]*#/ {next}
      /【雷火丰卦】[[:space:]]+鸣停([[:space:]]|$)/ {
          print FILENAME ":" FNR " 仍在调用库私口鸣停"; bad=1
      }
-     END {if (bad) exit 1}' 术/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
+     END {if (bad) exit 1}' 术/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
 if [ "${1:-}" = --合余 ]; then
@@ -126,10 +126,16 @@ if [ "${1:-}" = --停验 ]; then
     exit 0
 fi
 
+# 古术对书答，今术对独立算例。空参仍跑全库。
+scope=全部
+case "${1:-}" in
+    --古术|--今术) [ "$#" -eq 1 ] || die '按类复跑时请勿另给术名。'; scope=$1; shift ;;
+esac
 if [ "$#" -eq 0 ]; then
-    for path in 术/*.dao; do
-        [ -f "$path" ] || die '未找到术篇。'
-        name=${path#术/}
+    for path in 术/*.dao 今术/*.dao; do
+        [ -f "$path" ] || die "未找到术篇 $path"
+        case "$scope/$path" in --古术/今术/*|--今术/术/*) continue ;; esac
+        name=${path##*/}
         set -- "$@" "${name%.dao}"
     done
 fi
@@ -209,6 +215,7 @@ check() {
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
+            今验/*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             初读/纳丝.dao) printf '过  %s  1 题（分得、还原共 %s 行）\n' "$src" "$count" ;;
             验用/兵曹.dao) printf '过  %s  %s 题（十一问合字，给绢一问依尺还丈）\n' "$src" "$count" ;;
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
@@ -938,6 +945,41 @@ if [ "${1:-}" = --待校 ]; then
 fi
 for name in "$@"; do
     case "$name" in ''|*/*|.|..) die '请给术名，例如 今有术。' ;; esac
+    if [ -f "今术/$name.dao" ]; then
+        [ ! -e "术/$name.dao" ] || die "古今术重名 $name"
+        group="今验/$name"
+        # 防止少一份应答就少跑一卷。作图卷和辅助篇不计入正验。
+        for src in "$group"/试算.dao "$group"/验*.dao; do
+            [ -f "$src" ] && [ -f "${src%.dao}.应" ] || die "缺今术验卷或应答 $src"
+        done
+        for expected in "$group"/*.应; do
+            [ -f "$expected" ] || die "缺今术应答 $group"
+            leaf=${expected##*/}
+            check "$group" "${leaf%.应}"
+        done
+        reasons="$group/反例/停因.tsv"
+        [ -s "$reasons" ] || die "缺停因 $name"
+        awk -F '\t' 'NF!=2 || !$1 || !$2 || seen[$1]++ || $1~/\// {exit 1}' "$reasons" ||
+            die "停因表须逐卷登记且不重名 $name"
+        for src in "$group"/反例/*.dao; do
+            leaf=${src##*/}
+            cut -f1 "$reasons" | grep -Fxq "${leaf%.dao}" || die "漏验反例 $src"
+        done
+        while IFS=$'\t' read -r fault condition || [ -n "$fault" ]; do
+            src="$group/反例/$fault.dao"
+            [ -f "$src" ] && [ -n "$condition" ] || die "反例缺卷或条件 $fault"
+            rc=0
+            "$lu" "$src" >"$work/出" 2>"$work/鸣" || rc=$?
+            if [ "$rc" -ne 1 ] || [ -s "$work/出" ] || ! grep -Fq '断不立' "$work/鸣" ||
+               ! grep -Fq "讼 $condition" "$work/鸣"; then
+                cat "$work/出" "$work/鸣" >&2
+                die "反例 $fault 未在指定条件停下"
+            fi
+            printf '过  %s  如期停算\n' "$src"
+            passed=$((passed + 1))
+        done <"$reasons"
+        continue
+    fi
     [ -f "术/$name.dao" ] || die "缺术篇 $name"
     check 验 "$name"
     # 同术异卷。卷二验入升，卷三依本量还制，卷五核两种土量。缺一卷也要报出。

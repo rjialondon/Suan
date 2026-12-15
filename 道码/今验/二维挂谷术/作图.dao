@@ -1,0 +1,131 @@
+震 卷首 展
+# 图用每扇三十二片。朱色针由句股验长。点重放，只让各片平移。
+家人 "折篇" "../../今术/挂谷/折针.dao"
+离 "诸移" 折篇 "诸移"
+家人 "总篇" "../../今术/挂谷/计积.dao"
+离 "试折" 总篇 "试折"
+家人 "股篇" "../../术/句股术.dao"
+离 "句股" 股篇 "句股"
+
+益 "开移" "升" {
+    召 "组" 【离为火卦】 拼 "<g transform='translate(0 " 升 ")'>"
+    兑 组
+    艮 升 > 0 {
+        召 "动" 【离为火卦】 拼 "<animateTransform attributeName='transform' type='translate' values='0 " 升 ";0 0;0 0;0 " 升 "' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>"
+        兑 动
+    }
+    乾 "果" 升
+}
+益 "作扇" "层" "折" "矩阵" "有针" {
+    召 诸移 层 = "移列"
+    召 "片" 【巽为风卦】 项数 移列
+    乾 "末" 片
+    震 "末" - 1
+    召 "尽" 【巽为风卦】 项 移列 末
+    乾 "边" 片
+    震 "边" * 层
+    召 句股 "求弦" 12 1 5 1 = "弦"
+    召 "长" 【巽为风卦】 项 弦 0
+    召 "母" 【巽为风卦】 项 弦 1
+    召 "余" 【巽为风卦】 项 弦 2
+    讼 长 == 13
+    讼 母 == 1
+    讼 余 == 0
+    乾 "幅" 边
+    震 "幅" * 长
+    讼 幅 == 2080
+    乾 "针位" 片
+    震 "针位" * 5
+    针位 除 12 = "针片" "针余"
+    讼 针余 > 0
+    乾 "针升" 0
+    召 "头" 【离为火卦】 拼 "<g transform='" 矩阵 "' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>"
+    兑 头
+    乾 "号" 0
+    复 {
+        艮 号 >= 片 { 破 }
+        召 "移" 【巽为风卦】 项 移列 号
+        乾 "升" 尽
+        震 "升" - 移
+        震 "升" * 长
+        震 "升" * 折
+        艮 号 == 针片 { 乾 "针升" 升 }
+        乾 "低" 号
+        震 "低" * 层
+        震 "低" * 长
+        乾 "高" 低
+        乾 "段" 层
+        震 "段" * 长
+        震 "高" + 段
+        乾 "顶" 升
+        震 "顶" + 高
+        讼 顶 <= 幅
+        讼 升 >= 0
+        召 开移 升 = "已移"
+        召 "带" 【离为火卦】 拼 "<path d='M0 0 L" 幅 " " 低 " " 幅 " " 高 " Z'/></g>"
+        兑 带
+        震 "号" + 1
+    }
+    兑 "</g>"
+    艮 有针 == 1 {
+    兑 "<g fill='#c34325' stroke='#fff9eb' stroke-width='5'>"
+    召 开移 针升 = "已移"
+    乾 "横" 边
+    震 "横" * 12
+    乾 "纵" 边
+    震 "纵" * 5
+    召 "针" 【离为火卦】 拼 "<path d='M0 0 L" 横 " " 纵 "' stroke='#fff9eb' stroke-width='44'/><path d='M0 0 L" 横 " " 纵 "' stroke='#c34325' stroke-width='25'/><circle r='32'/><circle cx='" 横 "' cy='" 纵 "' r='32'/></g></g>"
+    兑 针
+    }
+    乾 "果" 片
+}
+益 "四扇" "折" "横" "实片" {
+    召 "起" 【离为火卦】 拼 "<svg x='" 横 "' y='220' width='500' height='500' viewBox='-2140 -2140 4280 4280'>"
+    兑 起
+    兑 "<g transform='scale(1 -1)'>"
+    召 作扇 5 折 "scale(-1 1)" 0 = "次"
+    召 作扇 5 折 "matrix(0 -1 -1 0 0 0)" 0 = "三"
+    召 作扇 5 折 "matrix(0 -1 1 0 0 0)" 0 = "四"
+    召 作扇 5 折 "scale(1 1)" 1 = "首"
+    讼 首 == 实片
+    讼 次 == 实片
+    讼 三 == 实片
+    讼 四 == 实片
+    兑 "</g></svg>"
+    乾 "果" 横
+}
+
+召 试折 5 = "账"
+召 "实片" 【巽为风卦】 项 账 0
+召 "面子" 【巽为风卦】 项 账 2
+召 "面母" 【巽为风卦】 项 账 3
+召 "比子" 【巽为风卦】 项 账 4
+召 "比母" 【巽为风卦】 项 账 5
+# 百分比只供图上阅读，四舍五入至百分号前两位小数。精确面积照录。
+震 "比子" * 10000
+比子 除 比母 = "万分" "尾"
+震 "尾" * 2
+艮 尾 >= 比母 { 震 "万分" + 1 }
+万分 除 100 = "整" "小"
+召 "小串" 【离为火卦】 拼 "" 小
+艮 小 < 10 { 召 "小串" 【离为火卦】 拼 "0" 小 }
+兑 "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1400' height='900' viewBox='0 0 1400 900' font-family='PingFang SC, sans-serif' fill='#113a36'>"
+兑 "<title>二维挂谷 · 同一根针，方向不缺，田积缩小</title>"
+兑 "<defs>"
+兑 "<pattern id='grid' width='30.374' height='30.374' patternUnits='userSpaceOnUse'><path d='M30.374 0 H0 V30.374' stroke='#155f59' fill='none' opacity='.18'/></pattern></defs>"
+兑 "<rect width='1400' height='900' fill='#f8f6ef'/>"
+兑 "<g fill='#b64428'><rect x='62' y='46' width='59' height='59' rx='5'/><text x='91.5' y='89' fill='white' text-anchor='middle' font-family='Songti SC,serif' font-size='37' font-weight='bold'>算</text></g>"
+兑 "<text x='146' y='91' font-family='Songti SC,serif' font-size='46' font-weight='bold'>二维挂谷</text><text x='390' y='87' font-size='22' fill='#516b63'>四扇各分三十二片，平移之后，方向仍然齐全。</text>"
+兑 "<g id='play' cursor='pointer'><rect x='1155' y='50' width='182' height='51' rx='25.5' fill='#154f49'/><path d='M1188 68 L1201 76 L1188 84Z' fill='#f9f3e8'/><text x='1216' y='83' font-size='19' fill='white'>重放平移</text></g>"
+兑 "<path d='M62 134 H1338 M700 158 V786 M62 809 H1338' stroke='#c3cec1'/>"
+兑 "<g font-size='24' font-weight='600'><text x='122' y='191'>摊开</text><text x='792' y='191'>叠放</text></g>"
+召 "占字" 【离为火卦】 拼 "<g text-anchor='end' font-size='21' fill='#56726b'><text x='608' y='191'>原面积的 100%</text><text x='1278' y='191'>原面积的约 " 整 "." 小串 "%</text></g>"
+兑 占字
+兑 "<g fill='url(#grid)' stroke='#c0cbc0'><rect x='122' y='227' width='486' height='486'/><rect x='792' y='227' width='486' height='486'/></g>"
+召 四扇 0 115 实片 = "左扇"
+召 四扇 1 785 实片 = "右扇"
+召 "面字" 【离为火卦】 拼 "<g font-size='21' text-anchor='middle'><text x='365' y='768'>总面积　2</text><text x='1035' y='768'>总面积　" 面子 " / " 面母 "</text></g>"
+兑 面字
+兑 "<path d='M66 854 H116' stroke='#c34325' stroke-width='4'/><g fill='#c34325'><circle cx='66' cy='854' r='5'/><circle cx='116' cy='854' r='5'/></g>"
+兑 "<text x='140' y='861' font-size='19'>朱线为一根单位针，横走 12/13，纵走 5/13。重叠只计一次。</text><text x='1337' y='861' text-anchor='end' fill='#54736a' font-size='18'>道码　·　句股术　邪田术　约分术</text></svg>"
+艮 卷终

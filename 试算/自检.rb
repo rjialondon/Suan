@@ -4,7 +4,7 @@ module Suan
   def self.check(lu)
     items = catalog
     by_name = items.map { |m| [m[:fn], m] }.to_h
-    files = Dir.glob(File.join(ROOT,'*.dao')).map { |f| File.basename(f,'.dao') }
+    files = DIRS.values.flat_map { |folder| Dir.glob(File.join(ROOT,folder,'*.dao')) }.map { |f| File.basename(f,'.dao') }
     abort '术单有重名或缺篇。' unless items.size == by_name.size && items.map { |i| i[:file] }.uniq.sort == files.sort
     require_relative '公式'
     count = 0
@@ -22,6 +22,11 @@ module Suan
     end
     puts "#{files.size} 篇，#{items.size} 个入口均可起卷。以下另换生数交香炉。"
     [
+      ['挂谷',%w[转针 7 113],'base','[178, 5696, 11, 178]'],
+      ['挂谷',%w[陈针 2 14],'base','[70, 0, 1, 7]'],
+      ['寻针',%w[5 -12 5 5],'base','[4, 24, 24, 160, 5]'],
+      ['守维',%w[9],'base','[1, 2112, 90, 5]'],
+      ['叠积',%w[3],'base','[8, 21, 14167, 15120, 14167, 30240]'],
       ['约分',%w[18 27],'base','[2, 3]'],
       ['约分',%w[18 28],'base','[9, 14]'],
       ['约分',%w[300000000000000003 600000000000000006],'base','[1, 2]'],
@@ -58,6 +63,12 @@ module Suan
     machine = Machine.new(lu)
     abort '术篇未列齐。' unless machine.list('约分术')[:items].map { |i| i[:fn] }.sort == %w[约分 等数].sort
 
+    ancient = machine.list('古术')[:items]
+    modern = machine.list('今术')[:items]
+    abort '分类未分清。' unless ancient.all? { |x| x[:category]=='古术' } &&
+      modern.all? { |x| x[:category]=='今术' } && (ancient+modern).size==machine.list(nil)[:items].size &&
+      modern.any? { |x| x[:fn]=='挂谷' } && ancient.any? { |x| x[:fn]=='今有' }
+    abort '今术应拦下零向量。' unless machine.answer('fn'=>'寻针','values'=>[5,0,0,5])[:status]=='stopped'
     root = machine.list('开立方')[:items].first
     abort '机读公式与术解不合。' unless root[:formula] == Formula.read('开立方术')
     # 首尾各一笔，中间的坏行都只能影响本行。整数越过常用浮点的连续整数范围。

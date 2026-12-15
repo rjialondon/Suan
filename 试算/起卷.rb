@@ -1,18 +1,28 @@
 # encoding: utf-8
-# 只组织术单、核输入字形、写最小调用卷并启动香炉。题里的运算全在道码/术。
+# 只组织术单、核输入字形、写最小调用卷并启动香炉。题里的运算全在道码术篇。
 require 'tmpdir'
 
 module Suan
   class InputError < StandardError; end
-  ROOT = File.expand_path('../道码/术', __dir__)
+  ROOT = File.expand_path('../道码', __dir__)
+  DIRS = {'古术'=>'术', '今术'=>'今术'}.freeze
   module_function
+
+  def category(file)
+    raise ArgumentError, '术名有误' unless /\A\p{Han}+\z/.match?(file)
+    found = DIRS.keys.select { |key| File.file?(File.join(ROOT, DIRS[key], file+'.dao')) }
+    raise "#{file} 缺篇或古今重名" unless found.one?
+    found.first
+  end
 
   def catalog
     rows = File.readlines(File.join(__dir__, '术单.tsv'), encoding: 'UTF-8', chomp: true).drop(1)
     rows.map.with_index do |line,id|
       file, fn, names, values, returns = line.split("\t")
       raise "术单第#{id+2}行有异" unless [file,fn].all? { |x| /\A\p{Han}+\z/.match?(x) }
-      source = File.read(File.join(ROOT,file+'.dao'), encoding: 'UTF-8')
+      kind_name = category(file)
+      folder = DIRS.fetch(kind_name)
+      source = File.read(File.join(ROOT,folder,file+'.dao'), encoding: 'UTF-8')
       meta = source.scan(/^# ([^：\n]+)：(.*)$/).to_h
       methods = source.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
       signature = methods.fetch(fn)
@@ -30,9 +40,9 @@ module Suan
         raise "选字有异" unless choices.all? { |w| /\A\p{Han}+\z/.match?(w) }
         { title: title, kind: kind, choices: choices, sample: choices.first || raw.delete('[]').gsub('; ', "\n") }
       end
-      {id: id, file: file, fn: fn, fields: fields, returns: returns,
+      {id: id, file: file, fn: fn, category: kind_name, folder: folder, fields: fields, returns: returns,
        alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
-       book: meta['出处'], rule: meta['原文'], units: meta['原制']}
+       book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}
     end
   end
 
@@ -59,7 +69,7 @@ module Suan
     raise InputError, '请按本术的输入项填写。' unless valid
     raise InputError, '本术没有这个入口。' unless mode == 'base' || (item[:alt] && %w[alt both].include?(mode))
     fn = item[:fn]
-    code = ['震 卷首 展', %Q(家人 "本篇" "术/#{item[:file]}.dao")]
+    code = ['震 卷首 展', %Q(家人 "本篇" "#{item[:folder]}/#{item[:file]}.dao")]
     calls = mode == 'base' ? [fn] : (mode == 'alt' ? [fn+'先约'] : [fn,fn+'先约'])
     calls.each { |name| code << %Q(离 "#{name}" 本篇 "#{name}") }
     args = fields.zip(values).map.with_index do |(field,raw),i|
@@ -101,7 +111,7 @@ module Suan
   def run(lu, code)
     started = clock
     Dir.mktmpdir('suan-') do |dir|
-      File.symlink(ROOT,File.join(dir,'术'))
+      DIRS.each_value { |folder| File.symlink(File.join(ROOT,folder),File.join(dir,folder)) }
       File.write(File.join(dir,'试算.dao'),code)
       log = File.join(dir,'输出')
       pid = Process.spawn(lu, '试算.dao', chdir: dir, in: File::NULL, out: log, err: [:child,:out])

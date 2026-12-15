@@ -1,0 +1,680 @@
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1400' height='900' viewBox='0 0 1400 900' font-family='PingFang SC, sans-serif' fill='#113a36'>
+<title>二维挂谷 · 同一根针，方向不缺，田积缩小</title>
+<defs>
+<pattern id='grid' width='30.374' height='30.374' patternUnits='userSpaceOnUse'><path d='M30.374 0 H0 V30.374' stroke='#155f59' fill='none' opacity='.18'/></pattern></defs>
+<rect width='1400' height='900' fill='#f8f6ef'/>
+<g fill='#b64428'><rect x='62' y='46' width='59' height='59' rx='5'/><text x='91.5' y='89' fill='white' text-anchor='middle' font-family='Songti SC,serif' font-size='37' font-weight='bold'>算</text></g>
+<text x='146' y='91' font-family='Songti SC,serif' font-size='46' font-weight='bold'>二维挂谷</text><text x='390' y='87' font-size='22' fill='#516b63'>四扇各分三十二片，平移之后，方向仍然齐全。</text>
+<g id='play' cursor='pointer'><rect x='1155' y='50' width='182' height='51' rx='25.5' fill='#154f49'/><path d='M1188 68 L1201 76 L1188 84Z' fill='#f9f3e8'/><text x='1216' y='83' font-size='19' fill='white'>重放平移</text></g>
+<path d='M62 134 H1338 M700 158 V786 M62 809 H1338' stroke='#c3cec1'/>
+<g font-size='24' font-weight='600'><text x='122' y='191'>摊开</text><text x='792' y='191'>叠放</text></g>
+<g text-anchor='end' font-size='21' fill='#56726b'><text x='608' y='191'>原面积的 100%</text><text x='1278' y='191'>原面积的约 35.75%</text></g>
+<g fill='url(#grid)' stroke='#c0cbc0'><rect x='122' y='227' width='486' height='486'/><rect x='792' y='227' width='486' height='486'/></g>
+<svg x='115' y='220' width='500' height='500' viewBox='-2140 -2140 4280 4280'>
+<g transform='scale(1 -1)'>
+<g transform='scale(-1 1)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='matrix(0 -1 -1 0 0 0)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='matrix(0 -1 1 0 0 0)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='scale(1 1)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g fill='#c34325' stroke='#fff9eb' stroke-width='5'>
+<g transform='translate(0 0)'>
+<path d='M0 0 L1920 800' stroke='#fff9eb' stroke-width='44'/><path d='M0 0 L1920 800' stroke='#c34325' stroke-width='25'/><circle r='32'/><circle cx='1920' cy='800' r='32'/></g></g>
+</g></svg>
+<svg x='785' y='220' width='500' height='500' viewBox='-2140 -2140 4280 4280'>
+<g transform='scale(1 -1)'>
+<g transform='scale(-1 1)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 741)'>
+<animateTransform attributeName='transform' type='translate' values='0 741;0 0;0 0;0 741' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 676)'>
+<animateTransform attributeName='transform' type='translate' values='0 676;0 0;0 0;0 676' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 637)'>
+<animateTransform attributeName='transform' type='translate' values='0 637;0 0;0 0;0 637' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 572)'>
+<animateTransform attributeName='transform' type='translate' values='0 572;0 0;0 0;0 572' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 585)'>
+<animateTransform attributeName='transform' type='translate' values='0 585;0 0;0 0;0 585' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 520)'>
+<animateTransform attributeName='transform' type='translate' values='0 520;0 0;0 0;0 520' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 481)'>
+<animateTransform attributeName='transform' type='translate' values='0 481;0 0;0 0;0 481' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 416)'>
+<animateTransform attributeName='transform' type='translate' values='0 416;0 0;0 0;0 416' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 325)'>
+<animateTransform attributeName='transform' type='translate' values='0 325;0 0;0 0;0 325' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 260)'>
+<animateTransform attributeName='transform' type='translate' values='0 260;0 0;0 0;0 260' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 221)'>
+<animateTransform attributeName='transform' type='translate' values='0 221;0 0;0 0;0 221' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 156)'>
+<animateTransform attributeName='transform' type='translate' values='0 156;0 0;0 0;0 156' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 169)'>
+<animateTransform attributeName='transform' type='translate' values='0 169;0 0;0 0;0 169' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 104)'>
+<animateTransform attributeName='transform' type='translate' values='0 104;0 0;0 0;0 104' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 65)'>
+<animateTransform attributeName='transform' type='translate' values='0 65;0 0;0 0;0 65' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='matrix(0 -1 -1 0 0 0)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 741)'>
+<animateTransform attributeName='transform' type='translate' values='0 741;0 0;0 0;0 741' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 676)'>
+<animateTransform attributeName='transform' type='translate' values='0 676;0 0;0 0;0 676' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 637)'>
+<animateTransform attributeName='transform' type='translate' values='0 637;0 0;0 0;0 637' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 572)'>
+<animateTransform attributeName='transform' type='translate' values='0 572;0 0;0 0;0 572' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 585)'>
+<animateTransform attributeName='transform' type='translate' values='0 585;0 0;0 0;0 585' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 520)'>
+<animateTransform attributeName='transform' type='translate' values='0 520;0 0;0 0;0 520' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 481)'>
+<animateTransform attributeName='transform' type='translate' values='0 481;0 0;0 0;0 481' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 416)'>
+<animateTransform attributeName='transform' type='translate' values='0 416;0 0;0 0;0 416' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 325)'>
+<animateTransform attributeName='transform' type='translate' values='0 325;0 0;0 0;0 325' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 260)'>
+<animateTransform attributeName='transform' type='translate' values='0 260;0 0;0 0;0 260' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 221)'>
+<animateTransform attributeName='transform' type='translate' values='0 221;0 0;0 0;0 221' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 156)'>
+<animateTransform attributeName='transform' type='translate' values='0 156;0 0;0 0;0 156' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 169)'>
+<animateTransform attributeName='transform' type='translate' values='0 169;0 0;0 0;0 169' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 104)'>
+<animateTransform attributeName='transform' type='translate' values='0 104;0 0;0 0;0 104' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 65)'>
+<animateTransform attributeName='transform' type='translate' values='0 65;0 0;0 0;0 65' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='matrix(0 -1 1 0 0 0)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 741)'>
+<animateTransform attributeName='transform' type='translate' values='0 741;0 0;0 0;0 741' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 676)'>
+<animateTransform attributeName='transform' type='translate' values='0 676;0 0;0 0;0 676' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 637)'>
+<animateTransform attributeName='transform' type='translate' values='0 637;0 0;0 0;0 637' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 572)'>
+<animateTransform attributeName='transform' type='translate' values='0 572;0 0;0 0;0 572' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 585)'>
+<animateTransform attributeName='transform' type='translate' values='0 585;0 0;0 0;0 585' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 520)'>
+<animateTransform attributeName='transform' type='translate' values='0 520;0 0;0 0;0 520' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 481)'>
+<animateTransform attributeName='transform' type='translate' values='0 481;0 0;0 0;0 481' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 416)'>
+<animateTransform attributeName='transform' type='translate' values='0 416;0 0;0 0;0 416' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 325)'>
+<animateTransform attributeName='transform' type='translate' values='0 325;0 0;0 0;0 325' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 260)'>
+<animateTransform attributeName='transform' type='translate' values='0 260;0 0;0 0;0 260' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 221)'>
+<animateTransform attributeName='transform' type='translate' values='0 221;0 0;0 0;0 221' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 156)'>
+<animateTransform attributeName='transform' type='translate' values='0 156;0 0;0 0;0 156' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 169)'>
+<animateTransform attributeName='transform' type='translate' values='0 169;0 0;0 0;0 169' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 104)'>
+<animateTransform attributeName='transform' type='translate' values='0 104;0 0;0 0;0 104' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 65)'>
+<animateTransform attributeName='transform' type='translate' values='0 65;0 0;0 0;0 65' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g transform='scale(1 1)' fill='#116962' fill-opacity='.7' stroke='#f8f6ef' stroke-width='3'>
+<g transform='translate(0 741)'>
+<animateTransform attributeName='transform' type='translate' values='0 741;0 0;0 0;0 741' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 0 2080 65 Z'/></g>
+<g transform='translate(0 676)'>
+<animateTransform attributeName='transform' type='translate' values='0 676;0 0;0 0;0 676' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 65 2080 130 Z'/></g>
+<g transform='translate(0 637)'>
+<animateTransform attributeName='transform' type='translate' values='0 637;0 0;0 0;0 637' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 130 2080 195 Z'/></g>
+<g transform='translate(0 572)'>
+<animateTransform attributeName='transform' type='translate' values='0 572;0 0;0 0;0 572' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 195 2080 260 Z'/></g>
+<g transform='translate(0 585)'>
+<animateTransform attributeName='transform' type='translate' values='0 585;0 0;0 0;0 585' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 260 2080 325 Z'/></g>
+<g transform='translate(0 520)'>
+<animateTransform attributeName='transform' type='translate' values='0 520;0 0;0 0;0 520' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 325 2080 390 Z'/></g>
+<g transform='translate(0 481)'>
+<animateTransform attributeName='transform' type='translate' values='0 481;0 0;0 0;0 481' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 390 2080 455 Z'/></g>
+<g transform='translate(0 416)'>
+<animateTransform attributeName='transform' type='translate' values='0 416;0 0;0 0;0 416' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 455 2080 520 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 520 2080 585 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 585 2080 650 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 650 2080 715 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 715 2080 780 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 780 2080 845 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 845 2080 910 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 910 2080 975 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 975 2080 1040 Z'/></g>
+<g transform='translate(0 533)'>
+<animateTransform attributeName='transform' type='translate' values='0 533;0 0;0 0;0 533' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1040 2080 1105 Z'/></g>
+<g transform='translate(0 468)'>
+<animateTransform attributeName='transform' type='translate' values='0 468;0 0;0 0;0 468' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1105 2080 1170 Z'/></g>
+<g transform='translate(0 429)'>
+<animateTransform attributeName='transform' type='translate' values='0 429;0 0;0 0;0 429' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1170 2080 1235 Z'/></g>
+<g transform='translate(0 364)'>
+<animateTransform attributeName='transform' type='translate' values='0 364;0 0;0 0;0 364' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1235 2080 1300 Z'/></g>
+<g transform='translate(0 377)'>
+<animateTransform attributeName='transform' type='translate' values='0 377;0 0;0 0;0 377' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1300 2080 1365 Z'/></g>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1365 2080 1430 Z'/></g>
+<g transform='translate(0 273)'>
+<animateTransform attributeName='transform' type='translate' values='0 273;0 0;0 0;0 273' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1430 2080 1495 Z'/></g>
+<g transform='translate(0 208)'>
+<animateTransform attributeName='transform' type='translate' values='0 208;0 0;0 0;0 208' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1495 2080 1560 Z'/></g>
+<g transform='translate(0 325)'>
+<animateTransform attributeName='transform' type='translate' values='0 325;0 0;0 0;0 325' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1560 2080 1625 Z'/></g>
+<g transform='translate(0 260)'>
+<animateTransform attributeName='transform' type='translate' values='0 260;0 0;0 0;0 260' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1625 2080 1690 Z'/></g>
+<g transform='translate(0 221)'>
+<animateTransform attributeName='transform' type='translate' values='0 221;0 0;0 0;0 221' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1690 2080 1755 Z'/></g>
+<g transform='translate(0 156)'>
+<animateTransform attributeName='transform' type='translate' values='0 156;0 0;0 0;0 156' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1755 2080 1820 Z'/></g>
+<g transform='translate(0 169)'>
+<animateTransform attributeName='transform' type='translate' values='0 169;0 0;0 0;0 169' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1820 2080 1885 Z'/></g>
+<g transform='translate(0 104)'>
+<animateTransform attributeName='transform' type='translate' values='0 104;0 0;0 0;0 104' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1885 2080 1950 Z'/></g>
+<g transform='translate(0 65)'>
+<animateTransform attributeName='transform' type='translate' values='0 65;0 0;0 0;0 65' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L2080 1950 2080 2015 Z'/></g>
+<g transform='translate(0 0)'>
+<path d='M0 0 L2080 2015 2080 2080 Z'/></g>
+</g>
+<g fill='#c34325' stroke='#fff9eb' stroke-width='5'>
+<g transform='translate(0 312)'>
+<animateTransform attributeName='transform' type='translate' values='0 312;0 0;0 0;0 312' keyTimes='0;0.35;0.48;1' calcMode='spline' keySplines='.35 0 .65 1;0 0 1 1;.35 0 .65 1' begin='play.click' dur='4s' fill='freeze'/>
+<path d='M0 0 L1920 800' stroke='#fff9eb' stroke-width='44'/><path d='M0 0 L1920 800' stroke='#c34325' stroke-width='25'/><circle r='32'/><circle cx='1920' cy='800' r='32'/></g></g>
+</g></svg>
+<g font-size='21' text-anchor='middle'><text x='365' y='768'>总面积　2</text><text x='1035' y='768'>总面积　588896129611 / 823727520000</text></g>
+<path d='M66 854 H116' stroke='#c34325' stroke-width='4'/><g fill='#c34325'><circle cx='66' cy='854' r='5'/><circle cx='116' cy='854' r='5'/></g>
+<text x='140' y='861' font-size='19'>朱线为一根单位针，横走 12/13，纵走 5/13。重叠只计一次。</text><text x='1337' y='861' text-anchor='end' fill='#54736a' font-size='18'>道码　·　句股术　邪田术　约分术</text></svg>

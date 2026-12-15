@@ -24,13 +24,13 @@ module Suan
     end
 
     def list(name)
-      items = @catalog.values.select { |i| !name || [i[:file],i[:fn]].include?(name) }
-      raise InputError, '未找到这个术篇或益名。' if items.empty?
+      items = @catalog.values.select { |i| !name || [i[:category],i[:file],i[:fn]].include?(name) }
+      raise InputError, '未找到这个类别、术篇或益名。' if items.empty?
       { ok: true, status: 'ok', items: items.map do |i|
         # 不对外使用网页的行号，术单增删时仍可按益名调用。
-        entry = i.slice(:file,:fn,:fields,:returns)
+        entry = i.slice(:category,:file,:fn,:fields,:returns)
         entry[:modes] = i[:alt] ? %w[base alt both] : %w[base]
-        if name
+        if name && !DIRS.key?(name)
           entry.merge!(i.slice(:book,:units,:limits))
           entry[:formula] = Formula.read(i[:file])
         end
@@ -87,7 +87,7 @@ module Suan
       item = @catalog[data['fn']]
       raise InputError, '未知益名，请用 --list 查 fn。' unless item
       mode = data.fetch('mode','base')
-      reply.merge!(item.slice(:file,:fn,:returns))
+      reply.merge!(item.slice(:category,:file,:fn,:returns))
       args = arguments(item[:fields],data['values'])
       code = Suan.script(item,args,mode)
       reply.merge!(mode: mode, values: args)
@@ -127,7 +127,7 @@ module Suan
       output.sync = true
       case argv.shift
       when '--list'
-        raise InputError, '用法：--list [术篇或益名]' if argv.size > 1
+        raise InputError, '用法：--list [古术或今术或术篇或益名]' if argv.size > 1
         output.puts JSON.generate(list(argv.first))
         0
       when '--run'

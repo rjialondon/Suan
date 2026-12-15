@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>算 · 古算试算台</title>
+<title>算 · 古今试算台</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--paper:#f8f6ee;--ink:#1f352e;--muted:#647068;--line:#d9dcd0;--green:#195644;--red:#a73923;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;--mono:Menlo,Consolas,monospace}
@@ -31,7 +31,11 @@ aside{border-right:1px solid var(--line);padding-right:24px;position:sticky;top:
 aside strong{letter-spacing:.15em}
 input,textarea,select{width:100%;min-width:0}
 #search{margin:13px 0;font-size:14px;padding:9px 11px}
-nav{overflow:auto;max-height:calc(100vh - 249px);min-height:185px;scrollbar-width:thin;scrollbar-color:#c5cabf transparent}
+#categories{display:flex;gap:2px;margin:10px 0 0;padding:3px;background:#edece2;border-radius:7px}
+#categories button{flex:1;padding:5px 0;color:#526359}
+#categories button[aria-pressed=true]{color:var(--green);background:#fffef9;box-shadow:0 1px 3px #24442c18;font-weight:600}
+#categories button:hover{color:var(--red)}
+nav{overflow:auto;max-height:calc(100vh - 300px);min-height:185px;scrollbar-width:thin;scrollbar-color:#c5cabf transparent}
 nav button{display:flex;align-items:center;width:100%;padding:9px;text-align:left;gap:13px;font-size:15px;margin:1px 0}
 .num{font:12px var(--mono);color:#818a80}
 nav button[aria-current=true]{background:#e4ebe0;color:var(--green);font-weight:600;box-shadow:inset 3px 0 var(--green)}
@@ -105,12 +109,15 @@ article{display:grid;grid-template-columns:minmax(0,1fr) minmax(356px,40%);colum
 <body>
 <div class="wrap">
 <header>
-  <div class="row"><span class="seal">算</span><h1>古算试算台</h1></div>
+  <div class="row"><span class="seal">算</span><h1>古今试算台</h1></div>
   <div class="row"><small id="live">本机香炉</small><button id="exit">退出</button></div>
 </header>
 <main>
 <aside>
   <div class="between"><strong>术目</strong><small id="count"></small></div>
+  <div id="categories" role="group" aria-label="按古今分术">
+    <button aria-pressed="true">全部</button><button aria-pressed="false">古术</button><button aria-pressed="false">今术</button>
+  </div>
   <input type="search" id="search" aria-label="搜索术名或益名" placeholder="搜术名、益名或书名" autocomplete="off">
   <nav id="list" aria-label="术目"></nav>
 </aside>
@@ -153,7 +160,7 @@ article{display:grid;grid-template-columns:minmax(0,1fr) minmax(356px,40%);colum
   <details id="call" hidden><summary>本次调用卷 · 试算.dao</summary><pre id="code"></pre>
     <div class="between"><small>以「道码」为当前目录，另存为试算.dao 后可用香炉复跑。</small><button class="minor" id="copy">复制调用卷</button></div>
   </details>
-  <details id="origin"><summary>原文、单位与停算条件</summary>
+  <details id="origin"><summary id="originLabel">原文、单位与停算条件</summary>
     <p id="citation"></p><p id="from"></p><p id="units"></p><p id="limits"></p>
   </details>
   <details id="source"><summary id="filename">查看术篇</summary><pre id="src"></pre></details>
@@ -177,6 +184,10 @@ async function request(url,input){
 const key=document.currentScript.nonce;
 const failure=e=>e instanceof TypeError?'本机试算台已断开。请重新双击「试算.command」。':e.message;
 const extra={
+  '挂谷':'陈针让每个方向都放得下一根单位针。转针还要让同一根针连续调头归位。输入面积上限的子与母，求足够的层数。',
+  '寻针':'输入针的横纵比例，找出所在扇和针尾参数的上下界。读位不足时保留余量。两界共用一个分母。',
+  '叠积':'求四扇叠放后真正占过的地，重叠只计一次。输入 1 到 5 层。最后两项是实占与摊开总面积 2 的比。',
+  '守维':'输入正整数 q，求维数 2−1/q 对应的二进方格覆盖代价下界。返回的四个数按 子 /（母 × 底的幂次方）读。',
   '逐等纳分':'从大单位到小单位分摊，每等的余数折入下一等。进率比原量少一项。',
   '逐等还列':'用各等商与最后的余数，依份数和进率倒推各等原量。',
   '逐等商余':'先求整数商，再把每次的余数按下一等进率细分。',
@@ -191,15 +202,34 @@ const extra={
   '正负':'选相并或相减，输入两个带符号的整数。'
 };
 function option(value,title){return new Option(title,value)}
+let category='全部';
+const accepts=item=>category==='全部'||category===item.category;
+for(const tab of $('categories').querySelectorAll('button')){
+  tab.onclick=()=>{
+    if(!active)return;
+    category=tab.textContent;
+    for(const btn of $('categories').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===tab));
+    $('search').value='';
+    const first=[...files.values()].find(group=>accepts(group[0]));
+    if(accepts(active))renderList();
+    else if(first)choose(first[0]);
+    $('list').scrollTop=0;
+    $('list').scrollLeft=0;
+    $('list').querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+}
 function renderList(){
   const q=$('search').value.trim(), list=$('list');
   list.textContent='';
+  let total=0;
   for(const [name,group] of files){
+    if(!accepts(group[0]))continue;
+    total++;
     const match=group.find(m=>m.fn.includes(q));
-    if(!match&&!name.includes(q)&&!group[0].book.includes(q))continue;
+    if(!match&&!name.includes(q)&&!group[0].book.includes(q)&&!group[0].category.includes(q))continue;
     const b=document.createElement('button');
     const num=document.createElement('span');
-    num.className='num';num.textContent=String(group[0].id+1).padStart(3,'0');
+    num.className='num';num.textContent=group[0].category==='今术'?'今':String(total).padStart(3,'0');
     b.append(num,name);
     if(group.length>1){
       const plus=document.createElement('span');plus.className='plus';plus.textContent=group.length+' 益';b.append(plus);
@@ -208,8 +238,8 @@ function renderList(){
     b.onclick=()=>choose(match||group[0]);
     list.append(b);
   }
-  texts('count',q?list.childElementCount+' / '+files.size:files.size+' 篇');
-  if(!list.children.length)texts('list','没有相符的术，试试「方田」。');
+  texts('count',q?list.childElementCount+' / '+total:total+' 篇');
+  if(!list.children.length)texts('list','本类没有相符的术。');
 }
 function resetOutput(){
   ++version;
@@ -259,7 +289,8 @@ function choose(item){
   method.value=item.fn;method.onchange=()=>choose(group.find(m=>m.fn===method.value));
   texts('meaning',extra[item.fn]||item.meaning);
   texts('citation',item.rule);texts('from',item.book);texts('units',item.units);texts('limits',item.limits);
-  texts('filename','查看术篇 · 道码/术/'+item.file+'.dao');
+  texts('originLabel',item.category==='今术'?'命题、单位与停算条件':'原文、单位与停算条件');
+  texts('filename','查看术篇 · 道码/'+item.folder+'/'+item.file+'.dao');
   $('source').open=false;texts('src','');
   $('mode').hidden=!item.alt;$('mode').value='base';
   const fields=$('fields');fields.textContent='';
@@ -280,6 +311,10 @@ function choose(item){
   if(item.fields.some(f=>f.title==='诸分'))hint='分子、分母成对填，用空格分开';
   if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';
   if(item.file==='筹算乘除术')hint='高位在前，每位之间留空格';
+  if(item.fn==='挂谷')hint='面积上限须为正，每扇片数为 2 的层次幂';
+  if(item.fn==='寻针')hint='横纵不能同时为零，读 1 至 30 位';
+  if(item.fn==='叠积')hint='只计静放的四扇，层数为 1 至 5';
+  if(item.fn==='守维')hint='阶 q 取正整数';
   texts('hint',hint);
   resetOutput();
 }

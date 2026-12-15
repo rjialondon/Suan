@@ -1,10 +1,10 @@
 # encoding: utf-8
 # 公式只写在术解中。页面与机读共用此处的分段，不参与起卷、计算或判题。
+require_relative '起卷'
 module Suan
   module Formula
     def self.read(file)
-      raise ArgumentError, '术名有误' unless /\A\p{Han}+\z/.match?(file)
-      path = File.join(__dir__,'..','术',file+'.md')
+      path = File.join(__dir__,'..',Suan::DIRS.fetch(Suan.category(file)),file+'.md')
       parts = File.read(path,encoding: 'UTF-8').split(/^## 现代数学公式\n/,-1)
       raise "#{file} 须有一节现代数学公式" unless parts.size == 2
       blocks = parts.last.split(/^## /,2).first.strip.split(/\n{2,}/).map do |block|
