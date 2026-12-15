@@ -697,14 +697,19 @@ if [ "${1:-}" = --缉古 ]; then
         }
         END {if(bad || n!=20 || k!=n)exit 1}
     ' ../文本底稿/緝古算經.md ../验例/缉古问次.md || die '请核《緝古算經》二十问的次序和行段。'
-    bash ../验例/对读.sh ../验例/仰观台术.tsv ../验例/龙尾堤术.tsv
-    for item in 仰观台术 龙尾堤术; do
+    bash ../验例/对读.sh ../验例/仰观台术.tsv ../验例/龙尾堤术.tsv ../验例/方圆仓窖术.tsv
+    # 入表号不等于书序。额外锁住已合六问，不能把同一条从题表、验卷和应答一并删去。
+    awk -F '\t' '
+        FNR>1 {if ($1!=sprintf("缉%02d",++n)) bad=1}
+        END {if(bad || n!=6) exit 1}
+    ' ../验例/仰观台术.tsv ../验例/龙尾堤术.tsv ../验例/方圆仓窖术.tsv || die '缉古相合六问的入表号有缺或错序。'
+    for item in 仰观台术 龙尾堤术 方圆仓窖术; do
         check 验 "$item"
         check 自验 "$item"
     done
     check 验用 缉古待校
     [ "$failed" -eq 0 ] || exit 1
-    printf '缉古二十问已定位。两问相合。以下为待校复算，另列。\n'
+    printf '缉古二十问已定位。六问相合。以下为待校复算，另列。\n'
     sed '$d' "$work/实得"
     exit 0
 fi
