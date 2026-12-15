@@ -1,0 +1,43 @@
+# encoding: utf-8
+# 只从 --自检 进入。这里的预期字样不能进入页面、术单或调用卷。
+module Suan
+  def self.check(lu)
+    items = catalog
+    by_name = items.map { |m| [m[:fn], m] }.to_h
+    files = Dir.glob(File.join(ROOT,'*.dao')).map { |f| File.basename(f,'.dao') }
+    abort '术单有重名或缺篇。' unless items.size == by_name.size && items.map { |i| i[:file] }.uniq.sort == files.sort
+    items.each do |i|
+      code = script(i,i[:fields].map { |f| f[:sample] },i[:alt] ? 'both' : 'base')
+      abort '卷首尾有误。' unless code.start_with?("震 卷首 展\n") && code.end_with?("艮 卷终\n")
+    end
+    puts "#{files.size} 篇，#{items.size} 个入口均可起卷。以下另换生数交香炉。"
+    [
+      ['约分',%w[18 27],'base','[2, 3]'],
+      ['约分',%w[18 28],'base','[9, 14]'],
+      ['约分',%w[300000000000000003 600000000000000006],'base','[1, 2]'],
+      ['合分',['1 2，1 7'],'both',"[9, 14]\n[9, 14]"],
+      ['方程新',["1 1 11\n2 1 18"],'alt','[7, 1, 4, 1]'],
+      ['正负',%w[13 -8 相减],'base','21']
+    ].each do |fn, values, mode, expected|
+      result = run(lu,script(by_name.fetch(fn),values,mode))
+      abort "#{fn} 实得有异 #{result[:output]}" unless result[:ok] && result[:output] == expected
+      puts "过  #{fn}  #{values.join(' | ').tr("\n",'；')}  →  #{result[:output].gsub("\n",'、')}"
+    end
+    stop = run(lu,script(by_name.fetch('约分'),%w[17 0],'base'))
+    abort '未见原术拒绝零母。' if stop[:ok] || !stop[:output].include?('约分术：母为零')
+    puts '过  零母交约分术停算'
+    [
+      ['约分',["2\n兑 0",'7']], ['约分',%w[1.5 3]], ['约分',[1,'3']],
+      ['约分',%w[9223372036854775808 1]], ['约分',['','2']], ['合分',['1,,2']],
+      ['正负',['1','2','另选']], ['方程新',["1 1 11\n\n2 1 18"]]
+    ].each do |fn, values|
+      begin
+        script(by_name.fetch(fn),values,'base')
+        abort "#{fn} 错收输入。"
+      rescue InputError
+        next
+      end
+    end
+    puts '过  8 组不合输入，均未起卷'
+  end
+end

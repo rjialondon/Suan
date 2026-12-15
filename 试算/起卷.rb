@@ -1,0 +1,130 @@
+# encoding: utf-8
+# 只组织术单、核输入字形、写最小调用卷并启动香炉。题里的运算全在道码/术。
+require 'tmpdir'
+
+module Suan
+  class InputError < StandardError; end
+  ROOT = File.expand_path('../道码/术', __dir__)
+  module_function
+
+  def catalog
+    rows = File.readlines(File.join(__dir__, '术单.tsv'), encoding: 'UTF-8', chomp: true).drop(1)
+    rows.map.with_index do |line,id|
+      file, fn, names, values, returns = line.split("\t")
+      raise "术单第#{id+2}行有异" unless [file,fn].all? { |x| /\A\p{Han}+\z/.match?(x) }
+      source = File.read(File.join(ROOT,file+'.dao'), encoding: 'UTF-8')
+      meta = source.scan(/^# ([^：\n]+)：(.*)$/).to_h
+      methods = source.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
+      signature = methods.fetch(fn)
+      args = names.split
+      vals = values.split('|')
+      raise "#{file} #{fn} 入数有异" unless args.size == vals.size && signature.count('"') == args.size*2 && args.size <= 10
+      fields = args.zip(vals).map do |title,raw|
+        kind = case raw
+               when /^\[\[/ then 'matrix'
+               when /^\[/ then 'list'
+               when /\// then 'choice'
+               else 'number'
+               end
+        choices = kind == 'choice' ? raw.split('/') : []
+        raise "选字有异" unless choices.all? { |w| /\A\p{Han}+\z/.match?(w) }
+        { title: title, kind: kind, choices: choices, sample: choices.first || raw.delete('[]').gsub('; ', "\n") }
+      end
+      {id: id, file: file, fn: fn, fields: fields, returns: returns,
+       alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
+       book: meta['出处'], rule: meta['原文'], units: meta['原制']}
+    end
+  end
+
+  def integer(s, label)
+    raise InputError, "#{label}须填十进整数。分数请分填子、母。" unless /\A-?(?:0|[1-9][0-9]*)\z/.match?(s)
+    digits = s.delete_prefix('-')
+    if digits.size > 19 || (digits.size == 19 && digits > '9223372036854775807')
+      raise InputError, "#{label}超过本入口的单整数范围。长数可用筹算乘除术，逐位输入。"
+    end
+    s
+  end
+
+  def row(s, label)
+    raise InputError, "#{label}须用空格或逗号分开整数，不能缺项。" unless /\A-?[0-9]+(?:(?:[ \t]*[,，][ \t]*|[ \t]+)-?[0-9]+)*\z/.match?(s)
+    parts = s.split(/[ \t,，]+/)
+    raise InputError, "#{label}每行至多 256 项。" if parts.size > 256
+    parts.map { |p| integer(p,label) }.join(' ')
+  end
+
+  def script(item, values, mode)
+    fields = item[:fields]
+    valid = values.is_a?(Array) && fields.size == values.size &&
+      values.all? { |v| v.is_a?(String) && v.valid_encoding? && v.bytesize <= 8192 && !v.include?("\0") }
+    raise InputError, '请按本术的输入项填写。' unless valid
+    raise InputError, '本术没有这个入口。' unless mode == 'base' || (item[:alt] && %w[alt both].include?(mode))
+    fn = item[:fn]
+    code = ['震 卷首 展', %Q(家人 "本篇" "术/#{item[:file]}.dao")]
+    calls = mode == 'base' ? [fn] : (mode == 'alt' ? [fn+'先约'] : [fn,fn+'先约'])
+    calls.each { |name| code << %Q(离 "#{name}" 本篇 "#{name}") }
+    args = fields.zip(values).map.with_index do |(field,raw),i|
+      label = field[:title]
+      s = raw.strip
+      raise InputError, "请填写「#{label}」。" if s.empty?
+      name = '入列' + '甲乙丙丁戊己庚辛壬癸'[i]
+      case field[:kind]
+      when 'number' then integer(s,label)
+      when 'choice'
+        raise InputError, "请重新选择#{label}。" unless field[:choices].include?(s)
+        %Q("#{s}")
+      when 'list'
+        code << %Q(小畜 "#{name}" #{row(s,label)})
+        name
+      when 'matrix'
+        lines = s.split(/\r?\n|[;；]/,-1)
+        raise InputError, '本入口最多容纳 16 行。' if lines.size > 16
+        code << %Q(小畜 "#{name}")
+        lines.each_with_index do |line,j|
+          key = '行'+'甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳'[j]
+          code << %Q(小畜 "#{key}" #{row(line.strip,label)})
+          code << %Q(小畜 "#{name}" #{key})
+        end
+        name
+      end
+    end
+    calls.each_with_index do |name,i|
+      dest = i.zero? ? '实得' : '另得'
+      code << %Q(召 #{name} #{args.join(' ')} = "#{dest}") << "兑 #{dest}"
+    end
+    (code << '艮 卷终').join("\n") + "\n"
+  end
+
+  def clock
+    Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  end
+
+  def run(lu, code)
+    started = clock
+    Dir.mktmpdir('suan-') do |dir|
+      File.symlink(ROOT,File.join(dir,'术'))
+      File.write(File.join(dir,'试算.dao'),code)
+      log = File.join(dir,'输出')
+      pid = Process.spawn(lu, '试算.dao', chdir: dir, in: File::NULL, out: log, err: [:child,:out])
+      stop = nil
+      until (pair = Process.waitpid2(pid, Process::WNOHANG))
+        stop = '本次超过 90 秒，已停止。' if clock-started > 90
+        stop = '本次输出超过 256 KiB，已停止。' if File.size(log) > 262144
+        if stop
+          begin
+            Process.kill('KILL',pid)
+          rescue Errno::ESRCH
+            # 子进程已经结束，仍要收取退出状态。
+          end
+          pair = Process.waitpid2(pid)
+          break
+        end
+        sleep 0.04
+      end
+      output = File.binread(log,262144).force_encoding('UTF-8').scrub.gsub(/\e\[[0-9;]*m/,'').strip
+      stop ||= '本次输出超过 256 KiB。' if File.size(log) > 262144
+      ok = !stop && pair.last.success? && !output.empty?
+      output = '香炉没有返回实得。' if output.empty?
+      { ok: ok, output: stop || output, code: code, ms: ((clock-started)*1000).round }
+    end
+  end
+end

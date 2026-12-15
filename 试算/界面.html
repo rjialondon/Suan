@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算 · 古算试算台</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#f8f6ee;--ink:#1f352e;--muted:#647068;--line:#d9dcd0;--green:#195644;--red:#a73923;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:#fffef9;padding:9px 12px}
+button,select,summary{cursor:pointer}
+button{border:0;background:none;font-size:14px;padding:7px 10px}
+button:hover,summary:hover{color:var(--red)}
+:focus-visible{outline:2px solid #be663f;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+h1,h2,p,pre,fieldset{margin:0}
+.wrap{max-width:1140px;padding:0 32px;margin:auto}
+header,.row,.between{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}
+header{height:90px;border-bottom:3px double #a8b2a4}
+h1,h2,.seal{font-family:var(--song)}
+.seal{background:var(--red);color:#fffaf0;font-size:30px;line-height:44px;text-align:center;font-weight:800;width:44px;border-radius:5px;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #fbead5}
+h1{font-size:22px;letter-spacing:.13em}
+small,.note,.tag,.num,#from{font-size:13px;color:var(--muted)}
+#live:before{content:"";display:inline-block;background:var(--green);width:7px;height:7px;border-radius:50%;margin-right:7px}
+#exit{border-left:1px solid var(--line);border-radius:0;padding:0 4px 0 15px}
+main{display:grid;grid-template-columns:244px minmax(0,1fr);gap:46px;margin:30px auto 50px}
+aside{border-right:1px solid var(--line);padding-right:24px;position:sticky;top:22px;align-self:start}
+aside strong{letter-spacing:.15em}
+input,textarea,select{width:100%;min-width:0}
+#search{margin:13px 0;font-size:14px;padding:9px 11px}
+nav{overflow:auto;max-height:calc(100vh - 249px);min-height:185px;scrollbar-width:thin;scrollbar-color:#c5cabf transparent}
+nav button{display:flex;align-items:center;width:100%;padding:9px;text-align:left;gap:13px;font-size:15px;margin:1px 0}
+.num{font:12px var(--mono);color:#818a80}
+nav button[aria-current=true]{background:#e4ebe0;color:var(--green);font-weight:600;box-shadow:inset 3px 0 var(--green)}
+nav button[aria-current=true] .num{color:inherit}
+.plus{margin-left:auto;color:#77897a;font-size:12px}
+article{min-width:0}
+#book{color:var(--red);letter-spacing:.06em;font-size:13px;line-height:1.6}
+h2{font-size:37px;line-height:1.35;margin:5px 0 10px;letter-spacing:.05em}
+#abacus{width:132px;flex-shrink:0;color:#987c4c;transform:rotate(-5deg);margin-right:9px}
+#meaning{max-width:42em}
+#method{width:auto;max-width:100%;margin:0 0 10px;padding:4px 12px;color:var(--green)}
+form{margin:24px 0 20px;border:1px solid var(--line);border-radius:10px;background:#fffefa;padding:20px 24px 23px}
+.heading{font-weight:650;letter-spacing:.12em}
+.minor{font-size:13px;color:var(--green);padding:3px 0}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:16px 0 18px}
+label{display:block;font-size:14px;color:#536259}
+label input,label textarea,label select{display:block;background:white;margin-top:4px;font:18px/1.5 var(--mono);color:#152c24}
+label select{font:inherit;font-size:16px}
+label textarea{resize:vertical}
+.wide{grid-column:1/-1}
+#run{background:var(--green);color:white;padding:10px 26px;font-size:16px;font-weight:500;letter-spacing:.12em;border-radius:6px}
+#run:hover{background:#103b30}
+#run span{opacity:.65;margin-left:16px}
+#mode{font-size:14px;width:auto;padding:8px 9px}
+#bar{flex-wrap:wrap}
+#result{padding:19px 24px;border-radius:9px;background:#eaf0e6;border:1px solid #d4dfcf;margin-bottom:20px;overflow-wrap:anywhere}
+#raw,#previous{max-height:330px;overflow:auto}
+#result.bad{background:#fcf0e6;color:#90361f;border-color:#edd4be}
+#result p{margin-top:6px}
+#raw,#previous,pre{font:15px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word}
+#raw{font-size:24px;color:var(--green);font-weight:600;margin:7px 0}
+.bad #raw{font-size:15px;color:inherit;font-weight:400}
+#previous{border-top:1px solid #cbd5c6;padding-top:10px;margin-top:12px;font-size:13px;color:#465d50}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-size:14px}
+details p{margin:8px 0}
+pre{background:#fffef9;border:1px solid var(--line);border-radius:6px;padding:15px;margin:12px 0;max-height:400px;overflow:auto;font-size:14px;tab-size:4}
+#citation{font:18px/1.85 var(--song);color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:790px){
+.wrap{padding:0 18px}header{height:73px}h1{font-size:19px}.seal{width:36px;line-height:36px;font-size:24px}
+main{display:block;margin:18px 0}aside{position:static;border:0;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:18px}
+nav{display:flex;overflow-x:auto;min-height:0}nav button{white-space:nowrap;gap:7px;width:auto;padding:7px 10px}nav .num{display:none}
+#search{margin:7px 0}#abacus{width:90px;margin:0}h2{font-size:30px}form,#result{padding:16px}#fields{gap:12px}#run{padding:10px 18px}#live{font-size:12px}.row{gap:9px}
+}
+@media(max-width:380px){#abacus,#run span,#live{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row"><span class="seal">算</span><h1>古算试算台</h1></div>
+  <div class="row"><small id="live">本机香炉</small><button id="exit">退出</button></div>
+</header>
+<main>
+<aside>
+  <div class="between"><strong>术目</strong><small id="count"></small></div>
+  <input type="search" id="search" aria-label="搜索术名或益名" placeholder="搜术名、益名或书名" autocomplete="off">
+  <nav id="list" aria-label="术目"></nav>
+</aside>
+<article>
+  <div class="between">
+    <div><div id="book"></div><h2 id="title">正在开卷</h2></div>
+    <svg id="abacus" viewBox="0 0 146 72" fill="none" stroke="currentColor" aria-hidden="true">
+      <rect width="142" height="68" x="2" y="2" rx="3" stroke-width="3"/>
+      <path d="M3 25H143" stroke-width="3"/>
+      <g id="rods"></g>
+    </svg>
+  </div>
+  <select id="method" aria-label="选择本篇的益"></select>
+  <p id="meaning"></p>
+  <form autocomplete="off">
+    <div class="between">
+      <span class="heading">输入</span>
+      <div class="row"><button class="minor" type="button" id="clear">清空</button><button class="minor" type="button" id="fill">填入例数</button></div>
+    </div>
+    <div id="fields"></div>
+    <div class="between" id="bar">
+      <select id="mode" aria-label="算法"><option value="base">原术</option><option value="alt">先约</option><option value="both">原术与先约同算</option></select>
+      <small id="hint"></small>
+      <button type="submit" id="run">试算<span>↵</span></button>
+    </div>
+  </form>
+  <section id="result" role="status">
+    <div class="between"><b class="heading" id="state">实得</b><small id="timing"></small></div>
+    <p class="note" id="input"></p><div id="raw"></div><p id="info" class="note"></p>
+    <div id="previous" hidden></div>
+  </section>
+  <details id="call" hidden><summary>本次调用卷 · 试算.dao</summary><pre id="code"></pre>
+    <div class="between"><small>以「道码」为当前目录，另存为试算.dao 后可用香炉复跑。</small><button class="minor" id="copy">复制调用卷</button></div>
+  </details>
+  <details id="origin"><summary>原文、单位与停算条件</summary>
+    <p id="citation"></p><p id="from"></p><p id="units"></p><p id="limits"></p>
+  </details>
+  <details id="source"><summary id="filename">查看术篇</summary><pre id="src"></pre></details>
+</article>
+</main>
+</div>
+<script nonce="__KEY__">
+'use strict';
+const $=id=>document.getElementById(id);
+const texts=(id,txt)=>$(id).textContent=txt||'';
+const form=document.querySelector('form'), historyById=new Map(), files=new Map();
+let active,controls=[],busy=false,version=0;
+async function request(url,input){
+  const options=input?{method:'POST',headers:{'Content-Type':'application/json','X-Suan':key},body:JSON.stringify(input)}:{};
+  const response=await fetch(url,options);
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'试算未成。');
+  return data;
+}
+const key=document.currentScript.nonce;
+const failure=e=>e instanceof TypeError?'本机试算台已断开。请重新双击「试算.command」。':e.message;
+const extra={
+  '逐等纳分':'从大单位到小单位分摊，每等的余数折入下一等。进率比原量少一项。',
+  '逐等还列':'用各等商与最后的余数，依份数和进率倒推各等原量。',
+  '逐等商余':'先求整数商，再把每次的余数按下一等进率细分。',
+  '逐等还实':'依次填整商、各等商和末余，按法和进率还原总量。',
+  '并积商余':'量和倍数逐项相配，求各积之和除以法的商和余。两列等长。',
+  '积还商余':'量乘倍数，再除以法，留下商与原尺度上的余数。',
+  '计满取足':'先算能装满几份、还剩多少，再算装完要几份、空出多少。',
+  '易物留余':'按两种物品的比率换算，分清整得、实余与折回本物的余量。',
+  '等数':'输入两个正整数，用更相减损求最大公约数。',
+  '开方退一位':'把上次开方所得的面、母和余积填回来，再求一位。',
+  '损益还本':'按先前的损益方向，从变后的子母倒推原量。',
+  '正负':'选相并或相减，输入两个带符号的整数。'
+};
+function option(value,title){return new Option(title,value)}
+function renderList(){
+  const q=$('search').value.trim(), list=$('list');
+  list.textContent='';
+  for(const [name,group] of files){
+    const match=group.find(m=>m.fn.includes(q));
+    if(!match&&!name.includes(q)&&!group[0].book.includes(q))continue;
+    const b=document.createElement('button');
+    const num=document.createElement('span');
+    num.className='num';num.textContent=String(group[0].id+1).padStart(3,'0');
+    b.append(num,name);
+    if(group.length>1){
+      const plus=document.createElement('span');plus.className='plus';plus.textContent=group.length+' 益';b.append(plus);
+    }
+    b.setAttribute('aria-current',String(active.file===name));
+    b.onclick=()=>choose(match||group[0]);
+    list.append(b);
+  }
+  texts('count',q?list.childElementCount+' / '+files.size:files.size+' 篇');
+  if(!list.children.length)texts('list','没有相符的术，试试「方田」。');
+}
+function resetOutput(){
+  ++version;
+  $('call').hidden=true;$('call').open=false;texts('code','');
+  $('result').className='';texts('timing','');texts('state','实得');texts('input','');texts('raw','');
+  texts('info','点「试算」后由香炉返回。输出顺序为 '+active.returns+'。');
+  const last=historyById.get(active.id);
+  $('previous').hidden=!last;
+  texts('previous',last?'上一笔 · '+last.input+'\n'+last.result:'');
+}
+function values(example){
+  controls.forEach((el,i)=>{el.value=example||el.tagName==='SELECT'?active.fields[i].sample:''});
+  resetOutput();controls[0].focus();
+}
+function choose(item){
+  active=item;renderList();
+  texts('title',item.file);texts('book',item.book.split(/[（。]/)[0].replace(/ *\d+[–—].*$/,''));
+  const group=files.get(item.file), method=$('method');
+  method.textContent='';method.hidden=group.length===1;
+  group.forEach(m=>method.add(option(m.fn,'调用 · '+m.fn)));
+  method.value=item.fn;method.onchange=()=>choose(group.find(m=>m.fn===method.value));
+  texts('meaning',extra[item.fn]||item.meaning);
+  texts('citation',item.rule);texts('from',item.book);texts('units',item.units);texts('limits',item.limits);
+  texts('filename','查看术篇 · 道码/术/'+item.file+'.dao');
+  $('source').open=false;texts('src','');
+  $('mode').hidden=!item.alt;$('mode').value='base';
+  const fields=$('fields');fields.textContent='';
+  controls=item.fields.map(f=>{
+    const label=document.createElement('label');label.textContent=f.title;
+    const el=document.createElement(f.kind==='choice'?'select':f.kind==='matrix'?'textarea':'input');
+    if(f.kind==='choice')f.choices.forEach(c=>el.add(option(c,c)));
+    else{
+      el.spellcheck=false;el.maxLength=8192;
+      el.placeholder=f.kind==='number'?'填整数':'用空格分开';
+      if(f.kind==='matrix')el.rows=4;
+    }
+    if(['matrix','list'].includes(f.kind)||item.fields.length===1)label.className='wide';
+    el.value=f.sample;label.append(el);fields.append(label);return el;
+  });
+  let hint='填整数，分数分填子、母';
+  if(item.fields.some(f=>f.kind==='list'))hint='各项以空格或逗号分开';
+  if(item.fields.some(f=>f.title==='诸分'))hint='分子、分母成对填，用空格分开';
+  if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';
+  if(item.file==='筹算乘除术')hint='高位在前，每位之间留空格';
+  texts('hint',hint);
+  resetOutput();
+}
+$('search').oninput=renderList;
+$('search').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('button')?.click()};
+$('fill').onclick=()=>values(true);$('clear').onclick=()=>values(false);
+form.oninput=resetOutput;
+form.onsubmit=async e=>{
+  e.preventDefault();if(busy||!active)return;
+  const item=active, values=controls.map(el=>el.value.trim()), mode=$('mode').value;
+  const input=values.map((s,i)=>item.fields[i].title+' '+s.replace(/\n/g,'；')).join(' · ');
+  resetOutput();const turn=version;
+  busy=true;$('run').disabled=true;texts('live','本机香炉 · 忙');
+  texts('state','香炉试算中…');texts('info','正在执行 '+item.file+'.dao');
+  const start=Date.now(), timer=setInterval(()=>{if(turn===version)texts('timing',Math.floor((Date.now()-start)/1000)+' 秒')},1000);
+  try{
+    const data=await request('/run',{id:item.id,mode,values});
+    if(version!==turn)return;
+    texts('timing',data.ms+' ms');texts('input',input);
+    texts('code',data.code);$('call').hidden=false;texts('copy','复制调用卷');
+    if(!data.ok){
+      $('result').className='bad';texts('state','香炉停算');texts('raw',data.output);texts('info','请核对输入或查看下方的停算条件。');return;
+    }
+    let result=data.output, state=mode==='alt'?'先约实得':'实得';
+    if(mode==='both'){
+      const lines=result.split('\n');
+      state='两路输出';
+      if(lines.length===2){
+        state=lines[0]===lines[1]?'两路印出的结果相同':'两路印出的结果有别';
+        result='原术  '+lines[0]+'\n先约  '+lines[1];
+      }
+    }
+    texts('state',state);texts('raw',result);texts('info','输出顺序为 '+item.returns);
+    historyById.set(item.id,{input:input+(mode==='alt'?' · 先约':''),result});
+  }catch(err){
+    if(version!==turn)return;
+    $('result').className='bad';texts('state','未能试算');texts('timing','');texts('info',failure(err));
+  }finally{clearInterval(timer);busy=false;$('run').disabled=false;if($('exit'))texts('live','本机香炉')}
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('code').textContent);texts('copy','已复制')}
+  catch{const range=document.createRange();range.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(range);texts('copy','已选中，请复制')}
+};
+$('source').ontoggle=async()=>{
+  if(!$('source').open)return;
+  const id=active.id;
+  try{const data=await request('/source?id='+id);if(active.id===id)texts('src',data.source)}
+  catch(e){if(active.id===id)texts('src',failure(e))}
+};
+$('exit').onclick=async()=>{
+  try{await request('/stop',{});document.querySelector('main').remove();texts('live','已退出，可关闭此页');$('exit').remove()}
+  catch(e){texts('live',failure(e))}
+};
+function draw(){
+  const g=$('rods'),svg=(name,attr)=>{
+    const el=document.createElementNS(g.namespaceURI,name);
+    for(const k in attr)el.setAttribute(k,attr[k]);g.append(el);
+  };
+  [2,5,7,3,8,1,6,4,2].forEach((n,i)=>{
+    const x=13+i*15;
+    svg('line',{x1:x,x2:x,y1:3,y2:69});
+    [8,n>=5?20:14,...[0,1,2,3,4].map(j=>j*6+(j<n%5?31:41))].forEach(y=>{
+      svg('rect',{x:x-5.8,y:y-2.4,width:11.6,height:4.8,rx:2.3,fill:i===4?'#a73923':'#846c46',stroke:'none'});
+    });
+  });
+}
+draw();
+request('/list').then(items=>{
+  items.forEach(m=>{if(!files.has(m.file))files.set(m.file,[]);files.get(m.file).push(m)});
+  choose(files.get('约分术')[0]);
+}).catch(e=>texts('title',failure(e)));
+</script>
+</body>
+</html>

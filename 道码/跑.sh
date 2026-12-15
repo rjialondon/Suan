@@ -37,6 +37,13 @@ fi
 [ -f "$lu" ] && [ -x "$lu" ] || die "香炉不可执行 $lu"
 cd "$base"
 
+if [ "${1:-}" = --试算 ]; then
+    shift
+    command -v ruby >/dev/null || die '本机需 Ruby 2.6 或更高版本。请参阅 试算/README.md。'
+    ruby -EUTF-8:UTF-8 "$base/../试算/开门.rb" "$lu" "$@"
+    exit 0
+fi
+
 # 公开术篇与验卷都只走普通卷可用的口。正常题不一定经过拒绝分支。
 awk '/^[[:space:]]*#/ {next}
      /【雷火丰卦】[[:space:]]+鸣停([[:space:]]|$)/ {
