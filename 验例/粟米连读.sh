@@ -68,13 +68,51 @@ FILENAME=="道码/验用/粟米通率.dao" {
         fail("通率列与率表不合 " name)
     next
 }
+FILENAME=="验例/粟米问次.md" {
+    if (match($0,/^[|] [0-9]+ [|] /)) {
+        title=$0
+        sub(/^[|] [0-9]+ [|] \[/,"",title)
+        sub(/\].*/,"",title)
+        names[++cnt]=title
+    }
+    if ($0 ~ /^[|] \[粟4[0-4]\]/) silk[40+rows++]=$0
+    next
+}
+FILENAME ~ /^验例\/(经率术|其率术|反其率术)\.tsv$/ {
+    if (FNR==1) next
+    ++n
+    expected=n<=37?"经率术":(n<=43?"其率术":"反其率术")
+    span=(n<=33?"634-640":(n<=37?"657-661":(n<=43?"702-709":"728-742")))
+    law=(n<=33?"639-640":(n<=37?"660-661":(n<=43?"707-709":"734-736")))
+    if (NF!=11 || $1!="粟" n || $3!=span || FILENAME!="验例/" expected ".tsv" || !names[n])
+        fail("三术题号、术注或题名不合 " $1)
+    id[n]=$1
+    q[n]="九章 · " $2 "</dt><dd>" $4 "<br>" $5 "</dd>"
+    legend[n]="术 · " law "</dt><dd>" lineart(law) "</dd>"
+    label[n]=$1 "</span><strong>" names[n] "</strong>"
+    if (n<=37) value[n]=pairstr($6,$7) " 钱"
+    else {
+        if ($7!=1 || split($8,p,/\//)!=3) fail("两份量须整，价与量须齐全 " $1)
+        unit=(n==38?"箇":(n==45?"翭":(n==46?"枚":"铢")))
+        value[n]=$6 " " unit " <i>＋</i> " p[2] " " unit
+        if (n>=40 && n<=44) {
+            split("一石 一钧 一斤 一两 一钱",units," ")
+            wantunit=units[n-39] (n==44?"多少铢":"多少钱")
+            priceunit=(n==44?" 铢":" 钱")
+            row="| [" $1 "](" expected ".tsv) | " wantunit " | " $6 " | " p[2] " | " p[1] priceunit "、" p[3] priceunit " |"
+            if (silk[n]!=row) fail("一笔丝的五问表不合 " $1)
+        }
+    }
+    notes[n]=$9 "。" $10 "。<br>还制　" $11 "。"
+    next
+}
 FILENAME=="开卷.html" {
     if (index($0,"<details id=\"p")) {
         card++
         if (!index($0,"<details id=\"p" card "\"")) fail("开卷序号不合")
     }
     if (index($0,"<summary>")) {
-        if (card!=++labels || !index($0,label[card]) || !index($0,value[card])) fail("题名或入答数串不合 " id[card])
+        if (card!=++labels || !index($0,label[card] "<span class=\"value\">" value[card] "</span></summary>")) fail("题名或入答数串不合 " id[card])
     }
     if (index($0,"<dt>九章 · ")) {
         if (card!=++asked || !index($0,q[card])) fail("问答不合 " id[card])
@@ -82,11 +120,15 @@ FILENAME=="开卷.html" {
     if (index($0,"<dt>术 · ")) {
         if (card!=++arts || !index($0,legend[card])) fail("题下术文不合 " id[card])
     }
+    if (card>31 && index($0,"<dt>读法</dt>")) {
+        if (card!=31+(++readings) || !index($0,"<dd class=\"notes\">" notes[card] "</dd>")) fail("三制与题表不合 " id[card])
+    }
 }
 END {
-    if (m!=20 || placed!=m || r!=20 || n!=31 || call!=n || card!=n || labels!=n || asked!=n || arts!=n)
-        fail("须对上二十物、三十一问、验卷和开卷页")
+    if (m!=20 || placed!=m || r!=20 || n!=46 || cnt!=n || call!=31 || card!=n || labels!=n || asked!=n || arts!=n || readings!=15 || rows!=5)
+        fail("须对上二十物、四十六问、换率验卷和开卷页")
     if (bad) exit 1
     print "粟米连读  " r " 物  " n " 问"
 }
-' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米通率.dao 开卷.html
+' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米通率.dao \
+    验例/粟米问次.md 验例/经率术.tsv 验例/其率术.tsv 验例/反其率术.tsv 开卷.html
