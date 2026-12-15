@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='905' viewBox='0 0 1200 905' role='img' aria-labelledby='题 解'>
+<title id='题'>七百三十八户分丝，余丝归谁？</title>
+<desc id='解'>按铢、絫、黍逐级分丝。朱色小格表示最后剩余的黍数，底格总数等于户数。</desc>
+<rect width='1200' height='905' fill='#faf7ed'/><g font-family='Songti SC, Noto Serif CJK SC, serif' fill='#193c3a'>
+<text x='70' y='90' font-size='48' font-weight='600'>分完丝，余下的一铢二黍归谁？</text>
+<text x='1130' y='88' font-size='23' text-anchor='end' fill='#81543a'>五曹算經　·　金曹</text>
+<text x='72' y='142' font-size='24'>二十七斤五两，合 10488 铢。每次只把余下的丝换小一等，仍分给 738 户。</text>
+<g font-family='PingFang SC, Noto Sans CJK SC, sans-serif'><path d='M70 172H1130 M70 227H1130 M70 478H1130' stroke='#bcc5ae'/>
+<g fill='#556b60' font-size='21'><text x='74' y='209'>本次可分</text><text x='428' y='209'>每户再得</text><text x='796' y='209'>全体还余</text></g>
+<g font-size='33' font-weight='600'><text x='74' y='282'>10488 铢</text><text x='428' y='282' fill='#106f63'>14 铢</text><text x='796' y='282' fill='#ab4429'>156 铢</text></g>
+<g transform='translate(0 300)'><path d='M848 0v12H104v10m-6-6 6 6 6-6' stroke='#b8886e' fill='none' stroke-width='1.6'/><rect x='394' width='148' height='24' fill='#faf7ed'/><text x='468' y='18' text-anchor='middle' fill='#8c5438' font-size='17'>余量 × 10</text></g>
+<g font-size='33' font-weight='600'><text x='74' y='364'>1560 絫</text><text x='428' y='364' fill='#106f63'>2 絫</text><text x='796' y='364' fill='#ab4429'>84 絫</text></g>
+<g transform='translate(0 382)'><path d='M848 0v12H104v10m-6-6 6 6 6-6' stroke='#b8886e' fill='none' stroke-width='1.6'/><rect x='394' width='148' height='24' fill='#faf7ed'/><text x='468' y='18' text-anchor='middle' fill='#8c5438' font-size='17'>余量 × 10</text></g>
+<g font-size='33' font-weight='600'><text x='74' y='446'>840 黍</text><text x='428' y='446' fill='#106f63'>1 黍</text><text x='796' y='446' fill='#ab4429'>102 黍</text></g>
+<text x='71' y='541' font-size='31' font-weight='600'>每户若再添一黍，须有 738 黍。如今只余 102 黍。</text>
+<g transform='translate(108 572)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<g transform='translate(108 591)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<g transform='translate(108 610)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<g transform='translate(108 629)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<g transform='translate(108 648)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<g transform='translate(108 667)'><rect width='984' height='15' fill='#d4dece'/><rect width='136' height='15' fill='#b24a2d'/></g>
+<path d='M116 572v110M124 572v110M132 572v110M140 572v110M148 572v110M156 572v110M164 572v110M172 572v110M180 572v110M188 572v110M196 572v110M204 572v110M212 572v110M220 572v110M228 572v110M236 572v110M244 572v110M252 572v110M260 572v110M268 572v110M276 572v110M284 572v110M292 572v110M300 572v110M308 572v110M316 572v110M324 572v110M332 572v110M340 572v110M348 572v110M356 572v110M364 572v110M372 572v110M380 572v110M388 572v110M396 572v110M404 572v110M412 572v110M420 572v110M428 572v110M436 572v110M444 572v110M452 572v110M460 572v110M468 572v110M476 572v110M484 572v110M492 572v110M500 572v110M508 572v110M516 572v110M524 572v110M532 572v110M540 572v110M548 572v110M556 572v110M564 572v110M572 572v110M580 572v110M588 572v110M596 572v110M604 572v110M612 572v110M620 572v110M628 572v110M636 572v110M644 572v110M652 572v110M660 572v110M668 572v110M676 572v110M684 572v110M692 572v110M700 572v110M708 572v110M716 572v110M724 572v110M732 572v110M740 572v110M748 572v110M756 572v110M764 572v110M772 572v110M780 572v110M788 572v110M796 572v110M804 572v110M812 572v110M820 572v110M828 572v110M836 572v110M844 572v110M852 572v110M860 572v110M868 572v110M876 572v110M884 572v110M892 572v110M900 572v110M908 572v110M916 572v110M924 572v110M932 572v110M940 572v110M948 572v110M956 572v110M964 572v110M972 572v110M980 572v110M988 572v110M996 572v110M1004 572v110M1012 572v110M1020 572v110M1028 572v110M1036 572v110M1044 572v110M1052 572v110M1060 572v110M1068 572v110M1076 572v110M1084 572v110' stroke='#faf7ed' stroke-width='1.5'/>
+<text x='600' y='729' font-size='22' text-anchor='middle'>每行 123 格，朱色 17 格。共 6 行。若连尾数也均分，每户还应得 17/123 黍。</text>
+<rect x='70' y='766' width='1060' height='92' rx='6' fill='#183f3c'/>
+<text x='600' y='824' font-size='30' text-anchor='middle' font-weight='600' fill='#fffbed'>每户 1421 黍 × 738 户 ＋ 公余 102 黍 ＝ 原丝 1048800 黍</text>
+</g></g></svg>

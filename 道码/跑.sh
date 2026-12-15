@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/金曹互读.dao|验用/逐等互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -209,12 +209,12 @@ check() {
 if [ "${1:-}" = --初读 ]; then
     shift
     if [ "$#" -eq 0 ]; then
-        set -- 今有 约分 平分 分粜推原 大衍通数 治历推闰
+        set -- 今有 约分 平分 分丝 分粜推原 大衍通数 治历推闰
     fi
     for name in "$@"; do
         case "$name" in
-            今有|约分|平分|分粜推原|大衍通数|治历推闰) ;;
-            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分粜推原、大衍通数、治历推闰。" ;;
+            今有|约分|平分|分丝|分粜推原|大衍通数|治历推闰) ;;
+            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分丝、分粜推原、大衍通数、治历推闰。" ;;
         esac
     done
     for name in "$@"; do
@@ -246,6 +246,32 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --金曹 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --金曹。'
+    bash ../验例/金曹对读.sh
+    for name in 金曹 金曹互读 逐等互核; do
+        printf '验  验用/%s.dao\n' "$name"
+        check 验用 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$name" in
+            金曹) sed '$d' "$work/实得" ;;
+            金曹互读) head -n 2 "$work/实得" ;;
+            逐等互核)
+                printf '逐等小题  '
+                head -n 1 "$work/实得"
+                printf '一除七的位数、末余与还实  '
+                sed -n '2p' "$work/实得" ;;
+        esac
+    done
+    if ! "$lu" 验用/金曹视图.dao >"$work/丝.svg" 2>"$work/图讯" ||
+        [ -s "$work/图讯" ] || ! cmp -s ../验例/七百三十八户分丝.svg "$work/丝.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/七百三十八户分丝.svg "$work/丝.svg" >&2 || :
+        die '金曹分丝复图有异。'
+    fi
+    printf '过  验用/金曹视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --卷上 ]; then
