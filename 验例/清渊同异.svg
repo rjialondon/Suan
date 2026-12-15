@@ -1,0 +1,100 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='720' viewBox='0 0 1180 720' role='img' aria-labelledby='题 说'>
+<title id='题'>清渊术 · 两法在哪一寸相合</title>
+<desc id='说'>水下股四十五，水上股四十。石下股从十九变到三十，石上股始终少二。原术所得逐渐加深，又术所得逐渐变浅，只有二十四处同得一百二十寸。</desc>
+<rect width='1180' height='720' fill='#faf8f0'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' font-size='18' fill='#173f40'>
+<text x='50' y='60' font-size='32' font-weight='bold'>清渊术</text><text x='185' y='58' font-size='24'>两法在哪一寸相合？</text>
+<path d='M788 50h56' stroke='#00796e' stroke-width='3'/><circle cx='816' cy='50' r='5' fill='#00796e'/><text x='856' y='57'>原术</text>
+<path d='M942 50h56' stroke='#ae4224' stroke-width='3' stroke-dasharray='8 5'/><rect x='965' y='45' width='10' height='10' fill='#ae4224'/><text x='1010' y='57'>又术照草</text>
+<path d='M50 91H1130' stroke='#a7bdb5'/><text x='50' y='126' fill='#496961' font-size='16'>所得水深（寸）</text>
+<path d='M99 150H1076M99 255H1076M99 360H1076M99 465H1076M99 570H1076' fill='none' stroke='#c7d8ce' stroke-width='1.5'/>
+<g text-anchor='end'><text x='83' y='156'>240</text><text x='83' y='261'>180</text><text x='83' y='366'>120</text><text x='83' y='471'>60</text><text x='83' y='576'>0</text></g>
+<path d='M542 360V570' stroke='#173f40' stroke-dasharray='3 5'/><path d='M542 340V253' stroke='#173f40'/>
+<rect x='422' y='181' width='240' height='73' rx='10' fill='#173f40'/>
+<g text-anchor='middle' fill='#faf8f0'><text x='542' y='209' font-size='16'>书题　石下股 24 寸</text><text x='542' y='238' font-size='21' font-weight='bold'>同得 120 寸</text></g>
+<text x='122' y='598' text-anchor='middle'>19</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<circle cx='488' cy='140' r='18' fill='#00796e'/>
+<path d='M488 1040m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='206' y='598' text-anchor='middle'>20</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='488' y1='140' x2='824' y2='280' stroke='#00796e'/>
+<line x1='488' y1='1040' x2='824' y2='1000' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='824' cy='280' r='18' fill='#00796e'/>
+<path d='M824 1000m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='290' y='598' text-anchor='middle'>21</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='824' y1='280' x2='1160' y2='420' stroke='#00796e'/>
+<line x1='824' y1='1000' x2='1160' y2='960' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='1160' cy='420' r='18' fill='#00796e'/>
+<path d='M1160 960m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='374' y='598' text-anchor='middle'>22</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='1160' y1='420' x2='1496' y2='560' stroke='#00796e'/>
+<line x1='1160' y1='960' x2='1496' y2='920' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='1496' cy='560' r='18' fill='#00796e'/>
+<path d='M1496 920m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='458' y='598' text-anchor='middle'>23</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='1496' y1='560' x2='1832' y2='700' stroke='#00796e'/>
+<line x1='1496' y1='920' x2='1832' y2='880' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='1832' cy='700' r='18' fill='#00796e'/>
+<path d='M1832 880m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='542' y='598' text-anchor='middle'>24</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='1832' y1='700' x2='2168' y2='840' stroke='#00796e'/>
+<line x1='1832' y1='880' x2='2168' y2='840' stroke='#ae4224' stroke-dasharray='34 17'/>
+</g>
+<text x='626' y='598' text-anchor='middle'>25</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='2168' y1='840' x2='2504' y2='980' stroke='#00796e'/>
+<line x1='2168' y1='840' x2='2504' y2='800' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='2504' cy='980' r='18' fill='#00796e'/>
+<path d='M2504 800m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='710' y='598' text-anchor='middle'>26</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='2504' y1='980' x2='2840' y2='1120' stroke='#00796e'/>
+<line x1='2504' y1='800' x2='2840' y2='760' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='2840' cy='1120' r='18' fill='#00796e'/>
+<path d='M2840 760m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='794' y='598' text-anchor='middle'>27</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='2840' y1='1120' x2='3176' y2='1260' stroke='#00796e'/>
+<line x1='2840' y1='760' x2='3176' y2='720' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='3176' cy='1260' r='18' fill='#00796e'/>
+<path d='M3176 720m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='878' y='598' text-anchor='middle'>28</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='3176' y1='1260' x2='3512' y2='1400' stroke='#00796e'/>
+<line x1='3176' y1='720' x2='3512' y2='680' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='3512' cy='1400' r='18' fill='#00796e'/>
+<path d='M3512 680m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='962' y='598' text-anchor='middle'>29</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='3512' y1='1400' x2='3848' y2='1540' stroke='#00796e'/>
+<line x1='3512' y1='680' x2='3848' y2='640' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='3848' cy='1540' r='18' fill='#00796e'/>
+<path d='M3848 640m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<text x='1046' y='598' text-anchor='middle'>30</text>
+<g transform='translate(0 570) scale(0.25 -0.25)' stroke-width='11'>
+<line x1='3848' y1='1540' x2='4184' y2='1680' stroke='#00796e'/>
+<line x1='3848' y1='640' x2='4184' y2='600' stroke='#ae4224' stroke-dasharray='34 17'/>
+<circle cx='4184' cy='1680' r='18' fill='#00796e'/>
+<path d='M4184 600m-17 -17h34v34h-34Z' fill='#ae4224'/>
+</g>
+<g transform='translate(0 570) scale(0.25 -0.25)'>
+<circle cx='2168' cy='840' r='36' fill='#173f40' stroke='#faf8f0' stroke-width='11'/>
+</g>
+<text x='584' y='636' text-anchor='middle' font-weight='bold'>望白石入下股（寸）</text>
+<text x='50' y='690' fill='#496961'>矩间 40 寸　·　水岸下股 45 寸、上股 40 寸　·　白石两股一起移动，始终相差 2 寸。书题以外均为自拟读数。</text>
+</g></svg>

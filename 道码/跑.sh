@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,44 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --清渊 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --清渊。'
+    bash ../验例/对读.sh ../验例/清渊术.tsv
+    for item in 清渊术 清渊还望 清渊逐股 清渊反造 清渊造景; do
+        case "$item" in
+            清渊术)   dir=验;   printf '验  原术与先约、又术算草与同得正深\n' ;;
+            清渊还望) dir=验用; printf '验  重矩分别求落差，再动四股各一寸\n' ;;
+            清渊逐股) dir=验用; printf '验  四股各取一至十，交叉相乘核同值判法\n' ;;
+            清渊反造) dir=验用; printf '验  从两差反造相合的下股，再移白石两股各一寸\n' ;;
+            清渊造景) dir=验用; printf '验  先定水深与两处平距，投影得四股后反求\n' ;;
+        esac
+        check "$dir" "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$item" in
+            清渊逐股)
+                printf '同得正深的四股  水下、水上、石下、石上\n'
+                head -n 4 "$work/实得"
+                printf '总组数、望水下股较长、同得正深  '
+                sed -n '5p' "$work/实得" ;;
+            清渊反造)
+                printf '按比例反造、同除三另造、移动后分歧  '
+                head -n 1 "$work/实得" ;;
+            清渊造景)
+                printf '原术还原、深有分、又术也还原  '
+                head -n 1 "$work/实得" ;;
+            *) sed '$d' "$work/实得" ;;
+        esac
+    done
+    printf '验  两式移股复图\n'
+    if ! "$lu" 验用/清渊视图.dao >"$work/清渊.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/清渊同异.svg "$work/清渊.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/清渊同异.svg "$work/清渊.svg" >&2 || :
+        exit 1
+    fi
+    printf '过  验用/清渊视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --重矩 ]; then
