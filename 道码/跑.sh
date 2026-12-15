@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,20 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --卷上 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --卷上。'
+    bash ../验例/对读.sh ../验例/校斛术.tsv
+    bash ../验例/卷上对读.sh
+    bash ../验例/粟米连读.sh
+    check 验 校斛术
+    [ "$failed" -eq 0 ] || exit 1
+    for name in 积步变米 仓曹 孙子三窖; do
+        check 验用 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+    done
+    printf '卷上  复得书答 9 问。旁读仓曹 11 问合，方窖 1 问存疑。孙子三窖 3 问合。\n'
     exit 0
 fi
 if [ "${1:-}" = --卷中 ]; then

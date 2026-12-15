@@ -147,7 +147,7 @@ abroad {
             words!=$worked) fail("推星依草答错位 " $1)
     } else if (worked) fail("意外的依草答 " $1)
     if (cell || !answer || where[$1]!=file || at[$1]!=FNR-1 ||
-        !index(expected[$1]," " words " ")) fail("另书应答错位 " $1)
+        !index(" " expected[$1] " "," " words " ")) fail("另书应答错位 " $1)
     assigned[$1]=1
     next
 }
