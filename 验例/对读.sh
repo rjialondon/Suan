@@ -28,6 +28,9 @@ FNR==1 {
     where=col["九章问答行"]
     note=col["注中所求"]
     lines=col["九章术注行"]
+    hui=col["并验·徽周"]
+    mi=col["并验·密周"]
+    if (FILENAME ~ /开圆术\.tsv$/ && (!hui || !mi)) fail("缺开圆的徽周或密周")
     if ($1!="题号" || !ans || (!(ask && where) && !(note && lines))) fail("请核题表列名")
     next
 }
@@ -35,6 +38,14 @@ FNR==1 {
     if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
     if (ask && where) {
         text=excerpt($where)
+        if (hui && mi) {
+            joined=text
+            gsub(/[()]/,"",joined)
+            lead=($1=="开圆01" ? "此依密率爲周" : "依密率爲周")
+            if (!$hui || !$mi || joined!=($ask "荅曰" $ans "於徽術當周" $hui "臣淳風等謹按" lead $mi)) {
+                fail("九章 " $where " 开圆注答不合"); next
+            }
+        }
         # 圆田、环田问中及方田答后的括注另读。只去成对的单层圆括注。
         gsub(/\([^()]*\)/,"",text)
         if (!$ask || (text!=($ask "荅曰" $ans) && text!=($ask "答曰" $ans))) {
