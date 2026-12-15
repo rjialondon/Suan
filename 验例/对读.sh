@@ -4,7 +4,7 @@ set -eu
 base=$(cd "$(dirname "$0")" && pwd)
 all=0
 if [ "$#" -eq 0 ]; then all=1; set -- "$base"/*.tsv; fi
-awk -F '\t' -v all="$all" -v indexfile="$base/均输问次.md" '
+awk -F '\t' -v all="$all" -v base="$base" '
 function fail(why) {
     printf "%s 第 %d 行 %s %s\n", FILENAME, FNR, $1, why > "/dev/stderr"
     bad=1
@@ -42,22 +42,27 @@ function checkgrain(t,   kind,terms,n,li,lh,both,prefix,middle,first) {
             $(col["并验·徽积辞"])!="三十三尺四百七十一分尺之四百五十七") fail("委米异数已变，须重校")
     } else if (li!=$(col["并验·徽积辞"])) fail("徽术积辞不合")
 }
-# 单表可独验。全表按商功、均输的原答所在行逐一销号。
+# 只认卷七买鸡题原处的「苔曰」。其余各问仍照底稿定答首。
+function answerline(k) {
+    if (k==2230) return book[k] ~ /^苔曰/
+    return book[k] ~ /^荅曰/
+}
+# 单表可独验。全表以答首行号逐问销号。
 function mark(span,   r,k,n,v) {
     split(span,r,"-")
     v=volume[r[1]+0]
     if (v<1 || v>9 || v!=volume[r[2]+0]) fail("原问须落在正文同一卷")
     counted[v]++
-    if (r[1]+0>=1711 && r[1]+0<=2187) {
-        for (k=r[1]+0;k<=r[2]+0;k++) if (book[k] ~ /^荅曰/) {
-            if (k in name6) fail("重复收录均输第 " k " 行")
-            name6[k]=FILENAME
-            sub(/^.*\//,"",name6[k])
-            name6[k]="[" $1 "](" name6[k] ")"
-            start6[k]=r[1]+0
+    if (v==6 || v==7) {
+        for (k=r[1]+0;k<=r[2]+0;k++) if (answerline(k)) {
+            if (k in entryat) fail("重复收录第 " k " 行")
+            entryat[k]=FILENAME
+            sub(/^.*\//,"",entryat[k])
+            entryat[k]="[" $1 "](" entryat[k] ")"
+            startat[k]=r[1]+0
             n++
         }
-        if (n!=1) fail("均输问答段应恰含一条荅曰")
+        if (n!=1) fail("每段应恰含一条原答")
         return
     }
     if (r[2]+0<1341 || r[1]+0>1692) return
@@ -82,32 +87,35 @@ function checkvolume(   k,starts,answers) {
     }
     if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
-# 卷六须逐问有题表。依底稿定顺序，核对链接和答首。
-function check6(   k,m,a,line,row,n,entry,href) {
-    for(k=1711;k<=2187;k++) {
-        if (book[k] ~ /^今有/) q6[++m]=k
-        if (book[k] ~ /^荅曰/) a6[++a]=k
+# 已算部分必须挂上题表。待算部分也要有问、答的正确位置。
+function checkindex(ch,first,endline,total,done,file,   k,m,a,line,row,n,entry,href,qpos,apos) {
+    for(k=first;k<=endline;k++) {
+        if (book[k] ~ /^今有/) qpos[++m]=k
+        if (answerline(k)) apos[++a]=k
     }
-    while ((getline line < indexfile)>0) {
+    while ((getline line < file)>0) {
         if (line !~ /^[|] [0-9]+ [|]/) continue
         split(line,row,/[|]/)
-        k=a6[++n]
-        if (!(k in name6)) {
-            print "卷六全表对读 缺均输第 " n " 问，答首 " k > "/dev/stderr"
-            bad=1
-            continue
+        k=apos[++n]
+        entry="待算"
+        if (n<=done) {
+            if (!(k in entryat) || startat[k]!=qpos[n]) {
+                print ch "全表对读 缺第 " n " 问或问首有误，答首 " k > "/dev/stderr"
+                bad=1
+                continue
+            }
+            entry=entryat[k]
         }
-        entry=name6[k]
-        href="](../文本底稿/九章算术.md#L" q6[n] ") "
+        href="](../文本底稿/九章算术.md#L" qpos[n] ") "
         if (row[2]!=" " n " " || !index(row[3],href) || row[4]!=" " k " " ||
-            row[5]!=" " entry " " || start6[k]!=q6[n]) {
-            print "卷六全表对读 请核第 " n " 问，答首 " k "，应列 " entry > "/dev/stderr"
+            row[5]!=" " entry " " || (n>done && k in entryat)) {
+            print ch "全表对读 请核第 " n " 问，答首 " k "，应列 " entry > "/dev/stderr"
             bad=1
         }
     }
-    close(indexfile)
-    if (n!=28 || a!=28 || m!=28) {
-        print "卷六全表对读 目录、起题与答辞须各二十八条" > "/dev/stderr"
+    close(file)
+    if (n!=total || a!=total || m!=total || counted[volume[first]]!=done) {
+        print ch "全表对读 目录、起题与答辞须各 " total " 条，已算 " done " 条" > "/dev/stderr"
         bad=1
     }
 }
@@ -198,7 +206,10 @@ FNR==1 {
         }
         # 圆田、环田问中及方田答后的括注另读。只去成对的单层圆括注。
         gsub(/\([^()]*\)/,"",text)
-        if (!$ask || (text!=($ask "荅曰" $ans) && text!=($ask "答曰" $ans))) {
+        # 卷七买鸡原字作「苔曰」。仅此四行按该字核，两边改写均须报错。
+        if ($where=="2228-2231") {
+            if (!$ask || text!=($ask "苔曰" $ans)) {fail("买鸡题须按底稿苔曰对读"); next}
+        } else if (!$ask || (text!=($ask "荅曰" $ans) && text!=($ask "答曰" $ans))) {
             fail("九章 " $where " 原问或原答不合"); next
         }
         if (all) mark($where)
@@ -214,7 +225,11 @@ FNR==1 {
     }
 }
 END {
-    if (all) {checkvolume();check6()}
+    if (all) {
+        checkvolume()
+        checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
+        checkindex("卷七",2224,2478,20,8,base "/盈不足问次.md")
+    }
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
     if (all) {
