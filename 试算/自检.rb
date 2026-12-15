@@ -22,6 +22,15 @@ module Suan
     end
     puts "#{files.size} 篇，#{items.size} 个入口均可起卷。以下另换生数交香炉。"
     [
+      ['自乘演段',['-7 2 3'],'both',"[9, -2, 4]\n[9, -2, 4]"],
+      ['列乘段',['-2 3'],'base','[4, -6, -6, 9]'],
+      ['五和',%w[5 12],'base','[17, 18, 25, 30, 20]'],
+      ['五较',%w[5 12],'base','[7, 8, 1, 6, 4]'],
+      ['一气混元',%w[240 25],'both',"[5, 12, 13, 4]\n[5, 12, 13, 4]"],
+      ['两仪化元',%w[14 2],'base','[5, 12, 13, 4]'],
+      ['三才运元',%w[2 2],'base','[5, 12, 13, 4]'],
+      ['四象会元',%w[4 2],'base','[6, 8, 10, 4, 28]'],
+      ['天元验式',['-2','4 0 -1'],'base','0'],
       ['方仓圆窖',%w[203 625 2 3 1 2 3],'both',"[5, 7, 7, 4]\n[5, 7, 7, 4]"],
       ['仓窖还元',%w[5 7 7 4],'both',"[7, 100, 77, 1250]\n[7, 100, 77, 1250]"],
       ['方圆窖',%w[5145 1 1 1 140 70],'both',"[70, 280, 210]\n[70, 280, 210]"],
@@ -96,6 +105,34 @@ module Suan
         [item.fetch(:purpose), title].all? { |key| machine.list(key)[:items] == by_file }
       puts "过  #{title} 两名同篇，#{entries.size} 益的输入、公式与停算条件一致"
     end
+    # 玉鉴两路的对照。整商命中而有余，仍须拒收。
+    [
+      ['两仪化元',[2,1],'base','开方有余'],
+      ['两仪化元',[7,1],'base','还句有余'],
+      ['三才运元',[1,2],'base','股弦较有余'],
+      ['三才运元',[3,1],'base','句弦较有余'],
+      ['三才运元',[2,1],'base','句长于股'],
+      ['四象会元',[5,6],'base','尺度有余'],
+      ['一气混元',[4,6],'alt','黄方有余'],
+      ['一气混元',[25,9],'base','没有整步句'],
+      ['一气混元',[0,9],'base','元积须正'],
+      ['五和',[3,5],'base','弦开不尽'],
+      ['五较',[4,3],'base','短边为句'],
+      ['天元验式',[2,[0,9223372036854775807]],'base','相乘越界']
+    ].each do |fn,values,mode,why|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因未合 #{why}，实得 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    [
+      ['自乘演段',[[4000000000,-4000000000,3]],%w[9 3 9]],
+      ['一气混元',[192000000000,18000],%w[6000 8000 10000 4000]]
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values)
+      abort "#{fn} 未见展开越界" unless r[:status]=='stopped' && r[:output].include?('相乘越界')
+      v=machine.answer('fn'=>fn,'values'=>values,'mode'=>'alt')
+      abort "#{fn} 先约后还原有异" unless v[:ok] && v[:result]['alt']==expected
+    end
+    puts '过  玉鉴十二笔停因、两笔大数展开越界而先约成'
     skew = machine.answer('fn'=>'移盖积方','values'=>[[[-1,0,0,3,0,0,1],[0,-2,1,0,2,1,1]]])
     abort '移盖未拦下异面两轴。' unless skew[:status]=='stopped' && skew[:output].include?('两轴异面')
     too_short = machine.answer('fn'=>'并囷','values'=>[3,8,[[1,0],[4,3],[0,1]]])

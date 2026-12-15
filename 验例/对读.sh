@@ -24,6 +24,13 @@ function excerpt(span,    r,k,s) {
 }
 # 原书、问答和算草按题号互锁。行号只在本书中有效，另书题目不进九章卷数。
 BEGIN {
+    source["玉图二"]="四元玉鉴 39-39 37-39"
+    source["玉图三"]="四元玉鉴 43-43 41-43"
+    source["玉图四"]="四元玉鉴 47-47 45-47"
+    source["玉假一"]="四元玉鉴 49-51 51-51"
+    source["玉假二"]="四元玉鉴 53-53 55-55"
+    source["玉假三"]="四元玉鉴 59-59 61-61"
+    source["玉假四"]="四元玉鉴 65-65 67-67"
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
@@ -159,6 +166,24 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
         t=t line
     }
     close(path)
+    # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
+    if (title=="四元玉鉴") {
+        if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
+        if ($1=="玉假一") {
+            if (index(t,"△一氣混元" $ask "答曰：" $ans "。草曰：立天元一為句，")!=1 ||
+                !index(t,"以一百六十二乘元積，相消")) fail("一气混元问答或通分依据有异")
+            jadeAsk++
+        } else if ($1=="玉假二" || $1=="玉假三" || $1=="玉假四") {
+            if (t!=(($1=="玉假二"?"兩儀化元":"") $ask "答曰：" $ans "。")) fail("假令原问或原答不合")
+            jadeAsk++
+        } else {
+            tail=($1=="玉图二"?"。考圖認之":($1=="玉图三"?"，共為二十五段也。":"，共為二十五段。"))
+            if (!index(t,$ask $ans tail)) fail("玉鉴演段图说与幂辞有异")
+            jadeFig++
+        }
+        elsewhere[$1]=1
+        return
+    }
     sep=($1~/^缉/ || $1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
     if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
     elsewhere[$1]=1
@@ -428,7 +453,8 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (jadeFig+jadeAsk) printf "四元玉鉴对读  卷首图说 %d 条  假令 %d 问\n",jadeFig,jadeAsk
     if (more["緝古算經"]) printf "缉古对读  正文 %d 问\n",more["緝古算經"]
     if (more["夏侯陽算經"]) printf "夏侯阳对读  正文 %d 问\n",more["夏侯陽算經"]
     if (more["海岛算经"]) printf "海岛对读  正文 %d 问\n",more["海岛算经"]
@@ -443,6 +469,7 @@ END {
 }
 ' "$base/../文本底稿/九章算术.md" "$@"
 if [ "$all" -eq 1 ]; then
+    ruby -EUTF-8 "$base/玉鉴问次.rb"
     bash "$base/粟米连读.sh"
     bash "$base/粮率对读.sh"
     bash "$base/损益对读.sh"
