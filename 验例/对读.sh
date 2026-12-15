@@ -82,7 +82,7 @@ function checkvolume(   k,starts,answers) {
     }
     if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
-# 卷六还在收题。只从原文定问序，核对问次表的链接、答首和已入表的题号。
+# 卷六须逐问有题表。依底稿定顺序，核对链接和答首。
 function check6(   k,m,a,line,row,n,entry,href) {
     for(k=1711;k<=2187;k++) {
         if (book[k] ~ /^今有/) q6[++m]=k
@@ -92,10 +92,15 @@ function check6(   k,m,a,line,row,n,entry,href) {
         if (line !~ /^[|] [0-9]+ [|]/) continue
         split(line,row,/[|]/)
         k=a6[++n]
-        entry=((k in name6)?name6[k]:"待算")
+        if (!(k in name6)) {
+            print "卷六全表对读 缺均输第 " n " 问，答首 " k > "/dev/stderr"
+            bad=1
+            continue
+        }
+        entry=name6[k]
         href="](../文本底稿/九章算术.md#L" q6[n] ") "
         if (row[2]!=" " n " " || !index(row[3],href) || row[4]!=" " k " " ||
-            row[5]!=" " entry " " || (k in name6 && start6[k]!=q6[n])) {
+            row[5]!=" " entry " " || start6[k]!=q6[n]) {
             print "卷六全表对读 请核第 " n " 问，答首 " k "，应列 " entry > "/dev/stderr"
             bad=1
         }
