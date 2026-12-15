@@ -25,6 +25,9 @@ BEGIN {
     source["衍04"]="数书九章 294-295 296-311"
     source["衍05"]="数书九章 313-315 316-335"
     source["衍06"]="数书九章 216-218 219-255"
+    source["衍07"]="数书九章 187-190 191-205"
+    source["衍08"]="数书九章 137-138 139-139"
+    source["衍09"]="数书九章 353-355 356-358"
 }
 function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     title=$foreign
@@ -59,7 +62,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
         t=t line
     }
     close(path)
-    sep=($1=="衍01"?"荅曰":"答曰")
+    sep=($1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
     if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
     elsewhere[$1]=1
     more[title]++

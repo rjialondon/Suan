@@ -16,7 +16,7 @@ from_wangtian() {
         *) die '这一版没有对应平台的香炉包，可用 XL 指定已有的香炉。' ;;
     esac
     pkg="${WANGTIAN_ROOT:-$base/../../望天}/香炉成品/香炉-$plat.tgz"
-    [ -f "$pkg" ] || die "缺望天原包 $pkg，请参阅 道码/README.md 或用 XL 指定香炉。"
+    [ -f "$pkg" ] || die "缺望天原包 ${pkg}，请参阅 道码/README.md 或用 XL 指定香炉。"
     if command -v sha256sum >/dev/null; then actual=$(sha256sum "$pkg")
     elif command -v shasum >/dev/null; then actual=$(shasum -a 256 "$pkg")
     else die '需要 sha256sum 或 shasum 核对原包。'; fi
@@ -42,7 +42,7 @@ awk '/^[[:space:]]*#/ {next}
      /【雷火丰卦】[[:space:]]+鸣停([[:space:]]|$)/ {
          print FILENAME ":" FNR " 仍在调用库私口鸣停"; bad=1
      }
-     END {if (bad) exit 1}' 术/*.dao 验/*.dao 自验/*.dao 验用/*.dao 停验/*.dao >&2 ||
+     END {if (bad) exit 1}' 术/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
 if [ "${1:-}" = --合余 ]; then
@@ -56,6 +56,21 @@ if [ "${1:-}" = --合余 ]; then
         exit 1
     fi
     printf '合余 441 组，303 组首数和周期相合，138 组无解均停\n'
+    exit 0
+fi
+
+if [ "${1:-}" = --斛历 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --斛历。'
+    printf '验  验用/斛历互核.dao\n'
+    rc=0
+    "$lu" 验用/斛历互核.dao >"$work/出" 2>"$work/鸣" || rc=$?
+    printf 'rc%s\n' "$rc" >>"$work/出"
+    if [ "$rc" -ne 0 ] || ! diff -u 验用/斛历互核.应 "$work/出" ||
+       ! awk '$0!="治历推闰术：气所弃不敷补朔" {bad=1} END {if (bad || NR!=90) exit 1}' "$work/鸣"; then
+        tail -n 5 "$work/出" "$work/鸣" >&2
+        die '斛历互核的实得、停数或鸣讯与预录不合。'
+    fi
+    printf '三斛 60 组。古历逐年走 3040 年。借补 100 组，55 组借补相合，45 组两路均停。\n'
     exit 0
 fi
 
@@ -182,6 +197,25 @@ check() {
         failed=$((failed + 1))
     fi
 }
+if [ "${1:-}" = --初读 ]; then
+    shift
+    if [ "$#" -eq 0 ]; then
+        set -- 今有 约分 平分 分粜推原 大衍通数 治历推闰
+    fi
+    for name in "$@"; do
+        case "$name" in
+            今有|约分|平分|分粜推原|大衍通数|治历推闰) ;;
+            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分粜推原、大衍通数、治历推闰。" ;;
+        esac
+    done
+    for name in "$@"; do
+        printf '读  %s\n' "$name"
+        check 初读 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+        head -n 1 "$work/实得"
+    done
+    exit 0
+fi
 if [ "${1:-}" = --行砖 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --行砖。'
     check 验用 行砖互核
