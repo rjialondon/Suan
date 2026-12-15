@@ -219,7 +219,7 @@ check() {
             初读/纳丝.dao) printf '过  %s  1 题（分得、还原共 %s 行）\n' "$src" "$count" ;;
             验用/兵曹.dao) printf '过  %s  %s 题（十一问合字，给绢一问依尺还丈）\n' "$src" "$count" ;;
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao|验用/纳分互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/缉古待校.dao|验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao|验用/纳分互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -672,6 +672,40 @@ if [ "${1:-}" = --递乘 ]; then
         die '递乘分格复图有异。'
     fi
     printf '过  验用/递乘分格.dao  复图逐字节相合\n'
+    exit 0
+fi
+if [ "${1:-}" = --缉古 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --缉古。'
+    (
+        cd ..
+        grep '  文本底稿/緝古算經.md$' 底稿.sha256 >"$work/缉古底稿"
+        if command -v sha256sum >/dev/null; then sha256sum -c "$work/缉古底稿"
+        else shasum -a 256 -c "$work/缉古底稿"; fi
+    )
+    # 逐个核书序、行段和链接，题段截至卷末书名之前。待校不列入相合题数。
+    awk -F'|' '
+        NR==FNR {
+            if (/^假令/) start[++n]=FNR
+            if ($0=="緝古算經") stop=FNR
+            next
+        }
+        /^\| [0-9]+ \|/ {
+            k++
+            endline=(k<n ? start[k+1] : stop)-1
+            label=" [" start[k] "–" endline "](../文本底稿/緝古算經.md#L" start[k] ") "
+            if ($2+0!=k || $3!=label) bad=1
+        }
+        END {if(bad || n!=20 || k!=n)exit 1}
+    ' ../文本底稿/緝古算經.md ../验例/缉古问次.md || die '请核《緝古算經》二十问的次序和行段。'
+    bash ../验例/对读.sh ../验例/仰观台术.tsv ../验例/龙尾堤术.tsv
+    for item in 仰观台术 龙尾堤术; do
+        check 验 "$item"
+        check 自验 "$item"
+    done
+    check 验用 缉古待校
+    [ "$failed" -eq 0 ] || exit 1
+    printf '缉古二十问已定位。两问相合。以下为待校复算，另列。\n'
+    sed '$d' "$work/实得"
     exit 0
 fi
 if [ "${1:-}" = --海岛 ]; then

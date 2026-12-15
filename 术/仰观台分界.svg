@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1320 686' width='1320' height='686' role='img' aria-labelledby='title desc'>
+<title id='title'>仰观台与羡道的两县分界</title>
+<desc id='desc'>台按高度横分。羡道按水平长度竖分，甲受左下斜楔，乙受右边上下两块。虚线只在乙县内部用于回算。</desc>
+<rect width='1320' height='686' rx='16' fill='#fbf8ef'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' fill='#203f37' font-size='21'>
+<text x='48' y='53' font-family='Songti SC,serif' font-size='34' font-weight='bold'>一台一道，两处分界</text>
+<text x='1272' y='51' text-anchor='end' font-size='19'>沿袤侧视　·　长度用尺，体积用立方尺</text>
+<path d='M48 79 H1272 M660 110 V641' stroke='#d5cdb9' stroke-width='2'/>
+<g font-weight='bold' font-size='25'><text x='48' y='127'>台　自下基给高</text><text x='704' y='127'>羡道　自初登给袤</text></g>
+<g stroke='#274e44' stroke-width='2.2' stroke-linejoin='round'>
+<polygon points='200,190 400,190 430,460 170,460' fill='#c6dfd2'/>
+<polygon points='170,460 430,460 440,550 160,550' fill='#f2cc9c'/>
+<polygon points='930,370 930,370 930,550 790,550' fill='#f2cc9c'/>
+<polygon points='1070,190 1070,190 1070,370 930,370' fill='#c6dfd2'/>
+<polygon points='930,370 1070,370 1070,550 930,550' fill='#92c4b2'/>
+</g>
+<path d='M170 460 H430 M930 370 V550' stroke='#a53e22' stroke-width='5'/>
+<path d='M930 370 H1070' stroke='#fbf8ef' stroke-width='3' stroke-dasharray='9 6'/>
+<path d='M130 550H470 M760 550H1100 M415 190H475 M451 460H475 M1085 190H1110 M1085 370H1110 M475 190V550 M1110 190V550' stroke='#8e8673' stroke-width='1.6'/>
+<g text-anchor='middle'>
+<text x='300' y='173'>上袤 100</text>
+<text x='300' y='587'>下袤 140</text>
+<text x='860' y='587'>甲袤 70</text>
+<text x='1000' y='587'>乙袤 70</text>
+<g font-weight='bold'><text x='300' y='300'>乙县</text><text x='300' y='496' fill='#844223'>甲县</text>
+<text x='300' y='339'> 1208250</text>
+<text x='300' y='527'> 531750</text>
+<text x='1000' y='449'>乙下层</text>
+<text x='1000' y='488'> 170100</text>
+</g></g>
+<text x='495' y='330'>乙高 135</text>
+<text x='495' y='512'>甲高 45</text>
+<text x='1128' y='288'>乙升 90</text>
+<text x='1128' y='465'>甲升 90</text>
+<path d='M908 273H970L1038 310 M834 410H864L901 490' stroke='#6a7764' stroke-width='1.6' fill='none'/>
+<g text-anchor='end'><text x='895' y='266'>乙上楔</text>
+<text x='895' y='299'> 100800</text>
+<text x='820' y='403' fill='#844223'>甲县</text>
+<text x='820' y='434'> 81900</text>
+</g><g font-size='21' font-weight='600' text-anchor='middle'>
+<text x='330' y='641'>甲乙交界　广 85　袤 130</text>
+<text x='990' y='641'>乙县所得　100800 + 170100 = 270900</text>
+</g></g></svg>

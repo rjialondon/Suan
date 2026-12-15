@@ -22,6 +22,12 @@ module Suan
     end
     puts "#{files.size} 篇，#{items.size} 个入口均可起卷。以下另换生数交香炉。"
     [
+      ['龙尾堤',['3 13','3','8','3','1','2'],'both',"[20, 40, 10, 30, 10, 15, 25, 20, 15, 40]\n[20, 40, 10, 30, 10, 15, 25, 20, 15, 40]"],
+      ['仰观台',%w[2 6 12 2 6 4 2 4],'base','[6, 2, 8, 4, 8]'],
+      ['羡道',%w[1 5 108 6 2 6],'base','[18, 10, 4, 12]'],
+      ['分台',%w[3 6 8 8 2 30],'base','[1, 1, 9, 2, 8, 1]'],
+      ['分道',%w[4 4 4 3 6],'base','[2, 2, 3, 2, 3, 2, 4, 1]'],
+      ['从开立方',%w[2 3 5 95],'base','[2, 57]'],
       ['挂谷',%w[转针 7 113],'base','[178, 5696, 11, 178]'],
       ['挂谷',%w[陈针 2 14],'base','[70, 0, 1, 7]'],
       ['寻针',%w[5 -12 5 5],'base','[4, 24, 24, 160, 5]'],
@@ -79,6 +85,35 @@ module Suan
       puts "过  #{title} 两名同篇，#{entries.size} 益的输入、公式与停算条件一致"
     end
     abort '今术应拦下零向量。' unless machine.answer('fn'=>'寻针','values'=>[5,0,0,5])[:status]=='stopped'
+    [
+      ['从开立方',[0,0,0,3],'隅廉方不可全空'],
+      ['仰观台',[1,1,5,1,0,0,0,0],'整数下界 2，本式余实 2'],
+      ['羡道',[1,1,1,12,104,40],'积不足以开出正广'],
+      ['分台',[1,1,1,1,2,3],'所给积已超全体'],
+      ['分道',[4,4,4,5,1],'道实未整']
+    ].each do |fn, values, reason|
+      stopped = machine.answer('fn'=>fn,'values'=>values)
+      abort "#{fn} 未在所期之处停算" unless stopped[:status]=='stopped' &&
+        stopped[:output].include?(reason) && stopped[:output].include?('断不立')
+    end
+    puts '过  仰观台五个入口均在所期之处停算'
+    [
+      [[[21,15979],1,1000,3,7,1],'分界不合整寸'],
+      [[[1],2,1,3,1,2],'主量按所用单位开不尽'],
+      [[[0,1],1,1,3,1,2],'本县人数须正'],
+      [[[1],1,3,3,1,2],'本县积未合整立方寸'],
+      [[[10_000_000_000_000_000],6,10_000_000_000_000_000,3,1,2],'逐因相乘越界'],
+      [[[2375,2378,5247],1980000,1,600,1200,4800],'逐因相乘越界']
+    ].each do |values,reason|
+      stopped = machine.answer('fn'=>'龙尾堤','values'=>values)
+      abort "龙尾堤停算未合 #{reason}，实得 #{stopped.inspect}" unless stopped[:status]=='stopped' &&
+        stopped[:output].include?(reason) && stopped[:output].include?('断不立')
+      if reason=='逐因相乘越界'
+        alt = machine.answer('fn'=>'龙尾堤','values'=>values,'mode'=>'alt')
+        abort '龙尾堤先约未能承接大数' unless alt[:ok]
+      end
+    end
+    puts '过  龙尾堤拦下零人、积不合整立方寸、主量与分界不合整寸，两笔大数原术停、先约成'
     root = machine.list('开立方')[:items].first
     abort '机读公式与术解不合。' unless root[:formula] == Formula.read('开立方术')
     # 首尾各一笔，中间的坏行都只能影响本行。整数越过常用浮点的连续整数范围。

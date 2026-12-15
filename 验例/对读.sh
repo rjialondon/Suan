@@ -64,6 +64,8 @@ BEGIN {
     source["衍09"]="数书九章 353-355 356-358"
     source["衍10"]="数书九章 414-415 416-478"
     source["衍11"]="数书九章 480-483 484-531"
+    source["缉01"]="緝古算經 105-143 144-186"
+    source["缉02"]="緝古算經 269-289 290-306"
     source["岛01"]="海岛算经 25-30 31-50"
     source["岛02"]="海岛算经 51-56 57-74"
     source["岛03"]="海岛算经 75-80 81-99"
@@ -153,7 +155,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
         t=t line
     }
     close(path)
-    sep=($1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
+    sep=($1=="缉02" || $1=="缉01" || $1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
     if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
     elsewhere[$1]=1
     if ($1=="衍11") {
@@ -422,7 +424,8 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (more["緝古算經"]) printf "缉古对读  正文 %d 问\n",more["緝古算經"]
     if (more["夏侯陽算經"]) printf "夏侯阳对读  正文 %d 问\n",more["夏侯陽算經"]
     if (more["海岛算经"]) printf "海岛对读  正文 %d 问\n",more["海岛算经"]
     if (more["孙子算经"] || more["数书九章"])
