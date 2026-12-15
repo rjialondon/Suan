@@ -1,0 +1,77 @@
+震 卷首 展
+# 九寸通作 531441 格，用 SVG 自己的坐标变换放入图中。道码的管长、差和宽都保留整比分数。
+家人 "相生" "相生.dao"
+离 "各管" 相生 "各管"
+离 "距首" 相生 "距首"
+家人 "互核" "互核.dao"
+离 "分式" 互核 "分式"
+
+益 "格数" "量" {
+    召 "子" 【巽为风卦】 项 量 0
+    召 "母" 【巽为风卦】 项 量 1
+    59049 除 母 = "每" "余"
+    讼 余 == 0
+    乾 "果" 每
+    震 "果" * 子
+}
+召 各管 = "诸管"
+兑 "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1240 952' width='1240' height='952' role='img' aria-labelledby='题 说'>"
+兑 "<title id='题'>从黃鍾到執始，还差多少？</title>"
+兑 "<desc id='说'>上生加原长的三分之一，下生减原长的三分之一。逐管列出精确寸数。先后两次上生到大呂。十二管之后再上生，執始比黃鍾短。</desc>"
+兑 "<rect width='1240' height='952' fill='#faf7ef'/>"
+兑 "<g font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif' fill='#193c3c'>"
+兑 "<text x='62' y='79' font-size='44' font-weight='600'>从黃鍾到執始，还差多少？</text>"
+兑 "<text x='1176' y='75' text-anchor='end' font-size='22'>算　／　三分损益</text>"
+兑 "<text x='65' y='130' font-size='23'>顺着《五經算術》每次拿上一管分成三份。<tspan fill='#116059'>上生，添一份。</tspan><tspan fill='#995e12'>下生，减一份。</tspan></text>"
+兑 "<path d='M64 157H1176M64 743H1176' stroke='#c7c1af'/>"
+兑 "<rect x='46' y='752' width='1148' height='54' rx='8' fill='#f3e4da'/>"
+兑 "<g font-size='20' fill='#51605b'><text x='64' y='197'>管名</text><text x='140' y='197'>相生</text><text x='1176' y='197' text-anchor='end'>管长（寸）</text></g>"
+乾 "寸" 0
+乾 "横" 212
+复 {
+    艮 寸 > 9 { 破 }
+    召 "标" 【离为火卦】 拼 "<g transform='translate(" 横 " 0)'><path d='M0 211V798' stroke='#c9c7b8' stroke-dasharray='3 5'/><text y='197' text-anchor='middle' font-size='19'>" 寸 "</text></g>"
+    兑 标
+    震 "寸" + 1
+    震 "横" + 84
+}
+乾 "位" 0
+乾 "纵" 236
+复 {
+    艮 位 >= 13 { 破 }
+    召 "行" 【巽为风卦】 项 诸管 位
+    召 "名" 【巽为风卦】 项 行 0
+    召 "生" 【巽为风卦】 项 行 1
+    召 "长" 【巽为风卦】 项 行 3
+    召 格数 长 = "宽"
+    召 分式 长 = "式"
+    乾 "色" "#22786d"
+    艮 生 == "下" { 乾 "色" "#ad742b" }
+    艮 位 == 0 { 乾 "色" "#193c3c" }
+    艮 位 == 12 {
+        乾 "纵" 779
+        乾 "色" "#ae4128"
+        召 距首 长 = "差"
+        召 格数 差 = "短"
+        乾 "通" 宽
+        震 "通" + 短
+        讼 通 == 531441
+    }
+    召 "起" 【离为火卦】 拼 "<g transform='translate(0 " 纵 ")' font-size='23' fill='" 色 "'><text x='64' y='8'>" 名 "</text><text x='148' y='8'>" 生 "</text>"
+    兑 起
+    召 "柱" 【离为火卦】 拼 "<svg x='212' y='-9' width='756' height='18' viewBox='0 0 531441 18' preserveAspectRatio='none'><rect width='" 宽 "' height='18'/></svg><text x='1176' y='8' text-anchor='end'>" 式 "</text></g>"
+    兑 柱
+    震 "纵" + 44
+    震 "位" + 1
+}
+召 "末" 【巽为风卦】 项 诸管 12
+召 "长" 【巽为风卦】 项 末 3
+召 距首 长 = "差"
+召 分式 差 = "短辞"
+召 格数 长 = "末格"
+召 "论" 【离为火卦】 拼 "<text x='63' y='864' font-size='31' font-weight='600'>中呂再上生，所得執始比起点短 <tspan fill='#ae4128'>" 短辞 " 寸</tspan></text>"
+兑 论
+召 "释" 【离为火卦】 拼 "<text x='65' y='913' font-size='22'>把每寸分为 59049 格。黃鍾占 531441 格，執始占 " 末格 " 格。最后一行是沿原法续推。</text>"
+兑 释
+兑 "</g></svg>"
+艮 卷终

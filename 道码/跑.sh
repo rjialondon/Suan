@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,33 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --损益 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --损益。'
+    bash ../验例/对读.sh ../验例/损益术.tsv ../验例/盈金术.tsv ../验例/重今有术.tsv ../验例/减分术.tsv
+    bash ../验例/损益对读.sh
+    check 验 损益术
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    for item in 十四减 九年仓耗 损益过关 十二管; do
+        case "$item" in
+            十四减) printf '孙子十四句。原句、所减、所余。末行与减01分读。\n';;
+            九年仓耗) printf '年次、照书累计耗升、另设逐年按余再耗、相差升数。\n';;
+            损益过关) printf '九章旧题。依次给每斤钱、原米斗、原金斤。\n';;
+            十二管) printf '五經算術。原句、长（寸）、实（一寸 19683）。執始只对整实，余和短数另算。\n';;
+        esac
+        check 验用 "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        sed '$d' "$work/实得"
+    done
+    if ! "$lu" 验用/律管视图.dao >"$work/管.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/三分损益.svg "$work/管.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/三分损益.svg "$work/管.svg" >&2 || :
+        die '三分损益复图有异。'
+    fi
+    printf '过  验用/律管视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --粮率 ]; then

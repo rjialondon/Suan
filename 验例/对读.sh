@@ -27,6 +27,12 @@ BEGIN {
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
+    source["孙04"]="孙子算经 513-514 515-515"
+    source["孙05"]="孙子算经 516-519 520-521"
+    source["孙06"]="孙子算经 545-546 547-548"
+    source["夏01"]="夏侯陽算經 570-572 573-574"
+    source["夏02"]="夏侯陽算經 575-577 578-579"
+    source["夏03"]="夏侯陽算經 672-674 675-676"
     source["衍01"]="数书九章 52-54 60-99"
     source["衍02"]="数书九章 279-279 280-291"
     source["衍03"]="数书九章 257-259 261-277"
@@ -396,7 +402,8 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (more["夏侯陽算經"]) printf "夏侯阳对读  正文 %d 问\n",more["夏侯陽算經"]
     if (more["海岛算经"]) printf "海岛对读  正文 %d 问\n",more["海岛算经"]
     if (more["孙子算经"] || more["数书九章"])
         printf "另书对读  孙子算经 %d 问  数书九章 %d 问\n",more["孙子算经"],more["数书九章"]
@@ -411,6 +418,7 @@ END {
 if [ "$all" -eq 1 ]; then
     bash "$base/粟米连读.sh"
     bash "$base/粮率对读.sh"
+    bash "$base/损益对读.sh"
     bash "$base/九章总账.sh"
     bash "$base/七库对读.sh"
     bash "$base/演纪对读.sh"
