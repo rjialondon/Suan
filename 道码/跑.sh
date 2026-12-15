@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/金曹互读.dao|验用/逐等互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -209,12 +209,12 @@ check() {
 if [ "${1:-}" = --初读 ]; then
     shift
     if [ "$#" -eq 0 ]; then
-        set -- 今有 约分 平分 分丝 分粜推原 大衍通数 治历推闰
+        set -- 今有 约分 平分 分丝 备席 分粜推原 大衍通数 治历推闰
     fi
     for name in "$@"; do
         case "$name" in
-            今有|约分|平分|分丝|分粜推原|大衍通数|治历推闰) ;;
-            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分丝、分粜推原、大衍通数、治历推闰。" ;;
+            今有|约分|平分|分丝|备席|分粜推原|大衍通数|治历推闰) ;;
+            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分丝、备席、分粜推原、大衍通数、治历推闰。" ;;
         esac
     done
     for name in "$@"; do
@@ -246,6 +246,43 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --集曹 ] || [ "${1:-}" = --集曹读卷 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 --集曹 或 --集曹读卷。'
+    bash ../验例/集曹对读.sh
+    check 验用 集曹读卷
+    [ "$failed" -eq 0 ] || exit 1
+    if [ "$1" = --集曹读卷 ]; then
+        printf '各题依次为问、答、术中的整数。第五问术末按书保留换麦的八千。\n'
+        sed '$d' "$work/实得"
+        exit 0
+    fi
+    for name in 集曹 集曹另问 满余互核; do
+        printf '验  验用/%s.dao\n' "$name"
+        check 验用 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$name" in
+            集曹) sed '$d' "$work/实得" ;;
+            集曹另问)
+                awk 'NR==1 {print "换麦  题答斛、依八千直除的子母、倒求的法 ",$0}
+                     NR==2 {print "整得、实余、余得子母、余本子母";print "麻  升率 ",$0}
+                     NR==3 {print "麻  斗率 ",$0}
+                     NR==4 {print "梨  按比例 ",$0}
+                     NR==5 {print "梨  整批另问，批、枚、余文 ",$0}
+                     NR==6 {print "满席、余客、备席、空位 ",$0}
+                     NR==7 {print "整除不添席 ",$0}
+                     NR==8 {print "夏侯阳 ",$0}' "$work/实得" ;;
+            满余互核) awk 'NR==1 {print "备席小题 ",$0} NR==2 {print "易物小题 ",$0}' "$work/实得" ;;
+        esac
+    done
+    if ! "$lu" 验用/集曹视图.dao >"$work/集.svg" 2>"$work/图讯" ||
+        [ -s "$work/图讯" ] || ! cmp -s ../验例/席与梨.svg "$work/集.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/席与梨.svg "$work/集.svg" >&2 || :
+        die '集曹复图有异。'
+    fi
+    printf '过  验用/集曹视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --金曹 ]; then

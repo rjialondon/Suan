@@ -1,0 +1,54 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 882' width='1200' height='882' role='img' aria-labelledby='题 义'>
+<title id='题'>同一个竒字，余下了什么？</title>
+<desc id='义'>二十三个座位中坐了十一人。五文三枚的梨，乘三除五以后余四。四份恰占一枚梨的五分之四，也值三分之四文。</desc>
+<rect width='1200' height='882' fill='#faf7ed'/><g fill='#173f3c' font-family='Songti SC, Noto Serif CJK SC, serif'>
+<text x='68' y='86' font-size='50' font-weight='600'>同一个「竒」字，余下了什么？</text><text x='1132' y='82' font-size='24' text-anchor='end' fill='#855842'>五曹算經　·　集曹</text>
+<path d='M70 122H1130 M70 402H1130' stroke='#a7b7ab'/>
+<text x='70' y='184' font-size='32' font-weight='600'>竒十一人</text>
+<g font-family='PingFang SC, Noto Sans CJK SC, sans-serif'>
+<text x='300' y='182' font-size='25'>533680 人，每席 23 人。坐满 23203 席后，还有 11 人。</text>
+<circle cx='94' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='140' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='186' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='232' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='278' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='324' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='370' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='416' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='462' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='508' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='554' cy='260' r='16' fill='#ad482b' stroke='#ad482b' stroke-width='2'/>
+<circle cx='600' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='646' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='692' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='738' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='784' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='830' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='876' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='922' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='968' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='1014' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='1060' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<circle cx='1106' cy='260' r='16' fill='#faf7ed' stroke='#879b8e' stroke-width='2'/>
+<text x='72' y='345' font-size='25'>再备一席，朱圈坐人，白圈空着。合计 23204 席，空 12 位。</text></g>
+<text x='70' y='464' font-size='32' font-weight='600'>竒四文</text><g font-family='PingFang SC, Noto Sans CJK SC, sans-serif'>
+<text x='300' y='463' font-size='25'>27833 文，五文买三枚梨。乘三除五，得 16699 枚，实余 4。</text>
+<text x='72' y='547' font-size='25'>折成梨</text>
+<rect width='106' height='40' x='302' y='519' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='414' y='519' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='526' y='519' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='638' y='519' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='750' y='519' rx='3' fill='#dce1d2'/>
+<text x='1130' y='547' text-anchor='end' fill='#9c3d25' font-size='30'>4/5 枚</text>
+<path d='M302 567v8h554v-8' fill='none' stroke='#577368' stroke-width='2'/>
+<text x='579' y='603' text-anchor='middle' font-size='20'>5 格是一枚</text>
+<text x='72' y='669' font-size='25'>折回钱</text>
+<rect width='106' height='40' x='302' y='641' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='414' y='641' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='526' y='641' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='638' y='641' rx='3' fill='#ad482b'/>
+<rect width='106' height='40' x='750' y='641' rx='3' fill='#dce1d2'/>
+<text x='1130' y='669' text-anchor='end' fill='#9c3d25' font-size='30'>4/3 文</text>
+<path d='M302 689v8h330v-8' fill='none' stroke='#577368' stroke-width='2'/>
+<text x='467' y='725' text-anchor='middle' font-size='20'>3 格是一文</text>
+<rect x='70' y='766' width='1060' height='76' rx='5' fill='#173f3c'/><text x='600' y='814' text-anchor='middle' font-size='25' fill='#fffbed'>两行朱格是同一笔余量。按比例换算，梨与钱只能记一次。</text></g></g></svg>
