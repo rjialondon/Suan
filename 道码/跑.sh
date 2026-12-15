@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,42 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --省算 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --省算。'
+    bash ../验例/省算对读.sh
+    check 验用 布绢省算
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --脚价 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --脚价。'
+    bash ../验例/对读.sh ../验例/定脚价术.tsv
+    bash ../验例/脚价对读.sh
+    check 验 定脚价术
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '逐位依次记钱实（氂）、整端或匹、余钱（氂）、进尺的实、尾辞。另验折绢和匹价。\n'
+    check 验用 脚价逐位
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '以下两题有异。依问、依答、依草分列，未入相合数。\n'
+    check 验用 脚价异数
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '自拟大数。另以长筹相加，再逐笔验各价所占的分数。\n'
+    check 验用 脚价合筹
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    if ! "$lu" 验用/脚价视图.dao >"$work/脚.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/一布三色.svg "$work/脚.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/一布三色.svg "$work/脚.svg" >&2 || :
+        die '一布三色复图有异。'
+    fi
+    printf '过  验用/脚价视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --损益 ]; then
