@@ -53,7 +53,7 @@ function mark(span,   r,k,n,v) {
     v=volume[r[1]+0]
     if (v<1 || v>9 || v!=volume[r[2]+0]) fail("原问须落在正文同一卷")
     counted[v]++
-    if (v==6 || v==7) {
+    if (v==6 || v==7 || v==8) {
         for (k=r[1]+0;k<=r[2]+0;k++) if (answerline(k)) {
             if (k in entryat) fail("重复收录第 " k " 行")
             entryat[k]=FILENAME
@@ -229,6 +229,7 @@ END {
         checkvolume()
         checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
         checkindex("卷七",2224,2478,20,20,base "/盈不足问次.md")
+        checkindex("卷八",2537,2845,18,0,base "/方程问次.md")
     }
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
