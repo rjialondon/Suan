@@ -88,8 +88,8 @@ function checkvolume(   k,starts,answers) {
     if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
 # 已算部分必须挂上题表。待算部分也要有问、答的正确位置。
-# 卷九先有第九问。跳着收题时用逗号隔开的已收问次，仍逐问核正次序。
-function checkindex(ch,first,endline,total,done,file,slots,   k,m,a,line,row,n,entry,href,qpos,apos,required) {
+# 卷九两处待校单列。其余每问须有唯一题号，逐问核正次序。
+function checkindex(ch,first,endline,total,done,file,   k,m,a,line,row,n,entry,href,qpos,apos,required) {
     for(k=first;k<=endline;k++) {
         if (ch=="卷九" && k==3212) {
             if (book[k] ~ /^有木去人/) qpos[++m]=k
@@ -103,7 +103,7 @@ function checkindex(ch,first,endline,total,done,file,slots,   k,m,a,line,row,n,e
         split(line,row,/[|]/)
         k=apos[++n]
         entry=(ch=="卷九" && (n==4 || n==7)) ? "待校" : "待算"
-        required=(slots=="" ? (n<=done) : index("," slots ",", "," n ","))
+        required=(ch=="卷九" ? (entry!="待校") : (n<=done))
         if (required) {
             if (!(k in entryat) || startat[k]!=qpos[n]) {
                 print ch "全表对读 缺第 " n " 问或问首有误，答首 " k > "/dev/stderr"
@@ -238,7 +238,12 @@ END {
         checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
         checkindex("卷七",2224,2478,20,20,base "/盈不足问次.md")
         checkindex("卷八",2537,2845,18,18,base "/方程问次.md")
-        checkindex("卷九",3003,3257,24,1,base "/句股问次.md","9")
+        checkindex("卷九",3003,3257,24,22,base "/句股问次.md")
+        if (excerpt("3019-3021")!="今有圓材徑二尺五寸欲爲方版令厚七寸問廣幾何荅曰二尺四寸五分" ||
+            excerpt("3050-3052")!="今有立木繫索其末委地三尺引索郤行去本八尺而索盡問索長幾何荅曰一丈二尺二十一分尺之一") {
+            print "卷九两处待校的问答已变，须重新核对" > "/dev/stderr"
+            bad=1
+        }
     }
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
