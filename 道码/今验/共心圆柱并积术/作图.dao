@@ -1,0 +1,47 @@
+震 卷首 展
+家人 "交篇" "../../今术/共心圆柱并积术.dao"
+离 "并囷" 交篇 "并囷"
+离 "截囷" 交篇 "截囷"
+离 "分囷" 交篇 "分囷"
+离 "合盖积方" 交篇 "合盖积方"
+小畜 "甲" 1 0
+小畜 "乙" 4 3
+小畜 "丙" 0 1
+# 此图固定为三轴 1:0、4:3、0:1 的中截，坐标每寸十格。图内面积和扣数由术篇给。
+小畜 "轴" 甲 乙 丙
+召 截囷 3 9 0 轴 = "面"
+召 "重" 【巽为风卦】 项 面 0
+召 "重母" 【巽为风卦】 项 面 1
+召 "共" 【巽为风卦】 项 面 2
+召 "共母" 【巽为风卦】 项 面 3
+讼 重母 == 1
+讼 共母 == 1
+乾 "铺" 6
+震 "铺" * 18
+震 "铺" * 3
+乾 "实" 铺
+震 "实" - 重
+兑 "<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='590' viewBox='0 0 1000 590' font-family='PingFang SC, Microsoft YaHei, sans-serif' fill='#163e3b' text-anchor='middle' role='img' aria-labelledby='title note'>"
+兑 "<title id='title'>交囷求积 · 同一层的两种计法</title><desc id='note'>半径三寸、半长九寸的三根圆柱。中截共有六边形和扣去重计后的分区。</desc>"
+兑 "<rect width='1000' height='590' fill='#faf7ed'/><path d='M500 32V552 M54 493H446 M554 493H946' stroke='#c5ccbf'/>"
+兑 "<g font-size='27' font-weight='600'><text x='250' y='51'>哪一块三根都有？</text><text x='750' y='51'>每块只算一次，怎样分？</text></g>"
+兑 "<g transform='translate(250 272) scale(2 -2)' stroke-width='1.2'>"
+兑 "<rect x='-90' y='-30' width='180' height='60' fill='#14796c' fill-opacity='.42' stroke='#176458'/>"
+兑 "<rect x='-30' y='-90' width='60' height='180' fill='#d6a04a' fill-opacity='.46' stroke='#a67324'/>"
+兑 "<path d='M90 30L54 78L-90 -30L-54 -78Z' fill='#5276aa' fill-opacity='.45' stroke='#446593'/>"
+兑 "<path d='M-90 0H90 M0 -90V90 M-72 -54L72 54' fill='none' stroke='#1f3a36' stroke-width='.65' stroke-dasharray='3 2'/>"
+兑 "<path d='M30 30H-10L-30 15V-30H10L30 -15Z' fill='#ad422d' stroke='#fff8ec'/></g>"
+召 "中题" 【离为火卦】 拼 "<text x='250' y='281' fill='white' font-weight='600' font-size='26'>" 共 "</text>"
+兑 中题
+兑 "<g transform='translate(750 272) scale(2 -2)' stroke='#faf7ed' stroke-width='1.3' stroke-linejoin='round'>"
+兑 "<path d='M0 0L90 30V-30H30Z M0 0L-90 -30V30H-30Z' fill='#20796b'/>"
+兑 "<path d='M0 0L90 30L54 78L30 60Z M0 0L-90 -30L-54 -78L-30 -60Z' fill='#5479a2'/>"
+兑 "<path d='M0 0L30 60V90H-30V30Z M0 0L-30 -60V-90H30V-30Z' fill='#ce963f'/>"
+兑 "<circle r='2' fill='#faf7ed'/></g>"
+召 "左辞" 【离为火卦】 拼 "<text x='250' y='531'>朱色六边形　" 共 " 平方寸</text>"
+召 "右辞" 【离为火卦】 拼 "<text x='750' y='531'>实占　" 铺 " − " 重 " ＝ " 实 " 平方寸</text>"
+兑 "<g font-size='23' font-weight='600'>"
+兑 左辞
+兑 右辞
+兑 "</g><g font-size='17' fill='#506d64'><text x='250' y='563'>虚线为轴向，过三柱正中横切</text><text x='750' y='563'>沿夹角的平分线分给最近的轴</text></g></svg>"
+艮 卷终
