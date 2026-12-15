@@ -53,7 +53,7 @@ function mark(span,   r,k,n,v) {
     v=volume[r[1]+0]
     if (v<1 || v>9 || v!=volume[r[2]+0]) fail("原问须落在正文同一卷")
     counted[v]++
-    if (v==6 || v==7 || v==8 || v==9) {
+    if (v==2 || v==6 || v==7 || v==8 || v==9) {
         for (k=r[1]+0;k<=r[2]+0;k++) if (answerline(k)) {
             if (k in entryat) fail("重复收录第 " k " 行")
             entryat[k]=FILENAME
@@ -235,6 +235,13 @@ FNR==1 {
 END {
     if (all) {
         checkvolume()
+        checkindex("卷二",477,743,46,31,base "/粟米问次.md")
+        if (book[457]!="粟率五十糲米三十" || book[458]!="粺米二十七糳米二十四" ||
+            book[577]!="術日以糳米求粟二十五之十三而一" ||
+            book[749]!="粟率五十糲米三十粺米二十七糳米二十四") {
+            print "卷二糳米两处原率或题下术文已变，须重新核对" > "/dev/stderr"
+            bad=1
+        }
         checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
         checkindex("卷七",2224,2478,20,20,base "/盈不足问次.md")
         checkindex("卷八",2537,2845,18,18,base "/方程问次.md")
@@ -254,3 +261,4 @@ END {
     }
 }
 ' "$base/../文本底稿/九章算术.md" "$@"
+if [ "$all" -eq 1 ]; then bash "$base/粟米连读.sh"; fi
