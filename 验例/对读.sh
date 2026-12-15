@@ -151,6 +151,14 @@ FNR==1 {
     if (ask && where) {
         text=excerpt($where)
         if (grain) checkgrain(text)
+        if ($1=="笼01" || FILENAME ~ /负笼术\.tsv$/) {
+            extra=excerpt($lines)
+            gsub(/[()]/,"",extra)
+            if (!lines || !col["并验·注答"] || !$(col["并验·注答"]) ||
+                !index(extra,"今負籠重六斗往還行一百步問返幾何荅曰" $(col["并验·注答"]) "術曰置重行率加十里以里法通之")) {
+                fail("负笼六斗注答不合"); next
+            }
+        }
         if (ha || ma) {
             joined=text
             gsub(/[()]/,"",joined)
