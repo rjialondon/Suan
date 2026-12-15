@@ -1,0 +1,71 @@
+震 卷首 展
+# 以每尺十二像素展开四笔余尺。长卷只画尾数，整疋另计。
+家人 "其率术" "../术/其率术.dao"
+离 "积还商余" 其率术 "积还商余"
+离 "并积商余" 其率术 "并积商余"
+小畜 "人列" 10 20 100 9870
+小畜 "给列" 30 20 15 9
+小畜 "颜色" "#225d58" "#bd9958" "#58988a" "#ae492b"
+乾 "疋法" 40
+召 并积商余 人列 给列 疋法 = "总商" "末余"
+兑 "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='956' viewBox='0 0 1200 956' role='img' aria-labelledby='题 义'>"
+兑 "<title id='题'>多出来的一疋，是哪一笔的？</title>"
+兑 "<desc id='义'>四笔绢分开计算，余二十、零、二十、三十尺。余量合起来七十尺，满四十尺进一疋，余三十尺。余尺换成丈可得三丈，底稿写的是三文。</desc>"
+兑 "<rect width='1200' height='956' fill='#faf7ed'/><g fill='#173f3c' font-family='Songti SC, Noto Serif CJK SC, serif'>"
+兑 "<text x='70' y='84' font-size='49' font-weight='600'>多出来的一疋，算谁的？</text><text x='1130' y='80' text-anchor='end' fill='#88553b' font-size='23'>五曹算經　·　兵曹</text>"
+兑 "<text x='72' y='137' font-size='25'>四等人各领不同尺数的绢。四十尺一疋，每笔先取整疋，余尺留到一起算。</text>"
+兑 "<g font-family='PingFang SC, Noto Sans CJK SC, sans-serif'><path d='M70 172H1130 M70 226H1130 M70 507H1130' stroke='#b0bcaa'/><g fill='#557166' font-size='22'>"
+兑 "<text x='80' y='208'>人数 × 每人尺数</text><text x='466' y='208' text-anchor='end'>整疋</text><text x='564' y='208'>余尺</text><text x='1128' y='208' text-anchor='end'>每条全长四十尺</text></g>"
+乾 "位" 0
+乾 "高" 280
+乾 "整并" 0
+乾 "合尺" 0
+乾 "条" ""
+乾 "横" 180
+乾 "全宽" 疋法
+震 "全宽" * 12
+复 4 {
+    召 "人" 【巽为风卦】 项 人列 位
+    召 "给" 【巽为风卦】 项 给列 位
+    召 "色" 【巽为风卦】 项 颜色 位
+    召 积还商余 人 给 疋法 = "商" "余"
+    震 "整并" + 商
+    震 "合尺" + 余
+    乾 "宽" 余
+    震 "宽" * 12
+    召 "笔" 【离为火卦】 拼 "<g transform='translate(0 " 高 ")' font-size='27'><text x='80'>" 人 " × " 给 "</text><text x='466' text-anchor='end'>" 商 "</text><text x='612' text-anchor='end'>" 余 "</text></g>"
+    兑 笔
+    乾 "上" 高
+    震 "上" - 21
+    召 "笔" 【离为火卦】 拼 "<g transform='translate(648 " 上 ")'><rect width='" 全宽 "' height='23' rx='3' fill='#e1e4d6'/><rect width='" 宽 "' height='23' rx='3' fill='" 色 "'/></g>"
+    兑 笔
+    艮 宽 > 0 {
+        召 "条" 【离为火卦】 拼 条 "<rect x='" 横 "' y='624' width='" 宽 "' height='48' fill='" 色 "'/><text x='"
+        宽 除 2 = "半" "尾"
+        震 "半" + 横
+        召 "条" 【离为火卦】 拼 条 半 "' text-anchor='middle' y='657' font-size='25' fill='#fffbed'>" 余 " 尺</text>"
+        震 "横" + 宽
+    }
+    震 "位" + 1
+    震 "高" + 64
+}
+合尺 除 疋法 = "添" "尾尺"
+讼 添 == 1
+讼 末余 == 尾尺
+乾 "比" 整并
+震 "比" + 添
+讼 比 == 总商
+召 "笔" 【离为火卦】 拼 "<text x='74' y='565' font-size='29'>先得 " 整并 " 疋，四笔还余 " 合尺 " 尺。把余尺接起来看。</text>"
+兑 笔
+兑 条
+乾 "界" 全宽
+震 "界" + 180
+召 "笔" 【离为火卦】 拼 "<path d='M180 686v8h" 全宽 "v-8 M" 界 " 600v82' stroke='#173f3c' fill='none' stroke-width='2'/>"
+兑 笔
+召 "笔" 【离为火卦】 拼 "<text x='420' y='734' text-anchor='middle' font-size='24'>满 " 疋法 " 尺，进一疋</text><text x='840' y='734' text-anchor='middle' font-size='24' fill='#9b3d24'>余 " 末余 " 尺</text>"
+兑 笔
+兑 "<rect x='70' y='772' width='1060' height='81' rx='5' fill='#173f3c'/>"
+召 "笔" 【离为火卦】 拼 "<text x='600' y='824' text-anchor='middle' font-size='31' fill='#fffbed'>" 整并 " 疋 ＋ " 添 " 疋 ＝ " 总商 " 疋，余 " 末余 " 尺</text>"
+兑 笔
+兑 "<text x='600' y='905' text-anchor='middle' font-size='22' fill='#754733'>换个次序，凑满四十尺的那一笔会变。总数相同，这一疋归在总账。</text></g></g></svg>"
+艮 卷终

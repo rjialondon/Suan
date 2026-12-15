@@ -195,8 +195,9 @@ check() {
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
+            验用/兵曹.dao) printf '过  %s  %s 题（十一问合字，给绢一问依尺还丈）\n' "$src" "$count" ;;
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -209,12 +210,12 @@ check() {
 if [ "${1:-}" = --初读 ]; then
     shift
     if [ "$#" -eq 0 ]; then
-        set -- 今有 约分 平分 分丝 备席 分粜推原 大衍通数 治历推闰
+        set -- 今有 约分 平分 分丝 备席 并绢 分粜推原 大衍通数 治历推闰
     fi
     for name in "$@"; do
         case "$name" in
-            今有|约分|平分|分丝|备席|分粜推原|大衍通数|治历推闰) ;;
-            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分丝、备席、分粜推原、大衍通数、治历推闰。" ;;
+            今有|约分|平分|分丝|备席|并绢|分粜推原|大衍通数|治历推闰) ;;
+            *) die "初读没有这一问 ${name}。可选今有、约分、平分、分丝、备席、并绢、分粜推原、大衍通数、治历推闰。" ;;
         esac
     done
     for name in "$@"; do
@@ -246,6 +247,47 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --兵曹 ] || [ "${1:-}" = --兵曹读卷 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 --兵曹 或 --兵曹读卷。'
+    bash ../验例/兵曹对读.sh
+    check 验用 兵曹读卷
+    [ "$failed" -eq 0 ] || exit 1
+    if [ "$1" = --兵曹读卷 ]; then
+        printf '各题依次为问、答、术中的整数。第六问另列夹注。\n'
+        sed '$d' "$work/实得"
+        exit 0
+    fi
+    for name in 兵曹 端匹对读 并积互核; do
+        printf '验  验用/%s.dao\n' "$name"
+        check 验用 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$name" in
+            兵曹)
+                sed '$d' "$work/实得"
+                printf '第七问原作「竒三文」，按尺还丈得「竒三丈」。底稿照存。\n' ;;
+            端匹对读)
+                awk 'NR==1 {print "每端、每匹的尺数  兵曹术文 ",$0}
+                     NR==2 {print "夏侯阳明文 ",$0}
+                     NR==3 {print "夏侯阳两问反求 ",$0}
+                     NR==4 {print "孙子依字连乘 ",$0}
+                     NR==5 {print "给布依兵曹  端、余寸 ",$0}
+                     NR==6 {print "给布试代孙子  端、余寸 ",$0}
+                     NR==7 {print "给绢  疋、余尺、折丈 ",$0}' "$work/实得" ;;
+            并积互核)
+                awk 'NR==1 {print "小数目逐笔互核 ",$0}
+                     NR==2 {print "排法总数、四笔各触发进位的次数 ",$0}
+                     NR==3 || NR==4 {print "积和位数、商、余 ",$0}' "$work/实得" ;;
+        esac
+    done
+    if ! "$lu" 验用/兵曹视图.dao >"$work/兵.svg" 2>"$work/图讯" ||
+        [ -s "$work/图讯" ] || ! cmp -s ../验例/四笔并绢.svg "$work/兵.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/四笔并绢.svg "$work/兵.svg" >&2 || :
+        die '兵曹复图有异。'
+    fi
+    printf '过  验用/兵曹视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --集曹 ] || [ "${1:-}" = --集曹读卷 ]; then
