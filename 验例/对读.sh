@@ -3,8 +3,14 @@
 set -eu
 base=$(cd "$(dirname "$0")" && pwd)
 all=0
+islands=0
+if [ "${1:-}" = --海岛 ]; then
+    [ "$#" -eq 1 ] || { echo '请单独运行 bash 验例/对读.sh --海岛。' >&2; exit 2; }
+    islands=1
+    set -- "$base"/{重差术,景差术,重矩术,清渊术,登望术}.tsv
+fi
 if [ "$#" -eq 0 ]; then all=1; set -- "$base"/*.tsv; fi
-awk -F '\t' -v all="$all" -v base="$base" '
+awk -F '\t' -v islands="$islands" -v all="$all" -v base="$base" '
 function fail(why) {
     printf "%s 第 %d 行 %s %s\n", FILENAME, FNR, $1, why > "/dev/stderr"
     bad=1
@@ -37,6 +43,8 @@ BEGIN {
     source["岛05"]="海岛算经 112-116 117-122"
     source["岛06"]="海岛算经 123-128 129-138"
     source["岛07"]="海岛算经 139-143 144-162"
+    source["岛08"]="海岛算经 163-167 168-179"
+    source["岛09"]="海岛算经 180-186 187-200"
 }
 # 从底稿独立分段。先核九问的首尾及索引，再核哪些题已入表。
 function islandfail(why) {
@@ -353,6 +361,10 @@ FNR==1 {
     }
 }
 END {
+    if (islands) {
+        checkislands()
+        if (more["海岛算经"]!=9) islandfail("海岛五篇须收齐九问")
+    }
     if (all) {
         for (id in source) if (!(id in elsewhere)) {
             print "另书缺问 " id > "/dev/stderr"

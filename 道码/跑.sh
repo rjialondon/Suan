@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,50 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --海岛 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --海岛。'
+    bash ../验例/对读.sh --海岛
+    : >"$work/九问"
+    for item in 重差术 景差术 重矩术 清渊术 登望术; do
+        printf '验  %s\n' "$item"
+        check 验 "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        sed '$d' "$work/实得" >>"$work/九问"
+    done
+    LC_ALL=C sort "$work/九问" >"$work/按问"
+    awk '$1!=sprintf("岛%02d",NR){bad=1}END{if(bad||NR!=9)exit 1}' "$work/按问" ||
+        die '五篇复算未按原书九问一一交卷。'
+    cat "$work/按问"
+    printf '海岛五篇，九问逐字相合。\n'
+    exit 0
+fi
+if [ "${1:-}" = --登望 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --登望。'
+    bash ../验例/对读.sh ../验例/登望术.tsv
+    for item in 登望术 登望原草 登望留余 登望造景; do
+        case "$item" in
+            登望术)   dir=验;   printf '验  望津、临邑原序与先约\n' ;;
+            登望原草) dir=验用; printf '验  照注换尺，末余二十寸俱退半之\n' ;;
+            登望留余) dir=验用; printf '验  法与余高各留余，再只移北却一步\n' ;;
+            登望造景) dir=验用; printf '验  先定两岸、邑长与广，再由两目取股\n' ;;
+        esac
+        check "$dir" "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        if [ "$item" = 登望造景 ]; then
+            printf '津数、津广有分、邑数、邑广有分  '
+        fi
+        sed '$d' "$work/实得"
+    done
+    printf '验  从上下两目复画两岸\n'
+    if ! "$lu" 验用/登望视图.dao >"$work/登望.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/登望两岸.svg "$work/登望.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/登望两岸.svg "$work/登望.svg" >&2 || :
+        exit 1
+    fi
+    printf '过  验用/登望视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --清渊 ]; then

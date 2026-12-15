@@ -1,0 +1,45 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='720' viewBox='0 0 1180 720' role='img' aria-labelledby='题 说'>
+<title id='题'>登山望津 · 北退二格，上登四格</title>
+<desc id='说'>自拟等格图。下目望南北两岸，所入相差三格。退二升四后再望南岸。还原津广九格，若漏去北退则误得十二格。</desc>
+<defs><pattern id='格' width='45' height='45' x='110' y='130' patternUnits='userSpaceOnUse'><path d='M0 45V0H45' fill='none' stroke='#d0ded3' stroke-width='1.5'/></pattern></defs>
+<rect width='1180' height='720' fill='#faf8f0'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' fill='#173f40' font-size='18'>
+<text x='48' y='57' font-weight='bold' font-size='32'>登山望津</text><text x='225' y='55' font-size='23'>上登四格，还要记住北退二格</text>
+<text x='1126' y='55' text-anchor='end'>海岛算经　·　第八问</text>
+<path d='M50 83H1130' stroke='#a7bdb5'/><rect x='110' y='130' width='901' height='451' fill='url(#格)'/>
+<path d='M110 130H200V310' stroke='#789a88' stroke-width='2' stroke-dasharray='5 5' fill='none'/>
+<rect x='605' y='580' width='405' height='24' rx='3' fill='#b6dbd3'/>
+<g transform='translate(200 580) scale(45 -45)' stroke-linecap='round'>
+<line x1='-2' y1='10' x2='-2' y2='8' stroke='#173f40' stroke-width='0.095'/>
+<line x1='-2' y1='8' x2='2' y2='8' stroke='#173f40' stroke-width='0.095'/>
+<line x1='0' y1='6' x2='0' y2='4' stroke='#173f40' stroke-width='0.095'/>
+<line x1='0' y1='4' x2='3' y2='4' stroke='#173f40' stroke-width='0.095'/>
+<line x1='3' y1='4' x2='6' y2='4' stroke='#ae4224' stroke-width='0.095'/>
+<line x1='-2' y1='10' x2='18' y2='0' stroke='#057c77' stroke-width='0.06'/>
+<line x1='0' y1='6' x2='18' y2='0' stroke='#057c77' stroke-width='0.06'/>
+<line x1='0' y1='6' x2='9' y2='0' stroke='#ae4224' stroke-width='0.06'/>
+<line x1='0' y1='0' x2='9' y2='0' stroke='#728e7d' stroke-width='0.05'/>
+<line x1='9' y1='0' x2='18' y2='0' stroke='#057c77' stroke-width='0.075'/>
+<circle cx='-2' cy='10' r='0.139' fill='#173f40' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='2' cy='8' r='0.139' fill='#057c77' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='0' cy='6' r='0.139' fill='#173f40' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='3' cy='4' r='0.139' fill='#ae4224' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='6' cy='4' r='0.139' fill='#057c77' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='18' cy='0' r='0.139' fill='#057c77' stroke='#faf8f0' stroke-width='0.043'/>
+<circle cx='9' cy='0' r='0.139' fill='#ae4224' stroke='#faf8f0' stroke-width='0.043'/>
+</g>
+<g font-size='17'><text x='53' y='136'>上目</text><text x='126' y='117'>退 2</text>
+<text x='210' y='157'>升 4</text><text x='146' y='316'>下目</text>
+<text x='64' y='182'>句 2</text><text x='154' y='363'>句 2</text></g>
+<text x='125' y='248'>上股 4</text><text x='224' y='428'>北岸 3</text><text x='385' y='429' fill='#ae4224'>入股里 3</text>
+<path d='M200 451v8h270v-8' stroke='#173f40' stroke-width='1.5' fill='none'/><text x='335' y='487' text-anchor='middle'>下股 6</text>
+<text x='550' y='608' fill='#ae4224'>北岸</text><text x='1025' y='608' fill='#057c77'>南岸</text>
+<path d='M605 617v7h405v-7' stroke='#173f40' stroke-width='1.5' fill='none'/>
+<text x='808' y='652' text-anchor='middle' font-size='22' font-weight='bold'>津广 9 格</text>
+<rect x='699' y='115' width='431' height='212' rx='14' fill='#e8efe6'/>
+<g font-size='19'><text x='730' y='159' font-weight='bold'>两次望南岸，一次望北岸</text>
+<text x='730' y='203'>法　2 × 6 ÷ 4 − 2 = 1</text>
+<text x='730' y='244'>北退折高　2 × 2 ÷ 4 = 1</text>
+<text x='730' y='285'>津广　(4 − 1) × 3 ÷ 1 = 9</text></g>
+<text x='50' y='687' fill='#496961' font-size='17'>自拟等格图　·　青线望南岸，朱线望北岸。漏记北退，按同样的读数会误算成 12 格。</text>
+</g></svg>
