@@ -1,0 +1,88 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='720' viewBox='0 0 1200 720' role='img' aria-labelledby='题 说'>
+<title id='题'>八十一乘一百八，五十四人分之</title>
+<desc id='说'>八十一格一行，共一百零八行。每两行首尾相接，得五十四行，每行一百六十二格。每人先拿六十二格，尚余一百格可分。右图竖虚线标记原来两行的接缝。</desc>
+<defs><pattern id='格' patternUnits='userSpaceOnUse' width='4' height='4' x='2' y='2'><path d='M0 4V0H4' fill='none' stroke='#fffdf6' stroke-width='1.2'/></pattern></defs>
+<rect width='1200' height='720' fill='#fbf8ee'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif' fill='#203a36'>
+<text x='50' y='44' fill='#996039' font-size='19' letter-spacing='2'>孫子算經　卷上　·　遞乘第三條</text>
+<text x='48' y='100' font-size='40' font-weight='600'>八千七百四十八，五十四人怎样分？</text>
+<text x='1140' y='97' font-size='20' text-anchor='end'>底稿第 237–240 行</text>
+<path d='M50 125H1150' stroke='#c7bda6'/>
+<text x='236' y='172' fill='#203a36' font-size='29' text-anchor='middle'>81 × 108 = 8748</text>
+<text x='236' y='199' fill='#14665c' font-size='18' text-anchor='middle'>两行一组</text>
+<rect x='74' y='210' width='324' height='432' fill='#88b6a2'/>
+<rect x='74' y='210' width='324' height='4' fill='#448372'/>
+<rect x='74' y='218' width='324' height='4' fill='#448372'/>
+<rect x='74' y='226' width='324' height='4' fill='#448372'/>
+<rect x='74' y='234' width='324' height='4' fill='#448372'/>
+<rect x='74' y='242' width='324' height='4' fill='#448372'/>
+<rect x='74' y='250' width='324' height='4' fill='#448372'/>
+<rect x='74' y='258' width='324' height='4' fill='#448372'/>
+<rect x='74' y='266' width='324' height='4' fill='#448372'/>
+<rect x='74' y='274' width='324' height='4' fill='#448372'/>
+<rect x='74' y='282' width='324' height='4' fill='#448372'/>
+<rect x='74' y='290' width='324' height='4' fill='#448372'/>
+<rect x='74' y='298' width='324' height='4' fill='#448372'/>
+<rect x='74' y='306' width='324' height='4' fill='#448372'/>
+<rect x='74' y='314' width='324' height='4' fill='#448372'/>
+<rect x='74' y='322' width='324' height='4' fill='#448372'/>
+<rect x='74' y='330' width='324' height='4' fill='#448372'/>
+<rect x='74' y='338' width='324' height='4' fill='#448372'/>
+<rect x='74' y='346' width='324' height='4' fill='#448372'/>
+<rect x='74' y='354' width='324' height='4' fill='#448372'/>
+<rect x='74' y='362' width='324' height='4' fill='#448372'/>
+<rect x='74' y='370' width='324' height='4' fill='#448372'/>
+<rect x='74' y='378' width='324' height='4' fill='#448372'/>
+<rect x='74' y='386' width='324' height='4' fill='#448372'/>
+<rect x='74' y='394' width='324' height='4' fill='#448372'/>
+<rect x='74' y='402' width='324' height='4' fill='#448372'/>
+<rect x='74' y='410' width='324' height='4' fill='#448372'/>
+<rect x='74' y='418' width='324' height='4' fill='#448372'/>
+<rect x='74' y='426' width='324' height='4' fill='#448372'/>
+<rect x='74' y='434' width='324' height='4' fill='#448372'/>
+<rect x='74' y='442' width='324' height='4' fill='#448372'/>
+<rect x='74' y='450' width='324' height='4' fill='#448372'/>
+<rect x='74' y='458' width='324' height='4' fill='#448372'/>
+<rect x='74' y='466' width='324' height='4' fill='#448372'/>
+<rect x='74' y='474' width='324' height='4' fill='#448372'/>
+<rect x='74' y='482' width='324' height='4' fill='#448372'/>
+<rect x='74' y='490' width='324' height='4' fill='#448372'/>
+<rect x='74' y='498' width='324' height='4' fill='#448372'/>
+<rect x='74' y='506' width='324' height='4' fill='#448372'/>
+<rect x='74' y='514' width='324' height='4' fill='#448372'/>
+<rect x='74' y='522' width='324' height='4' fill='#448372'/>
+<rect x='74' y='530' width='324' height='4' fill='#448372'/>
+<rect x='74' y='538' width='324' height='4' fill='#448372'/>
+<rect x='74' y='546' width='324' height='4' fill='#448372'/>
+<rect x='74' y='554' width='324' height='4' fill='#448372'/>
+<rect x='74' y='562' width='324' height='4' fill='#448372'/>
+<rect x='74' y='570' width='324' height='4' fill='#448372'/>
+<rect x='74' y='578' width='324' height='4' fill='#448372'/>
+<rect x='74' y='586' width='324' height='4' fill='#448372'/>
+<rect x='74' y='594' width='324' height='4' fill='#448372'/>
+<rect x='74' y='602' width='324' height='4' fill='#448372'/>
+<rect x='74' y='610' width='324' height='4' fill='#448372'/>
+<rect x='74' y='618' width='324' height='4' fill='#448372'/>
+<rect x='74' y='626' width='324' height='4' fill='#448372'/>
+<rect x='74' y='634' width='324' height='4' fill='#448372'/>
+<rect x='74' y='210' width='324' height='432' fill='url(#格)'/>
+<text transform='translate(53 426) rotate(-90)' font-size='19' text-anchor='middle'>108 行</text>
+<path d='M416 358H466m-14 -12 14 12 -14 12' fill='none' stroke='#996039' stroke-width='3'/>
+<text x='814' y='172' fill='#203a36' font-size='26' text-anchor='middle'>两行首尾相接，每人分一行</text>
+<path d='M490 236v-7h320v7 M818 236v-7h320v7' stroke='#887c65' stroke-width='1.5' fill='none'/>
+<text x='652' y='218' fill='#203a36' font-size='21' text-anchor='middle'>81</text>
+<text x='976' y='218' fill='#203a36' font-size='21' text-anchor='middle'>81</text>
+<rect x='490' y='246' width='248' height='216' fill='#3c8a79'/>
+<rect x='738' y='246' width='400' height='216' fill='#db8b61'/>
+<rect x='490' y='246' width='648' height='216' fill='url(#格)'/>
+<path d='M814 246v216' stroke='#72442c' stroke-width='2' stroke-dasharray='6 5'/>
+<text transform='translate(1168 354) rotate(-90)' font-size='19' text-anchor='middle'>54 行</text>
+<text x='614' y='499' fill='#14665c' font-size='22' text-anchor='middle'>按书每人分 62</text>
+<text x='938' y='499' fill='#ad452c' font-size='22' text-anchor='middle'>每人还能分 100</text>
+<text x='614' y='535' fill='#14665c' font-size='25' text-anchor='middle'>62 × 54 = 3348</text>
+<text x='938' y='535' fill='#ad452c' font-size='25' text-anchor='middle'>100 × 54 = 5400</text>
+<path d='M490 558H1138' stroke='#c7bda6'/>
+<text x='814' y='605' fill='#203a36' font-size='31' text-anchor='middle'>每人得　62 + 100 = 162</text>
+<text x='814' y='641' fill='#203a36' font-size='22' text-anchor='middle'>下一条正好写着「一百六十二人分之」</text>
+<text x='74' y='690' font-size='18' fill='#726751'>一格记一。左右两图总格数相同，右图虚线是两行的接缝。依题复画，底稿仍存「六十二」。</text>
+</g></svg>

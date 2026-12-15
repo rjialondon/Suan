@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,27 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --递乘 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --递乘。'
+    bash ../验例/递乘对读.sh
+    check 验用 孙子递乘
+    [ "$failed" -eq 0 ] || exit 1
+    printf '次  两因  积  人数  商  余  书答  算答\n'
+    awk '
+        NR<=11 {split($8,s,"人分之人得"); print $1,$2,$3,$4,$5,$6,$7,s[2],$9}
+        $1=="返验" {print "第" $2 "条，依书答乘回得", $3, "少", $4, "每人少", $5, "下条人数", $6}
+        $1=="换数" {print "自拟换数", $2, "乘", $3, "分与", $4, "人，商", $5, "余", $6}
+        $1=="续算" {print "自拟续算第" $2 "条", $3, "乘", $4, "分与", $5, "人，商", $6, "余", $7}
+    ' "$work/实得"
+    if ! "$lu" 验用/递乘分格.dao >"$work/递乘.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/递乘分格.svg "$work/递乘.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/递乘分格.svg "$work/递乘.svg" >&2 || :
+        die '递乘分格复图有异。'
+    fi
+    printf '过  验用/递乘分格.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --海岛 ]; then

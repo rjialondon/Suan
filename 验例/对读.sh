@@ -412,4 +412,5 @@ if [ "$all" -eq 1 ]; then
     bash "$base/七库对读.sh"
     bash "$base/演纪对读.sh"
     bash "$base/推星对读.sh"
+    bash "$base/递乘对读.sh"
 fi
