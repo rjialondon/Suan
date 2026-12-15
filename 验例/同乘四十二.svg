@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1240' height='786' viewBox='0 0 1240 786' role='img' aria-labelledby='题 说'>
+<title id='题'>同乘四十二，末位落在哪里？</title>
+<desc id='说'>每贯垫四十二文，从文算起退三等，得到整文。四十二匹绢从忽算起，退五等才看到整文与余忽。绿色是整文，朱色是余下的各位。</desc>
+<rect width='1240' height='786' fill='#faf6eb'/>
+<g fill='#193e39' font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif'>
+<text x='58' y='76' font-size='42' font-weight='600'>同乘四十二，末位落在哪里？</text>
+<text x='1180' y='74' text-anchor='end' font-size='22'>夏侯陽算經　·　进退位</text>
+<path d='M60 106H1180 M60 429H1180 M60 666H1180' stroke='#bfb9a3'/>
+<text x='102' y='160' font-size='25' text-anchor='middle'>百贯</text>
+<text x='204' y='160' font-size='25' text-anchor='middle'>十贯</text>
+<text x='306' y='160' font-size='25' text-anchor='middle'>贯</text>
+<text x='408' y='160' font-size='25' text-anchor='middle'>百文</text>
+<text x='510' y='160' font-size='25' text-anchor='middle'>十文</text>
+<text x='612' y='160' font-size='25' text-anchor='middle'>文</text>
+<text x='714' y='160' font-size='25' text-anchor='middle'>分</text>
+<text x='816' y='160' font-size='25' text-anchor='middle'>氂</text>
+<text x='918' y='160' font-size='25' text-anchor='middle'>毫</text>
+<text x='1020' y='160' font-size='25' text-anchor='middle'>絲</text>
+<text x='1122' y='160' font-size='25' text-anchor='middle'>忽</text>
+<g transform='translate(0 229)'><text x='60' font-size='27' font-weight='600'>夏十一　每贯垫四十二文</text><text x='1180' text-anchor='end' font-size='22'>六七因之　·　退 3 等</text>
+<g transform='translate(102 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>1</text></g>
+<g transform='translate(204 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>4</text></g>
+<g transform='translate(306 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>5</text></g>
+<g transform='translate(408 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>4</text></g>
+<g transform='translate(510 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>6</text></g>
+<g transform='translate(612 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>7</text></g>
+<g transform='translate(714 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>0</text></g>
+<g transform='translate(816 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>0</text></g>
+<g transform='translate(918 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>0</text></g>
+<text x='60' y='151' font-size='25'>3463500 × 42 = 145467000</text><text x='1180' text-anchor='end' y='151' font-size='26' font-weight='600'>145 貫 467 文  </text></g>
+<g transform='translate(0 473)'><text x='60' font-size='27' font-weight='600'>夏十二　四十二匹绢按匹计价</text><text x='1180' text-anchor='end' font-size='22'>七六因之　·　退 5 等</text>
+<g transform='translate(102 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>1</text></g>
+<g transform='translate(204 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>8</text></g>
+<g transform='translate(306 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>3</text></g>
+<g transform='translate(408 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>3</text></g>
+<g transform='translate(510 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>9</text></g>
+<g transform='translate(612 28)'><rect x='-42' width='84' height='75' rx='6' fill='#21685f'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>2</text></g>
+<g transform='translate(714 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>1</text></g>
+<g transform='translate(816 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>1</text></g>
+<g transform='translate(918 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>5</text></g>
+<g transform='translate(1020 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>4</text></g>
+<g transform='translate(1122 28)'><rect x='-42' width='84' height='75' rx='6' fill='#b04528'/><text y='54' text-anchor='middle' font-size='47' fill='#fffdf5' font-family='Menlo,monospace'>8</text></g>
+<text x='60' y='151' font-size='25'>436647894 × 42 = 18339211548</text><text x='1180' text-anchor='end' y='151' font-size='26' font-weight='600'>183 貫 392 文  一分一氂五毫四絲八忽</text></g>
+<text x='60' y='716' font-size='24'>青格是整文，朱格是文以下的各位。上题原钱以文记，每千文取四十二文。</text>
+<text x='60' y='756' font-size='24'>下题的匹价已细到忽，乘后依旧是忽。图中为读出整文，另退五等，余下的一万一千五百四十八忽照留。</text>
+</g></svg>

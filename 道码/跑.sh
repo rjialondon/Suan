@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,51 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --卷下 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --卷下。'
+    bash ../验例/对读.sh ../验例/损益术.tsv ../验例/定脚价术.tsv ../验例/进退位术.tsv
+    for subject in 损益 脚价 进退 省算 卷下; do
+        bash "../验例/${subject}对读.sh"
+    done
+    printf '以下按整卷复跑，含邻卷题。末行只数卷下总账标出的答辞。\n'
+    for name in 说诸分 脚价逐位 脚价异数 布绢省算; do
+        printf '验  验用/%s.dao\n' "$name"
+        check 验用 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+    done
+    for name in 损益术 定脚价术 进退位术; do
+        printf '验  验/%s.dao\n' "$name"
+        check 验 "$name"
+        [ "$failed" -eq 0 ] || exit 1
+    done
+    printf '说诸分  44 问  复得书答 42 问  复现差额 2 问（绢、米）\n'
+    exit 0
+fi
+if [ "${1:-}" = --进退 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --进退。'
+    bash ../验例/对读.sh ../验例/进退位术.tsv
+    bash ../验例/进退对读.sh
+    printf '商余等依次为整筹、余筹和所退的十进位数。\n'
+    check 验 进退位术
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '末三行依次列正、脚、试从总额直接扣两成所得、两种读法之差。米脚列推算值，添一文为设问。\n'
+    check 验用 身外加减
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '先消列两因与尚须退的等数。后两次退位都从全积起算。\n'
+    check 验用 进退长筹
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    if ! "$lu" 验用/进退视图.dao >"$work/位.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/同乘四十二.svg "$work/位.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/同乘四十二.svg "$work/位.svg" >&2 || :
+        die '同乘四十二复图有异。'
+    fi
+    printf '过  验用/进退视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --省算 ]; then
