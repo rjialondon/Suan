@@ -1,0 +1,83 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1240' height='1008' viewBox='0 0 1240 1008' role='img' aria-labelledby='题 说明'>
+<title id='题'>十个人的余钱，合起来有多少？</title>
+<desc id='说明'>每人不足一文的部分各涂一行，四十一格为一文。依次把余格排在一起，正好五文。录事参军两人的四十二格合成一文还余一格。</desc>
+<rect width='1240' height='1008' fill='#fbf8ee'/>
+<g font-family='PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif' fill='#193d38'>
+<text x='70' y='80' font-weight='600' font-size='43'>十个人的余钱，合起来有多少？</text>
+<text x='1170' y='78' text-anchor='end' font-size='23'>夏侯陽算經　·　分祿料</text>
+<text x='72' y='129' font-size='23'>可分 52,200 文，按十人的份数分账。右边每行四十一格，满一行才够一文。</text>
+<path d='M70 158H1170 M70 208H1170 M70 700H1170' stroke='#a9b7a8'/>
+<g font-size='20' fill='#56665e'><text x='72' y='192'>职名</text><text x='265' y='192'>份数</text><text x='380' y='192'>整文</text><text x='516' y='192'>余文</text><text x='638' y='192'>每格是四十一分之一文</text></g>
+<g transform='translate(0 236)' font-size='23'><text x='72' y='8'>太守</text><text x='286' y='8' text-anchor='middle'>10</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>12731</text><text x='574' y='8'>29/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h377' stroke='#155d58'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M72 817h145' stroke='#155d58'/>
+</g>
+<g transform='translate(0 284)' font-size='23'><text x='72' y='8'>别驾</text><text x='286' y='8' text-anchor='middle'>7</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>8912</text><text x='574' y='8'>8/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h104' stroke='#287d74'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M217 817h40' stroke='#287d74'/>
+</g>
+<g transform='translate(0 332)' font-size='23'><text x='72' y='8'>司马</text><text x='286' y='8' text-anchor='middle'>5</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>6365</text><text x='574' y='8'>35/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h455' stroke='#67988a'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M257 817h20' stroke='#67988a'/>
+<path d='M295 817h155' stroke='#67988a'/>
+</g>
+<g transform='translate(0 380)' font-size='23'><text x='72' y='8'>录事参军 甲</text><text x='286' y='8' text-anchor='middle'>3</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>3819</text><text x='574' y='8'>21/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h273' stroke='#a6422c'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M450 817h50' stroke='#a6422c'/>
+<path d='M518 817h55' stroke='#a6422c'/>
+</g>
+<g transform='translate(0 428)' font-size='23'><text x='72' y='8'>录事参军 乙</text><text x='286' y='8' text-anchor='middle'>3</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>3819</text><text x='574' y='8'>21/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h273' stroke='#d17647'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M573 817h105' stroke='#d17647'/>
+</g>
+<g transform='translate(0 476)' font-size='23'><text x='72' y='8'>司仓参军</text><text x='286' y='8' text-anchor='middle'>3</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>3819</text><text x='574' y='8'>21/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h273' stroke='#155d58'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M678 817h45' stroke='#155d58'/>
+<path d='M741 817h60' stroke='#155d58'/>
+</g>
+<g transform='translate(0 524)' font-size='23'><text x='72' y='8'>司法参军</text><text x='286' y='8' text-anchor='middle'>3</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>3819</text><text x='574' y='8'>21/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h273' stroke='#287d74'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M801 817h105' stroke='#287d74'/>
+</g>
+<g transform='translate(0 572)' font-size='23'><text x='72' y='8'>司户参军</text><text x='286' y='8' text-anchor='middle'>3</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>3819</text><text x='574' y='8'>21/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h273' stroke='#67988a'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M906 817h40' stroke='#67988a'/>
+<path d='M964 817h65' stroke='#67988a'/>
+</g>
+<g transform='translate(0 620)' font-size='23'><text x='72' y='8'>参军 甲</text><text x='286' y='8' text-anchor='middle'>2</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>2546</text><text x='574' y='8'>14/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h182' stroke='#a6422c'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M1029 817h70' stroke='#a6422c'/>
+</g>
+<g transform='translate(0 668)' font-size='23'><text x='72' y='8'>参军 乙</text><text x='286' y='8' text-anchor='middle'>2</text>
+<g font-family='Menlo,monospace' text-anchor='end'><text x='427' y='8'>2546</text><text x='574' y='8'>14/41</text></g>
+<g stroke-dasharray='11 2' stroke-width='23'><path d='M638 0h533' stroke='#e1e4d8'/><path d='M638 0h182' stroke='#d17647'/></g></g>
+<g stroke-width='40' stroke-dasharray='4 1'>
+<path d='M1099 817h70' stroke='#d17647'/>
+</g>
+<text x='70' y='763' font-weight='600' font-size='29'>把 205 个余格按原序拼起来</text><text x='1170' y='762' text-anchor='end' font-size='23'>每满 41 格，隔开一文</text>
+<text x='174' y='871' text-anchor='middle' font-size='19'>第 1 文</text>
+<text x='397' y='871' text-anchor='middle' font-size='19'>第 2 文</text>
+<text x='620' y='871' text-anchor='middle' font-size='19'>第 3 文</text>
+<text x='843' y='871' text-anchor='middle' font-size='19'>第 4 文</text>
+<text x='1066' y='871' text-anchor='middle' font-size='19'>第 5 文</text>
+<rect x='70' y='905' width='1100' height='68' rx='6' fill='#e6efe5'/>
+<text x='620' y='949' font-size='29' font-weight='600' text-anchor='middle'>整文 52195 ＋ 余格合成的 5 文 ＝ 52200 文</text>
+</g></svg>

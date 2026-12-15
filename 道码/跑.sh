@@ -248,6 +248,53 @@ if [ "${1:-}" = --七库 ]; then
     head -n 1 "$work/实得"
     exit 0
 fi
+if [ "${1:-}" = --卷中 ]; then
+    shift
+    [ "$#" -le 1 ] || die '卷中一次只选一节，省略节名则全跑。'
+    case "${1-全卷}" in
+        全卷) set -- 求地税 分禄料 计给粮 定脚价 称轻重 ;;
+        求地税|分禄料|计给粮|定脚价|称轻重) ;;
+        *) die '卷中可选求地税、分禄料、计给粮、定脚价、称轻重。' ;;
+    esac
+    bash ../验例/卷中对读.sh
+    for section in "$@"; do
+        printf '验  卷中/%s\n' "$section"
+        case "$section" in
+            定脚价)
+                bash ../验例/对读.sh ../验例/定脚价术.tsv
+                bash ../验例/脚价对读.sh
+                check 验 定脚价术
+                [ "$failed" -eq 0 ] || exit 1
+                cp "$work/实得" "$work/脚价实得"
+                check 验用 脚价逐位 ;;
+            称轻重) bash ../验例/轻重对读.sh; check 验用 称轻重 ;;
+            *) check 验用 "$section" ;;
+        esac
+        [ "$failed" -eq 0 ] || exit 1
+        if [ "$section" = 分禄料 ]; then
+            if ! "$lu" 验用/十官视图.dao >"$work/禄.svg" 2>"$work/图讯" ||
+               [ -s "$work/图讯" ] || ! cmp -s ../验例/十官余钱.svg "$work/禄.svg"; then
+                cat "$work/图讯" >&2
+                diff -u ../验例/十官余钱.svg "$work/禄.svg" >&2 || :
+                die '十官余钱复图有异。'
+            fi
+            printf '过  验用/十官视图.dao  复图逐字节相合\n'
+        fi
+        if [ "$#" -eq 1 ]; then
+            if [ "$section" = 定脚价 ]; then
+                sed -n '1p;2p' "$work/脚价实得" | awk '{print $3}'
+                sed -n '6p' "$work/实得"
+                sed -n '3p;4p' "$work/脚价实得" | awk '{print $3}'
+            else
+                sed '$d' "$work/实得"
+            fi
+        fi
+    done
+    if [ "$#" -eq 5 ]; then
+        printf '卷中  五节六卷  复得书答 29 问（旧卷另带的邻题不重计）\n'
+    fi
+    exit 0
+fi
 if [ "${1:-}" = --轻重 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --轻重。'
     bash ../验例/轻重对读.sh
