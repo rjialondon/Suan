@@ -2,8 +2,9 @@
 # 只对文字与行号，不用香炉，不参与计算。无参数时对读全部题表。
 set -eu
 base=$(cd "$(dirname "$0")" && pwd)
-if [ "$#" -eq 0 ]; then set -- "$base"/*.tsv; fi
-awk -F '\t' '
+all=0
+if [ "$#" -eq 0 ]; then all=1; set -- "$base"/*.tsv; fi
+awk -F '\t' -v all="$all" '
 function fail(why) {
     printf "%s 第 %d 行 %s %s\n", FILENAME, FNR, $1, why > "/dev/stderr"
     bad=1
@@ -14,6 +15,57 @@ function excerpt(span,    r,k,s) {
     if (r[1]+0<1 || r[1]+0>r[2]+0 || r[2]+0>last) return ""
     for(k=r[1]+0;k<=r[2]+0;k++) s=s book[k]
     return s
+}
+# 每题两段注文。以底稿逐字核原注，再逐字核算辞。只许可两对已列明的异文。
+function checkgrain(t,   kind,terms,n,li,lh,both,prefix,middle,first) {
+    if ($1=="委01") kind="粟"
+    else if ($1=="委02") kind="菽"
+    else if ($1=="委03") kind="米"
+    else {fail("委粟题号未载");return}
+    n=split($ans,terms,"爲" kind)
+    if (n!=2 || terms[1]=="" || terms[2]=="") {fail("委粟本答须有积和斛");return}
+    li=$(col["底稿徽积辞"])
+    lh=$(col["底稿徽斛辞"])
+    prefix=(kind=="菽"?"依":"於") "徽術當"
+    middle="臣淳風等謹按依密率"
+    first=$ask "荅曰" terms[1] prefix "積" li (kind=="菽"?"也":"")
+    first=first middle (kind=="米"?"當":"爲") "積" $(col["并验·密积辞"])
+    both=first "爲" kind terms[2] prefix kind lh middle "爲" kind $(col["并验·密斛辞"])
+    gsub(/[()]/,"",t)
+    if (t!=both) fail("委粟原问、原答或徽密四项注答不合")
+    if (kind=="菽") {
+        if (lh!="一百三十七斛一萬二千七百一十七分斛之十千七百七十一" ||
+            $(col["并验·徽斛辞"])!="一百三十七斛一萬二千七百一十七分斛之七千七百七十一") fail("委菽异数已变，须重校")
+    } else if (lh!=$(col["并验·徽斛辞"])) fail("徽术斛辞不合")
+    if (kind=="米") {
+        if (li!="三十二尺四百七十一分尺之四百五十七" ||
+            $(col["并验·徽积辞"])!="三十三尺四百七十一分尺之四百五十七") fail("委米异数已变，须重校")
+    } else if (li!=$(col["并验·徽积辞"])) fail("徽术积辞不合")
+}
+# 单表可独验。全表另按卷五原答所在行逐一销号，题号不同也不能重复认同一答。
+function mark(span,   r,k,n) {
+    split(span,r,"-")
+    if (r[2]+0<1341 || r[1]+0>1692) return
+    for (k=r[1]+0;k<=r[2]+0;k++) if (book[k] ~ /^荅曰/) {
+        if (seen[k]++) fail("重复收录商功第 " k " 行")
+        n++
+    }
+    if (n!=1) fail("商功问答段应恰含一条荅曰")
+}
+function volumeerror(why) {
+    print "卷五全表对读 " why > "/dev/stderr"
+    bad=1
+}
+function checkvolume(   k,starts,answers) {
+    for (k=1341;k<=1692;k++) {
+        if (book[k] ~ /^今有/) starts++
+        if (book[k] !~ /^荅曰/) continue
+        answers++
+        if (k==1552) {
+            if (seen[k] || book[k]!="荅曰一萬六千五百尺") volumeerror("刍童首题须另校")
+        } else if (!seen[k]) volumeerror("缺商功第 " k " 行")
+    }
+    if (starts!=28 || answers!=35) volumeerror("商功起题或答辞数变，须重新点题")
 }
 NR==FNR {book[FNR]=$0; last=FNR; next}
 FNR==1 {
@@ -33,11 +85,14 @@ FNR==1 {
     attached=col["随答夹注"]
     ha=col["并验·徽辞"]
     ma=col["并验·密辞"]
+    grain=(FILENAME ~ /委粟术\.tsv$/ || ("底稿徽积辞" in col))
+    if (grain && !(col["底稿徽积辞"] && col["底稿徽斛辞"] && col["并验·徽积辞"] && col["并验·徽斛辞"] && col["并验·密积辞"] && col["并验·密斛辞"])) fail("缺委粟注答")
     if (FILENAME ~ /圆堢壔术\.tsv$/ && (!ha || !ma)) fail("缺圆堢壔注答")
     if (FILENAME ~ /圆亭术\.tsv$/ && (!ha || !ma)) fail("缺圆亭注答")
     if (FILENAME ~ /圆锥术\.tsv$/ && (!ha || !ma)) fail("缺圆锥注答")
     if (FILENAME ~ /开立圆术\.tsv$/ && !attached) fail("缺立圆的随答夹注")
     if (FILENAME ~ /城垣术\.tsv$/ && !attached) fail("缺城垣的随答夹注")
+    if (FILENAME ~ /圆囷术\.tsv$/ && (!hui || !mi)) fail("缺圆囷徽周或密周")
     if (FILENAME ~ /开圆术\.tsv$/ && (!hui || !mi)) fail("缺开圆的徽周或密周")
     if ($1!="题号" || !ans || (!(ask && where) && !(note && lines))) fail("请核题表列名")
     next
@@ -46,6 +101,7 @@ FNR==1 {
     if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
     if (ask && where) {
         text=excerpt($where)
+        if (grain) checkgrain(text)
         if (ha || ma) {
             joined=text
             gsub(/[()]/,"",joined)
@@ -69,9 +125,13 @@ FNR==1 {
         if (hui && mi) {
             joined=text
             gsub(/[()]/,"",joined)
-            lead=($1=="开圆01" ? "此依密率爲周" : "依密率爲周")
-            if (!$hui || !$mi || joined!=($ask "荅曰" $ans "於徽術當周" $hui "臣淳風等謹按" lead $mi)) {
-                fail("九章 " $where " 开圆注答不合"); next
+            lead="臣淳風等謹按" ($1=="开圆01" ? "此依密率爲周" : "依密率爲周")
+            if ($1=="囷01") {
+                if (sub(/圓囷廩也亦云圓囤也/,"",joined)!=1) fail("圆囷问中夹注不合")
+                lead="臣淳風等謹依密率爲周"
+            }
+            if (!$hui || !$mi || joined!=($ask "荅曰" $ans "於徽術當周" $hui lead $mi)) {
+                fail("九章 " $where " 徽周或密周注答不合"); next
             }
         }
         # 圆田、环田问中及方田答后的括注另读。只去成对的单层圆括注。
@@ -79,6 +139,7 @@ FNR==1 {
         if (!$ask || (text!=($ask "荅曰" $ans) && text!=($ask "答曰" $ans))) {
             fail("九章 " $where " 原问或原答不合"); next
         }
+        if (all) mark($where)
         questions++
     } else if (note && lines) {
         text=excerpt($lines)
@@ -91,6 +152,7 @@ FNR==1 {
     }
 }
 END {
+    if (all) checkvolume()
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
 }
