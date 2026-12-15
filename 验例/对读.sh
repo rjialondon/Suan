@@ -228,7 +228,7 @@ END {
     if (all) {
         checkvolume()
         checkindex("卷六",1711,2187,28,28,base "/均输问次.md")
-        checkindex("卷七",2224,2478,20,8,base "/盈不足问次.md")
+        checkindex("卷七",2224,2478,20,20,base "/盈不足问次.md")
     }
     if (bad || !(questions+notes)) exit 1
     printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
