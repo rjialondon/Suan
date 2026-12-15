@@ -189,7 +189,10 @@ check() {
     "$lu" "$src" >"$work/实得" 2>&1 || rc=$?
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
-        printf '过  %s  %s 题\n' "$src" "$count"
+        case "$src" in
+            验用/七库*|验用/商余互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            *) printf '过  %s  %s 题\n' "$src" "$count" ;;
+        esac
         passed=$((passed + 1))
     else
         printf '异  %s\n' "$src" >&2
@@ -214,6 +217,29 @@ if [ "${1:-}" = --初读 ]; then
         [ "$failed" -eq 0 ] || exit 1
         head -n 1 "$work/实得"
     done
+    exit 0
+fi
+if [ "${1:-}" = --七库 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --七库。'
+    bash ../验例/七库对读.sh
+    check 验用 七库足钱
+    [ "$failed" -eq 0 ] || exit 1
+    printf '足钱与周期  '
+    head -n 1 "$work/实得"
+    check 验用 七库借数
+    [ "$failed" -eq 0 ] || exit 1
+    printf '试遍借数，能合七余时甲分得  '
+    tail -n 3 "$work/实得" | head -n 1
+    check 验用 七库旧会
+    [ "$failed" -eq 0 ] || exit 1
+    printf '账目、全折合、整陌带零合、旁按、旁按与全折合  '
+    tail -n 2 "$work/实得" | head -n 1
+    printf '仍有差异。末两列为书数减并记数、倒推足钱减应缴足钱。\n'
+    grep -E '^(乙小|己小|庚小) ' "$work/实得"
+    check 验用 商余互核
+    [ "$failed" -eq 0 ] || exit 1
+    printf '自拟逐组扣与大积商余  '
+    head -n 1 "$work/实得"
     exit 0
 fi
 if [ "${1:-}" = --行砖 ]; then

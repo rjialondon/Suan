@@ -333,4 +333,5 @@ END {
 if [ "$all" -eq 1 ]; then
     bash "$base/粟米连读.sh"
     bash "$base/九章总账.sh"
+    bash "$base/七库对读.sh"
 fi
