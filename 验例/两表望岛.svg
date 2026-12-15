@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690" role="img" aria-labelledby="title desc">
+  <title id="title">多退的一格，怎样量出岛高？</title>
+  <desc id="desc">用小数目代替原书的大数。两表各高一格，相隔三格。分别从两表退二、三格，目贴地经表端望向同一峰。左端峰高四格，距前表六格，距后表九格。</desc>
+  <rect width="1100" height="690" rx="18" fill="#faf8f0"/>
+  <g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" fill="#173f40">
+    <text x="56" y="52" font-size="17" letter-spacing="3" fill="#964626">海岛算经　 /　 重差术　 ·　 今拟等格图</text>
+    <text x="54" y="105" font-size="35" font-weight="650">多退的一格，怎样量出岛高？</text>
+    <g font-size="18">
+      <path d="M757 65h50" stroke="#00796e" stroke-width="4"/>
+      <text x="819" y="71">前望</text>
+      <path d="M914 65h50" stroke="#a7421b" stroke-dasharray="9 5" stroke-width="4"/>
+      <text x="976" y="71">后望</text>
+    </g>
+    <path d="M56 132H1044" stroke="#d4d6c9"/>
+    <g fill="none" stroke="#dcded1" stroke-width="1">
+      <path d="M106 188H1016M106 258H1016M106 328H1016M106 398H1016"/>
+      <path d="M176 188V468M246 188V468M316 188V468M386 188V468M456 188V468M526 188V468M596 188V468M666 188V468M736 188V468M806 188V468M876 188V468M946 188V468M1016 188V468"/>
+    </g>
+    <path d="M106 188L106 468H666Z" fill="#00796e" fill-opacity=".055"/>
+    <path d="M106 188V468M80 468H1036" stroke="#173f40" stroke-width="3" fill="none"/>
+    <path d="M526 398V468M736 398V468" stroke="#173f40" stroke-width="7"/>
+    <path d="M106 188L666 468" stroke="#00796e" stroke-width="3.5"/>
+    <path d="M106 188L946 468" stroke="#a7421b" stroke-dasharray="10 5" stroke-width="3.5"/>
+    <g fill="#00796e"><circle cx="526" cy="398" r="6"/><circle cx="666" cy="468" r="7"/></g>
+    <g fill="#a7421b"><circle cx="736" cy="398" r="6"/><circle cx="946" cy="468" r="7"/></g>
+    <circle cx="106" cy="188" r="7" fill="#173f40"/>
+    <g text-anchor="middle" font-size="19">
+      <text x="106" y="172">峰顶</text>
+      <text x="219" y="388" font-size="25">高 4 格</text>
+      <text x="476" y="439">前表</text><text x="785" y="439">后表</text>
+      <text x="596" y="499" fill="#00796e">前退 2 格</text>
+      <text x="841" y="499" fill="#a7421b">后退 3 格</text>
+      <text x="316" y="559">去前表 6 格</text><text x="631" y="559">表间 3 格</text>
+      <text x="832" y="238" font-size="21" fill="#566b61">两表各高一格</text>
+      <text x="832" y="273" font-size="21" fill="#566b61">目贴地，望同一峰</text>
+    </g>
+    <path d="M526 480v29H666v-11" fill="none" stroke="#00796e" stroke-width="2"/>
+    <path d="M736 480v29H946v-11" fill="none" stroke="#a7421b" stroke-width="2"/>
+    <path d="M106 526v12M526 526v12M736 526v12M106 531H736" stroke="#698077" stroke-width="1.6" fill="none"/>
+    <rect x="55" y="587" width="990" height="73" rx="9" fill="#e8ede4"/>
+    <g font-size="22">
+      <text x="88" y="632" fill="#964626">相多　3 − 2 = 1</text>
+      <text x="374" y="632">表间 ÷ 相多 = 3</text>
+      <text x="669" y="632">岛高　1 × 3 + 1 = 4</text>
+    </g>
+  </g>
+</svg>

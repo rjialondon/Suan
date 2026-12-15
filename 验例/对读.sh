@@ -30,6 +30,50 @@ BEGIN {
     source["衍09"]="数书九章 353-355 356-358"
     source["衍10"]="数书九章 414-415 416-478"
     source["衍11"]="数书九章 480-483 484-531"
+    source["岛01"]="海岛算经 25-30 31-50"
+    source["岛02"]="海岛算经 51-56 57-74"
+}
+# 从底稿独立分段。先核九问的首尾及索引，再核哪些题已入表。
+function islandfail(why) {
+    print "海岛问次.md " why > "/dev/stderr"
+    bad=1
+}
+function islandlink(a,b) {
+    return "[" a "–" b "](../文本底稿/海岛算经.md#L" a ")"
+}
+function checkislands(    file,line,n,i,k,qa,art,ans,rows,cols,id,entry,finish) {
+    file=base "/../文本底稿/海岛算经.md"
+    while ((getline line < file)>0) {
+        n++
+        if (line~/^今有/) qa[++i]=n
+        if (line~/^術曰/) {
+            if (i in art) islandfail("同一问重复起术")
+            art[i]=n
+        }
+        if (line~/答曰/) {
+            if (i in ans) islandfail("同一问重复起答")
+            ans[i]=n
+        }
+        if (line=="海島算經" && i) { finish=n; break }
+    }
+    close(file)
+    if (i!=9 || !finish) { islandfail("海岛九问或卷尾有异"); return }
+    qa[i+1]=finish
+    file=base "/海岛问次.md"
+    while ((getline line < file)>0) if (line~/^\| 岛[0-9]/) {
+        k=++rows
+        id=sprintf("岛%02d",k)
+        split(line,cols,"[|]")
+        if (cols[2]!=" " id " " || qa[k]>ans[k] || ans[k]>=art[k] || art[k]>=qa[k+1] ||
+            cols[3]!=" " islandlink(qa[k],art[k]-1) " " ||
+            cols[4]!=" " islandlink(art[k],qa[k+1]-1) " ") islandfail(id " 问次或行界有异")
+        if (id in elsewhere) {
+            entry="海岛算经 " qa[k] "-" (art[k]-1) " " art[k] "-" (qa[k+1]-1)
+            if (entry!=source[id] || cols[6]!~/^ \[已合\]/) islandfail(id " 题表与问次有异")
+        } else if (cols[6]!=" 待读 ") islandfail(id " 问次未入表")
+    }
+    close(file)
+    if (rows!=i) islandfail("海岛问次数不合")
 }
 function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     title=$foreign
@@ -310,6 +354,7 @@ END {
             bad=1
         }
         checkvolume()
+        checkislands()
         if (excerpt("823-834")!="今有北鄉算八千七百五十八西鄉算七千二百三十六南鄉算八千三百五十六凡三鄉發傜三百七十八人欲以算數多少衰出之問各幾何荅曰北鄉遣一百三十五人一萬二千一百七十五分人之一萬一千六百二十七西鄉遣一百一十二人一萬二千一百七十五分人之四千四南鄉遣一百二十九人一萬二千一百七十五分人之八千七百九" ||
             excerpt("1550-1552")!="今有芻童下廣二丈袤三丈上廣三丈袤四丈高三丈問積幾何荅曰一萬六千五百尺") {
             print "卷三、卷五待校的问答已变，须重新核对" > "/dev/stderr"
@@ -332,7 +377,8 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+elsewhere["衍11"])) exit 1
+    if (more["海岛算经"]) printf "海岛对读  正文 %d 问\n",more["海岛算经"]
     if (more["孙子算经"] || more["数书九章"])
         printf "另书对读  孙子算经 %d 问  数书九章 %d 问\n",more["孙子算经"],more["数书九章"]
     if (questions+notes) printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes

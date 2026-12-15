@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,25 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --重差 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --重差。'
+    bash ../验例/对读.sh ../验例/重差术.tsv
+    check 验 重差术
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '验  从两处回望，再逐处改读校注\n'
+    check 验用 重差还望
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '验  先定高与远，再按视线寻目，反求原景\n'
+    check 验用 重差造景
+    [ "$failed" -eq 0 ] || exit 1
+    printf '造景组数  '
+    head -n 1 "$work/实得"
+    printf '高远俱整、仅高有分、高远俱有分  '
+    sed -n '2p' "$work/实得"
     exit 0
 fi
 if [ "${1:-}" = --推星 ]; then
