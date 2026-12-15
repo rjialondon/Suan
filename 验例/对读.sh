@@ -32,6 +32,7 @@ FNR==1 {
     mi=col["并验·密周"]
     attached=col["随答夹注"]
     if (FILENAME ~ /开立圆术\.tsv$/ && !attached) fail("缺立圆的随答夹注")
+    if (FILENAME ~ /城垣术\.tsv$/ && !attached) fail("缺城垣的随答夹注")
     if (FILENAME ~ /开圆术\.tsv$/ && (!hui || !mi)) fail("缺开圆的徽周或密周")
     if ($1!="题号" || !ans || (!(ask && where) && !(note && lines))) fail("请核题表列名")
     next
@@ -44,8 +45,9 @@ FNR==1 {
             # 立圆首问问中亦有夹注。这里只取答辞后的整段，不判断注中数值。
             joined=text
             gsub(/[()]/,"",joined)
-            split(joined,parts,"荅曰")
-            if (!$attached || parts[2]!=($ans $attached)) {
+            count=split(joined,parts,"荅曰")
+            extra=($attached=="无" ? "" : $attached)
+            if (count!=2 || !$attached || parts[2]!=($ans extra)) {
                 fail("九章 " $where " 随答夹注不合"); next
             }
         }
