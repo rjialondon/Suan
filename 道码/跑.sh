@@ -172,8 +172,11 @@ for name in "$@"; do
     case "$name" in ''|*/*|.|..) die '请给术名，例如 今有术。' ;; esac
     [ -f "术/$name.dao" ] || die "缺术篇 $name"
     check 验 "$name"
-    # 同术异卷。卷二粟米独验入升，卷三各题依本量还制。缺一卷也要报出。
-    if [ "$name" = 今有术 ]; then check 验 今有术·卷三 "$name"; fi
+    # 同术异卷。卷二验入升，卷三依本量还制，卷五核两种土量。缺一卷也要报出。
+    if [ "$name" = 今有术 ]; then
+        check 验 今有术·卷三 "$name"
+        check 验 今有术·卷五 "$name"
+    fi
     if [ -e "自验/$name.dao" ] || [ -e "自验/$name.应" ]; then check 自验 "$name"; fi
 done
 printf '共 %s 卷，过 %s，异 %s\n' "$((passed + failed))" "$passed" "$failed"
