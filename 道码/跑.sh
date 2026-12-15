@@ -182,6 +182,13 @@ check() {
         failed=$((failed + 1))
     fi
 }
+if [ "${1:-}" = --行砖 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --行砖。'
+    check 验用 行砖互核
+    [ "$failed" -eq 0 ] || exit 1
+    printf '整里、分里各还原 12 组。借补 100 组，80 组总数有别，百组余数全合。\n'
+    exit 0
+fi
 if [ "${1:-}" = --待校 ]; then
     [ "$#" -eq 1 ] || die '待校单独运行，不与术名合用。'
     bash ../验例/对读.sh

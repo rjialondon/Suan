@@ -22,6 +22,9 @@ BEGIN {
     source["衍01"]="数书九章 52-54 60-99"
     source["衍02"]="数书九章 279-279 280-291"
     source["衍03"]="数书九章 257-259 261-277"
+    source["衍04"]="数书九章 294-295 296-311"
+    source["衍05"]="数书九章 313-315 316-335"
+    source["衍06"]="数书九章 216-218 219-255"
 }
 function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     title=$foreign
@@ -43,6 +46,14 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
         }
         if ($1=="衍03" && k==258) {
             if (line!~/^按題意以四縣修堤.*故令人不能驟觧$/) fail("四县按语已变")
+            continue
+        }
+        if ($1=="衍05" && k==314) {
+            if (line!~/^按題意謂三行遲疾不同.*皆為整日數也$/) fail("相及按语已变")
+            continue
+        }
+        if ($1=="衍06" && k==217) {
+            if (line!~/^按題意謂以一尺三寸量基之廣.*其求深之意亦同$/) fail("砖尺按语已变")
             continue
         }
         t=t line
