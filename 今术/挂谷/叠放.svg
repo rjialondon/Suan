@@ -1,10 +1,10 @@
 <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1400' height='900' viewBox='0 0 1400 900' font-family='PingFang SC, sans-serif' fill='#113a36'>
-<title>二维挂谷 · 同一根针，方向不缺，田积缩小</title>
+<title>容针求地术（二维挂谷术） · 同一根针，方向不缺，田积缩小</title>
 <defs>
 <pattern id='grid' width='30.374' height='30.374' patternUnits='userSpaceOnUse'><path d='M30.374 0 H0 V30.374' stroke='#155f59' fill='none' opacity='.18'/></pattern></defs>
 <rect width='1400' height='900' fill='#f8f6ef'/>
 <g fill='#b64428'><rect x='62' y='46' width='59' height='59' rx='5'/><text x='91.5' y='89' fill='white' text-anchor='middle' font-family='Songti SC,serif' font-size='37' font-weight='bold'>算</text></g>
-<text x='146' y='91' font-family='Songti SC,serif' font-size='46' font-weight='bold'>二维挂谷</text><text x='390' y='87' font-size='22' fill='#516b63'>四扇各分三十二片，平移之后，方向仍然齐全。</text>
+<text x='146' y='91' font-family='Songti SC,serif' font-size='36' font-weight='bold'>容针求地术（二维挂谷术）</text><text x='610' y='87' font-size='19' fill='#516b63'>四扇各分三十二片，平移之后，方向仍然齐全。</text>
 <g id='play' cursor='pointer'><rect x='1155' y='50' width='182' height='51' rx='25.5' fill='#154f49'/><path d='M1188 68 L1201 76 L1188 84Z' fill='#f9f3e8'/><text x='1216' y='83' font-size='19' fill='white'>重放平移</text></g>
 <path d='M62 134 H1338 M700 158 V786 M62 809 H1338' stroke='#c3cec1'/>
 <g font-size='24' font-weight='600'><text x='122' y='191'>摊开</text><text x='792' y='191'>叠放</text></g>

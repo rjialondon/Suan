@@ -943,8 +943,28 @@ if [ "${1:-}" = --待校 ]; then
     printf '四条差异复现，仍列待校。\n'
     exit 0
 fi
+# 今术两名单篇。第二行给题意名和全名，文件名仍是现代对照名。
 for name in "$@"; do
     case "$name" in ''|*/*|.|..) die '请给术名，例如 今有术。' ;; esac
+    if [ ! -f "术/$name.dao" ]; then
+        resolved=
+        for path in 今术/*.dao; do
+            file=${path##*/}
+            file=${file%.dao}
+            { IFS= read -r first && IFS= read -r header; } <"$path" || die "缺今术头注 $path"
+            title=${header#\# 术：}
+            purpose=${title%%（*}
+            case "$purpose" in 古术|今术|*/*|*（*|*）*) die "今术题意名有误 $path" ;; esac
+            [ "$header" = "# 术：${purpose}（${file}）" ] && [ "$purpose" != "$file" ] &&
+                [ ! -e "术/$purpose.dao" ] || die "今术双名有误或重名 $path"
+            case "$name" in
+                "$purpose"|"$file"|"$title")
+                    [ -z "$resolved" ] || die "今术重名 $name"
+                    resolved=$file ;;
+            esac
+        done
+        name=${resolved:-$name}
+    fi
     if [ -f "今术/$name.dao" ]; then
         [ ! -e "术/$name.dao" ] || die "古今术重名 $name"
         group="今验/$name"

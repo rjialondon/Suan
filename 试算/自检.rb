@@ -68,6 +68,16 @@ module Suan
     abort '分类未分清。' unless ancient.all? { |x| x[:category]=='古术' } &&
       modern.all? { |x| x[:category]=='今术' } && (ancient+modern).size==machine.list(nil)[:items].size &&
       modern.any? { |x| x[:fn]=='挂谷' } && ancient.any? { |x| x[:fn]=='今有' }
+    modern.group_by { |i| i[:file] }.each do |file, entries|
+      item = entries.first
+      title = item.fetch(:title)
+      heading = File.open(File.join(__dir__,'..','今术',file+'.md'), 'r:UTF-8', &:gets)
+      abort "#{file} 术解和术篇双名不合。" unless heading.to_s.chomp == "# #{title}"
+      by_file = machine.list(file)[:items]
+      abort "#{file} 两名未归同篇。" unless by_file.map { |i| i[:fn] } == entries.map { |i| i[:fn] } &&
+        [item.fetch(:purpose), title].all? { |key| machine.list(key)[:items] == by_file }
+      puts "过  #{title} 两名同篇，#{entries.size} 益的输入、公式与停算条件一致"
+    end
     abort '今术应拦下零向量。' unless machine.answer('fn'=>'寻针','values'=>[5,0,0,5])[:status]=='stopped'
     root = machine.list('开立方')[:items].first
     abort '机读公式与术解不合。' unless root[:formula] == Formula.read('开立方术')

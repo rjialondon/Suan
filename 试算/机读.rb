@@ -24,11 +24,11 @@ module Suan
     end
 
     def list(name)
-      items = @catalog.values.select { |i| !name || [i[:category],i[:file],i[:fn]].include?(name) }
+      items = @catalog.values.select { |i| !name || [i[:category],i[:file],i[:purpose],i[:title],i[:fn]].include?(name) }
       raise InputError, '未找到这个类别、术篇或益名。' if items.empty?
       { ok: true, status: 'ok', items: items.map do |i|
         # 不对外使用网页的行号，术单增删时仍可按益名调用。
-        entry = i.slice(:category,:file,:fn,:fields,:returns)
+        entry = i.slice(:category,:file,:purpose,:title,:fn,:fields,:returns)
         entry[:modes] = i[:alt] ? %w[base alt both] : %w[base]
         if name && !DIRS.key?(name)
           entry.merge!(i.slice(:book,:units,:limits))
@@ -87,7 +87,7 @@ module Suan
       item = @catalog[data['fn']]
       raise InputError, '未知益名，请用 --list 查 fn。' unless item
       mode = data.fetch('mode','base')
-      reply.merge!(item.slice(:category,:file,:fn,:returns))
+      reply.merge!(item.slice(:category,:file,:purpose,:title,:fn,:returns))
       args = arguments(item[:fields],data['values'])
       code = Suan.script(item,args,mode)
       reply.merge!(mode: mode, values: args)

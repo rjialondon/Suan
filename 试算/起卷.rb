@@ -15,14 +15,29 @@ module Suan
     found.first
   end
 
+  # 今术用现代对照名定位原件。两名取自同一行，术单仍按益登记。
+  def modern_names(file, source)
+    line = source.lines[1].to_s.chomp
+    match = /\A# 术：(\p{Han}+术)（(\p{Han}+术)）\z/.match(line)
+    unless match && match[2] == file && match[1] != file && !DIRS.key?(match[1]) && !DIRS.key?(file)
+      raise "#{file} 第二行须写「# 术：题意名（现代对照名）」，两名须有别，括内与文件名相同"
+    end
+    {purpose: match[1], title: "#{match[1]}（#{file}）"}
+  end
+
   def catalog
     rows = File.readlines(File.join(__dir__, '术单.tsv'), encoding: 'UTF-8', chomp: true).drop(1)
-    rows.map.with_index do |line,id|
+    owners = {}
+    items = rows.map.with_index do |line,id|
       file, fn, names, values, returns = line.split("\t")
       raise "术单第#{id+2}行有异" unless [file,fn].all? { |x| /\A\p{Han}+\z/.match?(x) }
       kind_name = category(file)
       folder = DIRS.fetch(kind_name)
       source = File.read(File.join(ROOT,folder,file+'.dao'), encoding: 'UTF-8')
+      nameset = kind_name == '今术' ? modern_names(file, source) : {}
+      [file, nameset[:purpose]].compact.each do |name|
+        raise "术名相撞：#{name}" unless (owners[name] ||= file) == file
+      end
       meta = source.scan(/^# ([^：\n]+)：(.*)$/).to_h
       methods = source.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
       signature = methods.fetch(fn)
@@ -42,8 +57,10 @@ module Suan
       end
       {id: id, file: file, fn: fn, category: kind_name, folder: folder, fields: fields, returns: returns,
        alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
-       book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}
+       book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}.merge(nameset)
     end
+    items.each { |i| raise "益名与术名相撞：#{i[:fn]}" if owners.key?(i[:fn]) }
+    items
   end
 
   def integer(s, label)
