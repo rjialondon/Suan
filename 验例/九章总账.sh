@@ -127,19 +127,27 @@ FNR==1 {
     cell=0
     abroad=0
     answer=0
+    worked=0
     annotation=0
     for (j=1;j<=NF;j++) {
         if ($j=="九章问答行") cell=j
         if ($j=="原书") abroad=j
         if ($j=="九章原答" || $j=="原答") answer=j
+        if ($j=="依草答") worked=j
         if ($j=="注中所求") annotation=j
     }
     if (!cell && !abroad && (!annotation || file!="割圆术")) fail("不识题表 " FILENAME)
     next
 }
 abroad {
+    # 衍11 的底稿与依草答只差度、分一字。两栏都校，不入九章问次。
+    words=$answer
+    if ($1=="衍11") {
+        if (file!="缀术推星术" || !worked || sub(/常度三度九十度初行率/,"常度三度九十分初行率",words)!=1 ||
+            words!=$worked) fail("推星依草答错位 " $1)
+    } else if (worked) fail("意外的依草答 " $1)
     if (cell || !answer || where[$1]!=file || at[$1]!=FNR-1 ||
-        !index(expected[$1]," " $answer " ")) fail("另书应答错位 " $1)
+        !index(expected[$1]," " words " ")) fail("另书应答错位 " $1)
     assigned[$1]=1
     next
 }

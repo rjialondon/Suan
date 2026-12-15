@@ -173,7 +173,12 @@ check() {
             if ($a $b $c ~ /待校/ || $book=="") exit 1
             line=$1 " " $num "/" $den
             if (inNum) line=line " 入" $inNum "/" $inDen "升"
-            line=line " " $book
+            word=$book
+            if (col["依草答"]) {
+              if ($1!="衍11" || sub(/常度三度九十度初行率/,"常度三度九十分初行率",word)!=1 ||
+                  word!=$(col["依草答"])) exit 1
+            } else if ($1=="衍11") exit 1
+            line=line " " word
             if (other && $other!="") line=line " " $other
             for (i=1;i<=width;i++) if (i in label) {
               if ($i !~ /[^[:space:]]/ || $i ~ /待校/) exit 1
@@ -190,7 +195,8 @@ check() {
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
-            验用/七库*|验用/商余互核.dao|验用/演纪*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -240,6 +246,32 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --推星 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --推星。'
+    bash ../验例/对读.sh ../验例/缀术推星术.tsv
+    bash ../验例/推星对读.sh
+    check 验 缀术推星术
+    [ "$failed" -eq 0 ] || exit 1
+    head -n 1 "$work/实得"
+    printf '验  两行原草、按语省法与不取整的平行率\n'
+    check 验用 推星算草
+    [ "$failed" -eq 0 ] || exit 1
+    tail -n 13 "$work/实得" | head -n 12
+    printf '验  自拟整日行程逐日累加，再从积度倒推\n'
+    check 验用 推星整日
+    [ "$failed" -eq 0 ] || exit 1
+    printf '整日互核  %s 组\n' "$(head -n 1 "$work/实得")"
+    printf '验  晨初先收会怎样改变晨末\n'
+    check 验用 推星早收
+    [ "$failed" -eq 0 ] || exit 1
+    printf '晨日总数与末率有异的组数  '
+    head -n 1 "$work/实得"
+    printf '三日、三十日各列日数、两种末泛数及两种末定数  '
+    sed -n '2p' "$work/实得"
+    printf '有异的晨日  '
+    sed -n '3p' "$work/实得"
     exit 0
 fi
 if [ "${1:-}" = --演纪 ]; then

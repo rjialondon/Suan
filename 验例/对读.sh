@@ -29,6 +29,7 @@ BEGIN {
     source["衍08"]="数书九章 137-138 139-139"
     source["衍09"]="数书九章 353-355 356-358"
     source["衍10"]="数书九章 414-415 416-478"
+    source["衍11"]="数书九章 480-483 484-531"
 }
 function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     title=$foreign
@@ -60,12 +61,23 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
             if (line!~/^按題意謂以一尺三寸量基之廣.*其求深之意亦同$/) fail("砖尺按语已变")
             continue
         }
+        if ($1=="衍11" && k==481) {
+            if (line!~/^按此以兩積曰之遞差積度.*故古法皆以其術歩之$/) fail("推星按语已变")
+            continue
+        }
         t=t line
     }
     close(path)
     sep=($1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
     if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
     elsewhere[$1]=1
+    if ($1=="衍11") {
+        cut=$ans
+        if (!col["依草答"] || sub(/常度三度九十度初行率/,"常度三度九十分初行率",cut)!=1 ||
+            cut!=$(col["依草答"])) fail("推星原辞与依草答只应相差度分一字")
+        if (!bad) print "推星对读  原答和依草答相差一字，另列 1 问"
+        return
+    }
     more[title]++
 }
 # 每题两段注文。以底稿逐字核原注，再逐字核算辞。只许可两对已列明的异文。
@@ -320,7 +332,7 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"])) exit 1
+    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"]+elsewhere["衍11"])) exit 1
     if (more["孙子算经"] || more["数书九章"])
         printf "另书对读  孙子算经 %d 问  数书九章 %d 问\n",more["孙子算经"],more["数书九章"]
     if (questions+notes) printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
@@ -336,4 +348,5 @@ if [ "$all" -eq 1 ]; then
     bash "$base/九章总账.sh"
     bash "$base/七库对读.sh"
     bash "$base/演纪对读.sh"
+    bash "$base/推星对读.sh"
 fi
