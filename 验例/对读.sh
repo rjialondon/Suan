@@ -30,6 +30,8 @@ FNR==1 {
     lines=col["九章术注行"]
     hui=col["并验·徽周"]
     mi=col["并验·密周"]
+    attached=col["随答夹注"]
+    if (FILENAME ~ /开立圆术\.tsv$/ && !attached) fail("缺立圆的随答夹注")
     if (FILENAME ~ /开圆术\.tsv$/ && (!hui || !mi)) fail("缺开圆的徽周或密周")
     if ($1!="题号" || !ans || (!(ask && where) && !(note && lines))) fail("请核题表列名")
     next
@@ -38,6 +40,15 @@ FNR==1 {
     if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
     if (ask && where) {
         text=excerpt($where)
+        if (attached) {
+            # 立圆首问问中亦有夹注。这里只取答辞后的整段，不判断注中数值。
+            joined=text
+            gsub(/[()]/,"",joined)
+            split(joined,parts,"荅曰")
+            if (!$attached || parts[2]!=($ans $attached)) {
+                fail("九章 " $where " 随答夹注不合"); next
+            }
+        }
         if (hui && mi) {
             joined=text
             gsub(/[()]/,"",joined)
