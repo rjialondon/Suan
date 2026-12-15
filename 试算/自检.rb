@@ -6,6 +6,16 @@ module Suan
     by_name = items.map { |m| [m[:fn], m] }.to_h
     files = Dir.glob(File.join(ROOT,'*.dao')).map { |f| File.basename(f,'.dao') }
     abort '术单有重名或缺篇。' unless items.size == by_name.size && items.map { |i| i[:file] }.uniq.sort == files.sort
+    require_relative '公式'
+    count = 0
+    files.each do |file|
+      Formula.read(file).each do |block|
+        next unless block[:tex]
+        Formula::MathML.new(block[:tex]).render
+        count += 1
+      end
+    end
+    puts "过  #{files.size} 篇术解，共 #{count} 条公式可排版"
     items.each do |i|
       code = script(i,i[:fields].map { |f| f[:sample] },i[:alt] ? 'both' : 'base')
       abort '卷首尾有误。' unless code.start_with?("震 卷首 展\n") && code.end_with?("艮 卷终\n")
@@ -48,6 +58,8 @@ module Suan
     machine = Machine.new(lu)
     abort '术篇未列齐。' unless machine.list('约分术')[:items].map { |i| i[:fn] }.sort == %w[约分 等数].sort
 
+    root = machine.list('开立方')[:items].first
+    abort '机读公式与术解不合。' unless root[:formula] == Formula.read('开立方术')
     # 首尾各一笔，中间的坏行都只能影响本行。整数越过常用浮点的连续整数范围。
     lines = [
       '{"id":"甲","fn":"约分","values":{"分母":2,"分子":"9007199254740993"}}',

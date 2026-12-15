@@ -78,6 +78,28 @@ nav{display:flex;overflow-x:auto;min-height:0}nav button{white-space:nowrap;gap:
 #search{margin:7px 0}#abacus{width:90px;margin:0}h2{font-size:30px}form,#result{padding:16px}#fields{gap:12px}#run{padding:10px 18px}#live{font-size:12px}.row{gap:9px}
 }
 @media(max-width:380px){#abacus,#run span,#live{display:none}}
+#math{border:1px solid #d7dbca;border-radius:9px;margin:16px 0 0;padding:0;background:#fffdf6;min-width:0}
+#math summary{padding:14px 18px;color:var(--green);font-size:15px;font-weight:600;letter-spacing:.06em}
+#math summary::marker{color:var(--red)}
+#mathCount{float:right;font-weight:400;letter-spacing:0}
+#mathBody{border-top:1px solid var(--line);padding:9px 14px;color:#3c5147}
+#mathBody p{font-size:14px;line-height:1.85;margin:10px 0;overflow-wrap:anywhere}
+#mathBody .equation{overflow:auto;padding:12px 5px;margin:7px 0;color:var(--ink);background:#f4f5ec;border-radius:5px}
+#mathBody math{font:21px "STIX Two Math","Cambria Math","Latin Modern Math",math;width:max-content;margin:auto}
+#mathFoot{padding:0 18px 12px}
+@media(min-width:1120px){
+.wrap{max-width:1440px}
+main{grid-template-columns:220px minmax(0,1fr);gap:32px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(356px,40%);column-gap:30px;align-items:start;grid-template-rows:auto 1fr}
+#intro,#trial{min-width:0;grid-column:1}
+#math{grid-column:2;grid-row:1/3;margin:0;position:sticky;top:18px;overflow:auto;max-height:calc(100vh - 48px);scrollbar-width:thin}
+#math summary{position:sticky;top:0;background:#fffdf6;z-index:1}
+#bar small{order:3;width:100%}
+#bar select[hidden]+small{order:0;width:auto}
+#bar #run{margin-left:auto}
+}
+@media(min-width:1120px) and (max-width:1240px){#mathBody math{font-size:20px}}
+@media(max-width:500px){#mathBody math{font-size:19px}#mathBody{padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -93,6 +115,7 @@ nav{display:flex;overflow-x:auto;min-height:0}nav button{white-space:nowrap;gap:
   <nav id="list" aria-label="术目"></nav>
 </aside>
 <article>
+  <div id="intro">
   <div class="between">
     <div><div id="book"></div><h2 id="title">正在开卷</h2></div>
     <svg id="abacus" viewBox="0 0 146 72" fill="none" stroke="currentColor" aria-hidden="true">
@@ -103,6 +126,13 @@ nav{display:flex;overflow-x:auto;min-height:0}nav button{white-space:nowrap;gap:
   </div>
   <select id="method" aria-label="选择本篇的益"></select>
   <p id="meaning"></p>
+  </div>
+  <details id="math">
+    <summary><small id="mathCount"></small>现代数学公式</summary>
+    <div id="mathBody"></div>
+    <div id="mathFoot" class="between"><small>据本篇术解对读</small><button id="copyMath" class="minor">复制 LaTeX</button></div>
+  </details>
+  <div id="trial">
   <form autocomplete="off">
     <div class="between">
       <span class="heading">输入</span>
@@ -127,6 +157,7 @@ nav{display:flex;overflow-x:auto;min-height:0}nav button{white-space:nowrap;gap:
     <p id="citation"></p><p id="from"></p><p id="units"></p><p id="limits"></p>
   </details>
   <details id="source"><summary id="filename">查看术篇</summary><pre id="src"></pre></details>
+  </div>
 </article>
 </main>
 </div>
@@ -193,8 +224,34 @@ function values(example){
   controls.forEach((el,i)=>{el.value=example||el.tagName==='SELECT'?active.fields[i].sample:''});
   resetOutput();controls[0].focus();
 }
+// 术解中每篇只有一份公式。行文用纯文本，公式节点由本机白名单排版器生成。
+const wide=matchMedia('(min-width:1120px)');
+$('math').open=wide.matches;
+wide.addEventListener('change',()=>{$('math').open=wide.matches});
+function showMath(item){
+  const body=$('mathBody');
+  body.textContent='';
+  const blocks=item.formula;
+  texts('mathCount',item.file+' · '+blocks.filter(b=>b.tex).length+' 式');
+  for(const b of blocks){
+    const node=document.createElement(b.tex?'div':'p');
+    if(b.tex){
+      node.className='equation';
+      const xml=new DOMParser().parseFromString(b.mathml,'application/xml');
+      if(xml.documentElement.localName==='math')node.append(document.importNode(xml.documentElement,true));
+      else node.textContent=b.tex;
+    }else node.textContent=b.text;
+    body.append(node);
+  }
+  $('math').scrollTop=0;texts('copyMath','复制 LaTeX');
+}
+$('copyMath').onclick=async()=>{
+  const tex=active.formula.filter(b=>b.tex).map(b=>'$$\n'+b.tex+'\n$$').join('\n\n');
+  try{await navigator.clipboard.writeText(tex);texts('copyMath','已复制')}
+  catch{texts('copyMath','请在术解中复制')}
+};
 function choose(item){
-  active=item;renderList();
+  active=item;renderList();showMath(item);
   texts('title',item.file);texts('book',item.book.split(/[（。]/)[0].replace(/ *\d+[–—].*$/,''));
   const group=files.get(item.file), method=$('method');
   method.textContent='';method.hidden=group.length===1;

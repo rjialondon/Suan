@@ -20,8 +20,15 @@ rescue LoadError
 end
 
 STDOUT.sync = true
+require_relative '公式'
 items = Suan.catalog
-list = JSON.generate(items)
+by_file = {}
+list = JSON.generate(items.map do |item|
+  blocks = by_file[item[:file]] ||= Suan::Formula.read(item[:file]).map do |b|
+    b[:tex] ? b.merge(mathml: Suan::Formula::MathML.new(b[:tex]).render) : b
+  end
+  item.merge(formula: blocks)
+end)
 key = SecureRandom.hex(24)
 html = File.read(File.join(__dir__, '界面.html'), encoding: 'UTF-8').sub('__KEY__',key)
 gate = Mutex.new

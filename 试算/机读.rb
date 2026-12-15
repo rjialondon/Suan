@@ -1,6 +1,7 @@
 # encoding: utf-8
 # 只管收发。机读与页面共用 Suan.catalog、Suan.script 和 Suan.run。
 require_relative '起卷'
+require_relative '公式'
 require 'json'
 
 module Suan
@@ -29,7 +30,10 @@ module Suan
         # 不对外使用网页的行号，术单增删时仍可按益名调用。
         entry = i.slice(:file,:fn,:fields,:returns)
         entry[:modes] = i[:alt] ? %w[base alt both] : %w[base]
-        entry.merge!(i.slice(:book,:units,:limits)) if name
+        if name
+          entry.merge!(i.slice(:book,:units,:limits))
+          entry[:formula] = Formula.read(i[:file])
+        end
         entry
       end }
     end
