@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='680' viewBox='0 0 1180 680' role='img' aria-labelledby='题 说'>
+<title id='题'>重矩术 · 两望同一底点，再望楼顶</title>
+<desc id='说'>自拟等格图。上下两目相隔四格，句高各二格，下股六格，上股三格，谷深二格。小表读一格，楼高四格。</desc>
+<defs><pattern id='格' x='120' y='150' width='50' height='50' patternUnits='userSpaceOnUse'><path d='M0 50V0H50' fill='none' stroke='#d0ded3' stroke-width='1.6'/></pattern></defs>
+<rect width='1180' height='680' fill='#faf8f0'/>
+<g fill='#173f40' font-family='PingFang SC,Noto Sans CJK SC,sans-serif' font-size='19'>
+<text x='50' y='64' font-size='32' font-weight='bold'>重矩术</text><text x='190' y='62' font-size='23'>两望同一底点，再望楼顶</text>
+<text x='1126' y='61' font-size='17' text-anchor='end'>海岛算经　·　第四、五问</text>
+<path d='M50 90H1130' stroke='#a7bdb5'/><rect x='120' y='150' width='601' height='401' fill='url(#格)'/>
+<g transform='translate(120 550) scale(50 -50)' stroke-linecap='round'>
+<line x1='0' y1='0' x2='12' y2='0' stroke='#90ada4' stroke-width='0.035'/>
+<line x1='0' y1='6' x2='0' y2='8' stroke='#173f40' stroke-width='0.09'/>
+<line x1='0' y1='2' x2='0' y2='4' stroke='#173f40' stroke-width='0.09'/>
+<line x1='0' y1='6' x2='3' y2='6' stroke='#173f40' stroke-width='0.09'/>
+<line x1='0' y1='2' x2='6' y2='2' stroke='#173f40' stroke-width='0.09'/>
+<line x1='12' y1='0' x2='12' y2='4' stroke='#173f40' stroke-width='0.12'/>
+<line x1='0' y1='4' x2='12' y2='0' stroke='#00796e' stroke-width='0.055'/>
+<line x1='0' y1='8' x2='12' y2='0' stroke='#00796e' stroke-width='0.055'/>
+<line x1='0' y1='8' x2='12' y2='4' stroke='#af4223' stroke-width='0.055'/>
+<line x1='3' y1='6' x2='3' y2='7' stroke='#af4223' stroke-width='0.08'/>
+<circle cx='0' cy='4' r='0.115' fill='#173f40' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='0' cy='8' r='0.115' fill='#173f40' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='3' cy='6' r='0.115' fill='#00796e' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='6' cy='2' r='0.115' fill='#00796e' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='3' cy='7' r='0.115' fill='#af4223' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='12' cy='0' r='0.115' fill='#00796e' stroke='#faf8f0' stroke-width='0.035'/>
+<circle cx='12' cy='4' r='0.115' fill='#af4223' stroke='#faf8f0' stroke-width='0.035'/>
+</g>
+<path d='M79 250H65V450H79 M79 550H65V450' fill='none' stroke='#6b8981' stroke-width='2'/>
+<g font-size='17'><text x='33' y='342'>矩</text><text x='33' y='366'>间</text><text x='34' y='390'>4</text>
+<text x='33' y='484'>谷</text><text x='33' y='508'>深</text><text x='34' y='532'>2</text></g>
+<text x='88' y='134'>上目</text><text x='76' y='331'>下目</text>
+<text x='138' y='222'>句 2</text><text x='138' y='426'>句 2</text>
+<text x='158' y='280'>上股 3</text><text x='238' y='481'>下股 6</text>
+<text x='282' y='191' fill='#af4223'>入小表 1</text><text x='737' y='355' fill='#af4223'>楼顶</text>
+<text x='737' y='455'>楼高 4</text><text x='720' y='581' text-anchor='middle'>谷底 / 楼足</text>
+<text x='420' y='581' text-anchor='middle'>平距 12</text>
+<rect x='840' y='132' width='290' height='447' rx='14' fill='#eaf0e9'/>
+<g font-size='21' font-weight='bold'><text x='868' y='182' fill='#00796e'>两条青线望底</text><text x='868' y='402' fill='#af4223'>朱线望顶</text></g>
+<text x='868' y='226'>股差　6 − 3 = 3</text><text x='868' y='268'>下目到底　4 × 3 ÷ 3 = 4</text>
+<text x='868' y='310'>谷深　4 − 2 = 2</text><path d='M868 350H1102' stroke='#abc3b9'/>
+<text x='868' y='446'>上目到底　4 + 4 = 8</text><text x='868' y='488'>入小表恰为句高之半</text><text x='868' y='530'>楼高　8 × 1 ÷ 2 = 4</text>
+<text x='50' y='642' font-size='17' fill='#536e66'>自拟等格图　·　为比较两问，把楼足放在谷底。每格同长，小表立在上股读数处。</text>
+</g></svg>

@@ -1,0 +1,103 @@
+震 卷首 展
+# 自拟等格图，两题共用一个底点。图中尺寸均以格计。三条视线各验一次共线。
+家人 "重矩术" "../术/重矩术.dao"
+离 "谷深先约" 重矩术 "谷深先约"
+离 "楼高先约" 重矩术 "楼高先约"
+益 "整格" "答" {
+    召 "母" 【巽为风卦】 项 答 1
+    讼 母 == 1
+    召 "果" 【巽为风卦】 项 答 0
+}
+益 "校望" "目" "股" "交" "距" "终高" {
+    乾 "左" 目
+    震 "左" - 交
+    震 "左" * 距
+    乾 "右" 目
+    震 "右" - 终高
+    震 "右" * 股
+    讼 左 == 右
+}
+益 "线" "甲" "乙" "丙" "丁" "色" "粗" {
+    召 "辞" 【离为火卦】 拼 "<line x1='" 甲 "' y1='" 乙 "' x2='" 丙 "' y2='" 丁 "' stroke='" 色 "' stroke-width='" 粗 "'/>"
+    兑 辞
+}
+益 "点" "横" "纵" "色" {
+    召 "辞" 【离为火卦】 拼 "<circle cx='" 横 "' cy='" 纵 "' r='0.115' fill='" 色 "' stroke='#faf8f0' stroke-width='0.035'/>"
+    兑 辞
+}
+乾 "句" 2
+乾 "间" 4
+乾 "下" 6
+乾 "上" 3
+乾 "入" 1
+召 谷深先约 句 间 下 上 = "谷答"
+召 楼高先约 句 间 下 上 入 = "楼答"
+召 整格 谷答 = "深"
+召 整格 楼答 = "高"
+乾 "低目" 深
+震 "低目" + 句
+乾 "高目" 低目
+震 "高目" + 间
+乾 "上尺" 深
+震 "上尺" + 间
+乾 "表读" 上尺
+震 "表读" + 入
+乾 "积" 下
+震 "积" * 低目
+积 除 句 = "距" "余"
+讼 余 == 0
+召 校望 低目 下 深 距 0
+召 校望 高目 上 上尺 距 0
+召 校望 高目 上 表读 距 高
+# 本例注字以固定格位排版。
+讼 深 == 2
+讼 高 == 4
+讼 距 == 12
+乾 "墨" "#173f40"
+乾 "绿" "#00796e"
+乾 "朱" "#af4223"
+兑 "<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='680' viewBox='0 0 1180 680' role='img' aria-labelledby='题 说'>"
+兑 "<title id='题'>重矩术 · 两望同一底点，再望楼顶</title>"
+兑 "<desc id='说'>自拟等格图。上下两目相隔四格，句高各二格，下股六格，上股三格，谷深二格。小表读一格，楼高四格。</desc>"
+兑 "<defs><pattern id='格' x='120' y='150' width='50' height='50' patternUnits='userSpaceOnUse'><path d='M0 50V0H50' fill='none' stroke='#d0ded3' stroke-width='1.6'/></pattern></defs>"
+兑 "<rect width='1180' height='680' fill='#faf8f0'/>"
+兑 "<g fill='#173f40' font-family='PingFang SC,Noto Sans CJK SC,sans-serif' font-size='19'>"
+兑 "<text x='50' y='64' font-size='32' font-weight='bold'>重矩术</text><text x='190' y='62' font-size='23'>两望同一底点，再望楼顶</text>"
+兑 "<text x='1126' y='61' font-size='17' text-anchor='end'>海岛算经　·　第四、五问</text>"
+兑 "<path d='M50 90H1130' stroke='#a7bdb5'/><rect x='120' y='150' width='601' height='401' fill='url(#格)'/>"
+兑 "<g transform='translate(120 550) scale(50 -50)' stroke-linecap='round'>"
+召 线 0 0 距 0 "#90ada4" "0.035"
+召 线 0 上尺 0 高目 墨 "0.09"
+召 线 0 深 0 低目 墨 "0.09"
+召 线 0 上尺 上 上尺 墨 "0.09"
+召 线 0 深 下 深 墨 "0.09"
+召 线 距 0 距 高 墨 "0.12"
+召 线 0 低目 距 0 绿 "0.055"
+召 线 0 高目 距 0 绿 "0.055"
+召 线 0 高目 距 高 朱 "0.055"
+召 线 上 上尺 上 表读 朱 "0.08"
+召 点 0 低目 墨
+召 点 0 高目 墨
+召 点 上 上尺 绿
+召 点 下 深 绿
+召 点 上 表读 朱
+召 点 距 0 绿
+召 点 距 高 朱
+兑 "</g>"
+兑 "<path d='M79 250H65V450H79 M79 550H65V450' fill='none' stroke='#6b8981' stroke-width='2'/>"
+兑 "<g font-size='17'><text x='33' y='342'>矩</text><text x='33' y='366'>间</text><text x='34' y='390'>4</text>"
+兑 "<text x='33' y='484'>谷</text><text x='33' y='508'>深</text><text x='34' y='532'>2</text></g>"
+兑 "<text x='88' y='134'>上目</text><text x='76' y='331'>下目</text>"
+兑 "<text x='138' y='222'>句 2</text><text x='138' y='426'>句 2</text>"
+兑 "<text x='158' y='280'>上股 3</text><text x='238' y='481'>下股 6</text>"
+兑 "<text x='282' y='191' fill='#af4223'>入小表 1</text><text x='737' y='355' fill='#af4223'>楼顶</text>"
+兑 "<text x='737' y='455'>楼高 4</text><text x='720' y='581' text-anchor='middle'>谷底 / 楼足</text>"
+兑 "<text x='420' y='581' text-anchor='middle'>平距 12</text>"
+兑 "<rect x='840' y='132' width='290' height='447' rx='14' fill='#eaf0e9'/>"
+兑 "<g font-size='21' font-weight='bold'><text x='868' y='182' fill='#00796e'>两条青线望底</text><text x='868' y='402' fill='#af4223'>朱线望顶</text></g>"
+兑 "<text x='868' y='226'>股差　6 − 3 = 3</text><text x='868' y='268'>下目到底　4 × 3 ÷ 3 = 4</text>"
+兑 "<text x='868' y='310'>谷深　4 − 2 = 2</text><path d='M868 350H1102' stroke='#abc3b9'/>"
+兑 "<text x='868' y='446'>上目到底　4 + 4 = 8</text><text x='868' y='488'>入小表恰为句高之半</text><text x='868' y='530'>楼高　8 × 1 ÷ 2 = 4</text>"
+兑 "<text x='50' y='642' font-size='17' fill='#536e66'>自拟等格图　·　为比较两问，把楼足放在谷底。每格同长，小表立在上股读数处。</text>"
+兑 "</g></svg>"
+艮 卷终

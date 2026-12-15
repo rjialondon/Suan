@@ -196,7 +196,7 @@ check() {
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -246,6 +246,51 @@ if [ "${1:-}" = --七库 ]; then
     [ "$failed" -eq 0 ] || exit 1
     printf '自拟逐组扣与大积商余  '
     head -n 1 "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --重矩 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --重矩。'
+    bash ../验例/对读.sh ../验例/重矩术.tsv
+    for item in 重矩术 重矩还望 重矩留余 重矩造景; do
+        case "$item" in
+            重矩术)   dir=验;   printf '验  望深谷与登山望楼，原序与先约\n' ;;
+            重矩还望) dir=验用; printf '验  两法还谷深，借去表核两落，再改上股一寸\n' ;;
+            重矩留余) dir=验用; printf '验  初商不弃余，另验大数抵扣\n' ;;
+            重矩造景) dir=验用; printf '验  先定谷深与楼高，再从两处引视线\n' ;;
+        esac
+        check "$dir" "$item"
+        [ "$failed" -eq 0 ] || exit 1
+        case "$item" in
+            重矩造景)
+                printf '谷、楼组数  '
+                head -n 1 "$work/实得"
+                printf '谷深为整、谷深有分  '
+                sed -n '2p' "$work/实得" ;;
+            *) sed '$d' "$work/实得" ;;
+        esac
+    done
+    printf '验  逐组核对先扣再乘与直乘，两类止讯逐笔相核\n'
+    rc=0
+    "$lu" 验用/重矩逐扣.dao >"$work/出" 2>"$work/鸣" || rc=$?
+    printf 'rc%s\n' "$rc" >>"$work/出"
+    if [ "$rc" -ne 0 ] || ! diff -u 验用/重矩逐扣.应 "$work/出" || ! awk '
+        NR%2==1 {mark=$0;next}
+        mark=="直乘应报不足" && $0=="重矩术：所得不足所扣" {lack++;next}
+        mark=="直乘应报扣尽" && $0=="重矩术：扣尽无余" {zero++;next}
+        {if (!bad) print "止讯不合", NR, mark, $0;bad=1}
+        END {if(bad||NR!=674||lack!=288||zero!=49)exit 1}' "$work/鸣"; then
+        head -n 8 "$work/鸣" >&2
+        exit 1
+    fi
+    printf '过  验用/重矩逐扣.dao  正、扣尽、不足  '
+    head -n 1 "$work/出"
+    if ! "$lu" 验用/重矩视图.dao >"$work/重矩.svg" 2>"$work/图讯" ||
+       [ -s "$work/图讯" ] || ! cmp -s ../验例/重矩视线.svg "$work/重矩.svg"; then
+        cat "$work/图讯" >&2
+        diff -u ../验例/重矩视线.svg "$work/重矩.svg" >&2 || :
+        exit 1
+    fi
+    printf '过  验用/重矩视图.dao  复图逐字节相合\n'
     exit 0
 fi
 if [ "${1:-}" = --景差 ]; then
