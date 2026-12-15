@@ -45,6 +45,20 @@ awk '/^[[:space:]]*#/ {next}
      END {if (bad) exit 1}' 术/*.dao 验/*.dao 自验/*.dao 验用/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
+if [ "${1:-}" = --合余 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --合余。'
+    printf '验  验用/大衍互核.dao\n'
+    if ! "$lu" 验用/大衍互核.dao >"$work/出" 2>"$work/鸣" ||
+       ! printf '%s\n' '[303, 138]' | diff -u - "$work/出" ||
+       ! awk '$0!="大衍总数术：余差不尽公等" {bad=1} END {if (bad || NR!=138) exit 1}' "$work/鸣"; then
+        tail -n 5 "$work/出" "$work/鸣" >&2
+        printf '合余的实得、停数或鸣讯与预录不合。\n' >&2
+        exit 1
+    fi
+    printf '合余 441 组，303 组首数和周期相合，138 组无解均停\n'
+    exit 0
+fi
+
 if [ "${1:-}" = --停验 ]; then
     [ "$#" -eq 1 ] || die '停验覆盖各术，请单独运行 bash 道码/跑.sh --停验。'
     for name in 直停 接险; do

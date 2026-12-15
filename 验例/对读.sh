@@ -16,6 +16,43 @@ function excerpt(span,    r,k,s) {
     for(k=r[1]+0;k<=r[2]+0;k++) s=s book[k]
     return s
 }
+# 原书、问答和算草按题号互锁。行号只在本书中有效，另书题目不进九章卷数。
+BEGIN {
+    source["孙01"]="孙子算经 571-572 573-577"
+    source["衍01"]="数书九章 52-54 60-99"
+    source["衍02"]="数书九章 279-279 280-291"
+    source["衍03"]="数书九章 257-259 261-277"
+}
+function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
+    title=$foreign
+    qa=$(col["问答行"])
+    notespan=$(col["术草行"])
+    if (!($1 in source) || source[$1]!=(title " " qa " " notespan)) {
+        fail("原书或问答、术草行号不合"); return
+    }
+    path=base "/../文本底稿/" title ".md"
+    split(qa,r,"-")
+    while (k+0<r[2]+0 && (getline line < path)>0) {
+        k++
+        if (k<r[1]+0) continue
+        # 只舍本问和答之间的按语。原答内的异体字、括注和全角空格一律保留。
+        if ($1=="衍01" && k==52) {
+            cut=index(line,"按揲蓍之法")
+            if (!cut) fail("问后按语已变")
+            line=substr(line,1,cut-1)
+        }
+        if ($1=="衍03" && k==258) {
+            if (line!~/^按題意以四縣修堤.*故令人不能驟觧$/) fail("四县按语已变")
+            continue
+        }
+        t=t line
+    }
+    close(path)
+    sep=($1=="衍01"?"荅曰":"答曰")
+    if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
+    elsewhere[$1]=1
+    more[title]++
+}
 # 每题两段注文。以底稿逐字核原注，再逐字核算辞。只许可两对已列明的异文。
 function checkgrain(t,   kind,terms,n,li,lh,both,prefix,middle,first) {
     if ($1=="委01") kind="粟"
@@ -146,6 +183,12 @@ FNR==1 {
     ask=col["九章原问"] ? col["九章原问"] : col["原问"]
     ans=col["九章原答"] ? col["九章原答"] : col["原答"]
     where=col["九章问答行"]
+    foreign=col["原书"]
+    if (foreign) {
+        if ($1!="题号" || !ask || !ans || where || !col["问答行"] || !col["术草行"])
+            fail("请核另书题表列名")
+        next
+    }
     note=col["注中所求"]
     lines=col["九章术注行"]
     hui=col["并验·徽周"]
@@ -169,6 +212,7 @@ FNR==1 {
     if (NF!=width || !$1 || !$ans) {fail("缺栏或缺答"); next}
     if ($1 in idfile) {fail("题号与 " idfile[$1] " 重复"); next}
     idfile[$1]=FILENAME
+    if (foreign) { checksource(); next }
     if (ask && where) {
         text=excerpt($where)
         if (grain) checkgrain(text)
@@ -234,6 +278,10 @@ FNR==1 {
 }
 END {
     if (all) {
+        for (id in source) if (!(id in elsewhere)) {
+            print "另书缺问 " id > "/dev/stderr"
+            bad=1
+        }
         checkvolume()
         if (excerpt("823-834")!="今有北鄉算八千七百五十八西鄉算七千二百三十六南鄉算八千三百五十六凡三鄉發傜三百七十八人欲以算數多少衰出之問各幾何荅曰北鄉遣一百三十五人一萬二千一百七十五分人之一萬一千六百二十七西鄉遣一百一十二人一萬二千一百七十五分人之四千四南鄉遣一百二十九人一萬二千一百七十五分人之八千七百九" ||
             excerpt("1550-1552")!="今有芻童下廣二丈袤三丈上廣三丈袤四丈高三丈問積幾何荅曰一萬六千五百尺") {
@@ -257,8 +305,10 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes)) exit 1
-    printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
+    if (bad || !(questions+notes+more["孙子算经"]+more["数书九章"])) exit 1
+    if (more["孙子算经"] || more["数书九章"])
+        printf "另书对读  孙子算经 %d 问  数书九章 %d 问\n",more["孙子算经"],more["数书九章"]
+    if (questions+notes) printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
     if (all) {
         printf "正文分卷"
         for (v=1;v<=9;v++) printf "  卷%d=%d",v,counted[v]

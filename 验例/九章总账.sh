@@ -125,14 +125,22 @@ FILENAME~/\.应$/ {
 }
 FNR==1 {
     cell=0
+    abroad=0
     answer=0
     annotation=0
     for (j=1;j<=NF;j++) {
         if ($j=="九章问答行") cell=j
+        if ($j=="原书") abroad=j
         if ($j=="九章原答" || $j=="原答") answer=j
         if ($j=="注中所求") annotation=j
     }
-    if (!cell && (!annotation || file!="割圆术")) fail("不识题表 " FILENAME)
+    if (!cell && !abroad && (!annotation || file!="割圆术")) fail("不识题表 " FILENAME)
+    next
+}
+abroad {
+    if (cell || !answer || where[$1]!=file || at[$1]!=FNR-1 ||
+        !index(expected[$1]," " $answer " ")) fail("另书应答错位 " $1)
+    assigned[$1]=1
     next
 }
 cell { connect();next }
