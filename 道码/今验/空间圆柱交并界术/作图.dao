@@ -1,0 +1,48 @@
+震 卷首 展
+# 双切的横截菱形换作同一正方形，半宽各取一百五十格。两条射线同时起于交点。
+家人 "移篇" "../../今术/空间圆柱交并界术.dao"
+离 "移盖积方" 移篇 "移盖积方"
+家人 "开篇" "../../术/开方术.dao"
+离 "开方" 开篇 "开方"
+家人 "约篇" "../../术/约分术.dao"
+离 "约分" 约篇 "约分"
+
+益 "画一方" "移" "东" "色" "题" {
+    小畜 "甲" 0 0 0 4 0 0 1
+    小畜 "乙" 0 0 0 东 3 0 1
+    小畜 "组" 甲 乙
+    召 移盖积方 组 = "方"
+    召 "子" 【巽为风卦】 项 方 0
+    召 "母" 【巽为风卦】 项 方 1
+    召 开方 子 母 = "根"
+    召 "上" 【巽为风卦】 项 根 0
+    召 "下" 【巽为风卦】 项 根 1
+    召 "余" 【巽为风卦】 项 根 2
+    讼 余 == 0
+    召 约分 上 下 = "积"
+    召 "实" 【巽为风卦】 项 积 0
+    召 "法" 【巽为风卦】 项 积 1
+    召 "值" 【离为火卦】 拼 实 "/" 法
+    艮 法 == 1 { 召 "值" 【离为火卦】 拼 "" 实 }
+    乾 "交" 东
+    震 "交" * -30
+    乾 "留" 东
+    震 "留" + 5
+    召 "开" 【离为火卦】 拼 "<g transform='translate(" 移 " 252)'><text y='-194' font-weight='600' font-size='28'>" 题 "</text>"
+    兑 开
+    兑 "<rect x='-150' y='-150' width='300' height='300' fill='#eee9dc' stroke='#a8b0a6'/>"
+    召 "面" 【离为火卦】 拼 "<path transform='scale(1 -1)' d='M0 0L150 " 交 "V150H" 交 "Z' fill='" 色 "'/>"
+    兑 面
+    兑 "<path d='M-150 0H150 M0 -150V150' stroke='#193d38' stroke-opacity='.65' stroke-dasharray='5 5'/>"
+    兑 "<circle r='5' fill='#fcf9f1' stroke='#193d38' stroke-width='2'/><g fill='#46635e' font-size='17'><text x='169' y='6'>s</text><text y='-162'>t</text></g>"
+    召 "字" 【离为火卦】 拼 "<text y='197' font-size='23' font-weight='600' fill='" 色 "'>留 " 留 "/20　 · 　共有 " 值 " 立方寸</text></g>"
+    兑 字
+}
+
+兑 "<svg xmlns='http://www.w3.org/2000/svg' width='960' height='536' viewBox='0 0 960 536' font-family='PingFang SC, Microsoft YaHei, sans-serif' fill='#143d39' text-anchor='middle' role='img' aria-labelledby='title note'>"
+兑 "<title id='title'>双切交囷，为什么相差九倍</title><desc id='note'>每一层的菱形化成一张正方形。锐角保留二十分之九，钝角保留二十分之一。</desc>"
+兑 "<rect width='960' height='536' fill='#fcf9f1'/><path d='M480 31V457 M50 474H910' stroke='#cbd0c5'/>"
+召 画一方 240 4 "#167568" "向东　与　东四北三"
+召 画一方 720 -4 "#b4492c" "向东　与　西四北三"
+兑 "<text x='480' y='510' font-size='19' fill='#46635e'>两端都从交点起　 · 　整方代表未截的交处　 · 　着色处由两柱共占</text></svg>"
+艮 卷终

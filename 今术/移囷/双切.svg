@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='536' viewBox='0 0 960 536' font-family='PingFang SC, Microsoft YaHei, sans-serif' fill='#143d39' text-anchor='middle' role='img' aria-labelledby='title note'>
+<title id='title'>双切交囷，为什么相差九倍</title><desc id='note'>每一层的菱形化成一张正方形。锐角保留二十分之九，钝角保留二十分之一。</desc>
+<rect width='960' height='536' fill='#fcf9f1'/><path d='M480 31V457 M50 474H910' stroke='#cbd0c5'/>
+<g transform='translate(240 252)'><text y='-194' font-weight='600' font-size='28'>向东　与　东四北三</text>
+<rect x='-150' y='-150' width='300' height='300' fill='#eee9dc' stroke='#a8b0a6'/>
+<path transform='scale(1 -1)' d='M0 0L150 -120V150H-120Z' fill='#167568'/>
+<path d='M-150 0H150 M0 -150V150' stroke='#193d38' stroke-opacity='.65' stroke-dasharray='5 5'/>
+<circle r='5' fill='#fcf9f1' stroke='#193d38' stroke-width='2'/><g fill='#46635e' font-size='17'><text x='169' y='6'>s</text><text y='-162'>t</text></g>
+<text y='197' font-size='23' font-weight='600' fill='#167568'>留 9/20　 · 　共有 4 立方寸</text></g>
+<g transform='translate(720 252)'><text y='-194' font-weight='600' font-size='28'>向东　与　西四北三</text>
+<rect x='-150' y='-150' width='300' height='300' fill='#eee9dc' stroke='#a8b0a6'/>
+<path transform='scale(1 -1)' d='M0 0L150 120V150H120Z' fill='#b4492c'/>
+<path d='M-150 0H150 M0 -150V150' stroke='#193d38' stroke-opacity='.65' stroke-dasharray='5 5'/>
+<circle r='5' fill='#fcf9f1' stroke='#193d38' stroke-width='2'/><g fill='#46635e' font-size='17'><text x='169' y='6'>s</text><text y='-162'>t</text></g>
+<text y='197' font-size='23' font-weight='600' fill='#b4492c'>留 1/20　 · 　共有 4/9 立方寸</text></g>
+<text x='480' y='510' font-size='19' fill='#46635e'>两端都从交点起　 · 　整方代表未截的交处　 · 　着色处由两柱共占</text></svg>

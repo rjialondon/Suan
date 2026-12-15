@@ -196,6 +196,10 @@ const extra={
   '分台':'甲从台基往上筑，乙接上段。填乙县的立方尺数，反求两县各筑多高，交界处的广、袤分别留子母。',
   '分道':'甲从登口起，占一段斜楔。填甲县的立方尺数，反求两段水平长度、各段升高和交界处的广。高与广分别留子母。',
   '从开立方':'隅、廉、方依次乘面的立方、平方、一次方。求三项之和不超过实的最大非负整面，余实一并交还。',
+  '移囷':'每根柱各给两个端点和半径。并积只算一次，共有须根根都占，重计是逐根相加多出的量。上下界之间不替人取值。',
+  '棋账':'看分棋省了多少次判断。前六项均为末层格数。再看实际判断次数、末层总格数、逐格逐柱全查的次数。',
+  '落囷':'问一个点属于哪些柱子。每根依次交 1 或 0，端面和侧面都算在内。',
+  '移盖积方':'只给两根等径柱。交点离端面足够远或恰在端面时，求共有体积的平方。若只割掉一部分、轴不相交或双切开不尽根，可改用移囷求界。',
   '并囷':'几根圆柱等长、等粗，各轴共面且过同一中点。半径、半长用寸。逐根相加，每重一次就多算一次。并积保留 π，末两数另给全体共有的积。',
   '截囷':'在离中心平面指定高度横切，求截面上多算了多少、所有柱共有多少。高从零到半径，取整寸。',
   '分囷':'从中心平面向上量，只算下高和上高之间这一段的重计与共有体积。下半与上半相同。',
@@ -307,7 +311,12 @@ $('copyMath').onclick=async()=>{
 };
 function choose(item){
   active=item;renderList();showMath(item);
-  artName($('title'),item);texts('book',item.book.split(/[（。]/)[0].replace(/ *\d+[–—].*$/,''));
+  artName($('title'),item);
+  const brief=item.book.split(/[（。]/)[0];
+  const source=brief.replace(/ *\d+[–—].*$/,'');
+  const classic=item.category==='今术' && brief.match(/^《[^》]+》/);
+  const volumes=classic ? [...new Set(brief.match(/卷[一二三四五六七八九十]+/g)||[])] : [];
+  texts('book',classic?'今术 · 取法'+classic[0]+volumes.join('、'):source);
   const group=files.get(item.file), method=$('method');
   method.textContent='';method.hidden=group.length===1;
   group.forEach(m=>method.add(option(m.fn,'调用 · '+m.fn)));
@@ -337,6 +346,7 @@ function choose(item){
   if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';
   if(item.file==='筹算乘除术')hint='高位在前，每位之间留空格';
   if(item.file==='共心圆柱并积术')hint='每行一根轴，横纵用空格分开。半长为全长的一半';
+  if(item.file==='空间圆柱交并界术')hint='每行填起点横纵高、终点横纵高、半径，七数用空格隔开';
   if(item.fn==='挂谷')hint='面积上限须为正，每扇片数为 2 的层次幂';
   if(item.fn==='寻针')hint='横纵不能同时为零，读 1 至 30 位';
   if(item.fn==='叠积')hint='只计静放的四扇，层数为 1 至 5';
@@ -348,6 +358,16 @@ $('search').oninput=renderList;
 $('search').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('button')?.click()};
 $('fill').onclick=()=>values(true);$('clear').onclick=()=>values(false);
 form.oninput=resetOutput;
+ // 保持香炉给的整数原字串。原列仍逐项可见，不经浏览器的浮点数。
+function volumeBounds(fn, row){
+  if(fn!=='移囷'||!/^\[\d+(?:,\s*\d+){11}\]$/.test(row))return '';
+  const a=row.slice(1,-1).split(/,\s*/);
+  const fraction=i=>a[i+1]==='1'?a[i]:a[i]+'/'+a[i+1];
+  return ['并积','共有','重计'].map((name,i)=>{
+    const lo=fraction(4*i),hi=fraction(4*i+2);
+    return name+'　'+(lo===hi?lo:lo+' 至 '+hi);
+  }).join('\n');
+}
 form.onsubmit=async e=>{
   e.preventDefault();if(busy||!active)return;
   const item=active, values=controls.map(el=>el.value.trim()), mode=$('mode').value;
@@ -373,7 +393,10 @@ form.onsubmit=async e=>{
         result='原术  '+lines[0]+'\n先约  '+lines[1];
       }
     }
-    texts('state',state);texts('raw',result);texts('info','输出顺序为 '+item.returns);
+    const bounds=volumeBounds(item.fn,result);
+    texts('state',bounds?'体积界 · 立方寸':state);
+    texts('raw',bounds||result);
+    texts('info',(bounds?'香炉原列 '+result+'。':'')+'输出顺序为 '+item.returns);
     historyById.set(item.id,{input:input+(mode==='alt'?' · 先约':''),result});
   }catch(err){
     if(version!==turn)return;
