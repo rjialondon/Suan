@@ -86,6 +86,21 @@ if [ "${1:-}" = --直段 ]; then
     exit 0
 fi
 
+if [ "${1:-}" = --混积 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --混积。'
+    for name in 混积交数 混积折半; do
+        printf '验  验用/%s.dao\n' "$name"
+        if ! "$lu" "验用/$name.dao" >"$work/出" 2>"$work/鸣" ||
+           [ -s "$work/鸣" ] || ! diff -u "验用/$name.应" "$work/出"; then
+            tail -n 8 "$work/出" "$work/鸣" >&2
+            die "$name 有异。"
+        fi
+        printf '过  验用/%s.dao\n' "$name"
+    done
+    printf '直段交数入方、句股、梯、圭田，另验球露钱田。二、四、五问换数 68 组。\n'
+    exit 0
+fi
+
 if [ "${1:-}" = --如像 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --如像。'
     for name in 如像辨积 如像逐日; do

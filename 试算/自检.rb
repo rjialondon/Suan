@@ -161,6 +161,7 @@ module Suan
     check_machine(lu)
     check_rods(lu)
     check_four(lu)
+    check_mixed(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -523,6 +524,40 @@ module Suan
       abort "#{fn} #{v} 未停在#{reason} #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(reason)
     end
     puts '过  四象会元改率立式、求开数、整步还边、三处留余与巧算边界，共 16 笔'
+  end
+
+  def self.check_mixed(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    ask = ->(q,t,mode) { machine.answer('fn'=>'混积问元','values'=>[q,t],'mode'=>mode) }
+    [
+      [2,[7999989599998000000],%w[2000000]],
+      [4,[8000060000044000000,9,4],%w[2000004 2000000 2000013]],
+      [5,[9000000025500000000],%w[3000000008 6000000017]]
+    ].each do |q,t,expected|
+      a = ask.call(q,t,'base')
+      abort "混积#{q} 原列应越界 #{a[:output]}" unless a[:status]=='stopped' && a[:output].include?('相乘越界')
+      b = ask.call(q,t,'alt')
+      abort "混积#{q} 折半有异 #{b[:output]}" unless b[:ok] && b[:result]['alt']==expected
+      [-1,1].each do |d|
+        r = ask.call(q,[t.first+d,*t.drop(1)],'alt')
+        abort "混积#{q} 邻数未拒 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+      end
+    end
+    # 田积恰为 2^63，减阔差才放得下。取回原形时也不能先还成整积。
+    edge = ask.call(4,[9223372036854775806,4611686018427387901,2],'alt')
+    abort "梯田还积越界 #{edge[:output]}" unless edge[:ok] && edge[:result]['alt']==%w[3 1 4611686018427387904]
+    top = 9223372036854775807
+    r = ask.call(4,[top,top,top],'alt')
+    abort "梯田两差应先拦 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+    # 小阔二、大阔三、长五，田积 25/2。两差各一而小阔一时，给数 7/2 的两邻都不能冒充整解。
+    half = ask.call(4,[23,2,1],'both')
+    abort "梯田失半步 #{half[:output]}" unless half[:ok] && half[:same] && half[:result]['alt']==%w[3 2 5]
+    [3,4].each do |n|
+      r = ask.call(4,[n,1,1],'alt')
+      abort "梯田不应取整 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+    end
+    puts '过  混积二、四、五问原列越界、折半还形、邻数不合、梯田两端和半步，共 17 笔'
   end
 
   def self.check_fields(lu)
