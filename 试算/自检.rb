@@ -163,6 +163,7 @@ module Suan
     check_four(lu)
     check_mixed(lu)
     check_mixed_lengths(lu)
+    check_mixed_arcs(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -587,6 +588,34 @@ module Suan
       abort "混积#{q} 不合题形 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
     end
     puts '过  种金、圆、上周五组大数及邻数，异侧、错和、下周过峰各一，共 23 笔'
+  end
+
+  def self.check_mixed_arcs(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    ask = ->(q,t,mode) { machine.answer('fn'=>'混积问元','values'=>[q,t],'mode'=>mode) }
+    # 两笔矢等于弦率，另两笔先消去半周差。原列只倍给数便越界。
+    [
+      [15,[8640000001200000000,2400000000],%w[2400000000 5760000000000000000]],
+      [15,[7935000008050000002,2300000001],%w[2300000001 5290000004600000001]],
+      [16,[5695307437500000000,1,3374999999999],%w[2250000 1687500000000 5062499999999]],
+      [16,[7999996000000000000,3999999999996,2],%w[2000000 2 4]]
+    ].each do |q,t,expected|
+      a = ask.call(q,t,'base')
+      abort "混积#{q} 原列应越界 #{a[:output]}" unless a[:status]=='stopped' && a[:output].include?('相乘越界')
+      b = ask.call(q,t,'alt')
+      abort "混积#{q} 较量有异 #{b[:output]}" unless b[:ok] && b[:result]['alt']==expected
+      [-1,1].each do |d|
+        r = ask.call(q,[t.first+d,*t.drop(1)],'alt')
+        abort "混积#{q} 邻数未拒 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+      end
+    end
+    # 矢五弦二十应得 165/2，径三内六外七应得 279/2，邻整皆不可交。
+    [[15,[82,4]],[15,[83,4]],[16,[139,2,1]],[16,[140,2,1]]].each do |q,t|
+      r = ask.call(q,t,'alt')
+      abort "混积#{q} 半数错收 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+    end
+    puts '过  弧田、车辋四组大数及邻数，半数两旁各二，共 20 笔'
   end
 
   def self.check_fields(lu)
