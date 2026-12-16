@@ -167,6 +167,7 @@ module Suan
     check_varied(lu)
     check_paired(lu)
     check_sides(lu)
+    check_triple(lu)
   end
 
   def self.check_piles(lu)
@@ -242,6 +243,32 @@ module Suan
     r=machine.answer('fn'=>'方程正负','values'=>[2,[28,32,37,3409,87,110,8]],'mode'=>'alt')
     abort "未拒差一文 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('原条件不合')
     puts '过  方程正负，齐分入行、斗价与共钱、四和较、四形末列'
+  end
+
+  def self.check_triple(lu)
+    machine = Machine.new(lu)
+    [
+      ['三才变通',[1,[10]],%w[265 2]],
+      ['三才立式',[2,[1]],%w[-144 780 -892 69]],
+      ['三才变通',[3,[8]],%w[152 1]],
+      ['三才变通',[4,[1,2,2]],%w[169 4]],
+      ['三才变通',[5,[1,2]],%w[69 1 220 27]],
+      ['三才变通',[7,[1,1,1]],%w[3 2]],
+      ['三才变通',[7,[1,2,2]],%w[24 1 25 54]],
+      ['三才立式',[7,[1,2,1]],%w[-3 12 -26 26 -8]],
+      ['三才变通',[10,[6,14]],%w[5625 1 625 186624]],
+      ['三才变通',[11,[2,14]],%w[4 1]],
+      ['三才立式',[11,[1,3]],%w[3560 760 -7698 -1134 6522 720 -2829 -233 670 36 -82 -2 4]]
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 问 #{values.first} 有异 #{r[:output]}" unless r[:ok] && r[:same] &&
+        r[:result]['base']==expected && r[:result]['alt']==expected
+    end
+    %w[base alt].each do |mode|
+      r=machine.answer('fn'=>'三才变通','values'=>[7,[1,2,1]],'mode'=>mode)
+      abort "七问原字不应暗补幂 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('七问原字无正有理边')
+    end
+    puts '过  三才变通，原字与补幂、换数双根、十二次式'
   end
 
   def self.check_sides(lu)
