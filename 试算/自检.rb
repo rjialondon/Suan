@@ -166,6 +166,7 @@ module Suan
     check_system(lu)
     check_varied(lu)
     check_paired(lu)
+    check_sides(lu)
   end
 
   def self.check_piles(lu)
@@ -241,6 +242,38 @@ module Suan
     r=machine.answer('fn'=>'方程正负','values'=>[2,[28,32,37,3409,87,110,8]],'mode'=>'alt')
     abort "未拒差一文 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('原条件不合')
     puts '过  方程正负，齐分入行、斗价与共钱、四和较、四形末列'
+  end
+
+  def self.check_sides(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    [
+      ['左右逢元',[1,[240,63,4]],%w[20 21 29]],
+      ['左右逢元',[3,[46,3]],%w[3 4]],
+      ['左右逢元',[5,[24]],%w[80 4 20]],
+      ['左右逢元',[8,[38,36]],%w[1 18 4 6]],
+      ['左右逢元',[9,[28,11,18]],%w[4 8]],
+      ['左右逢元',[16,[2]],%w[5 6 11 1]],
+      ['左右立式',[17,[5,3],2],%w[5 -76 55 2 8 -2]],
+      ['左右逢元',[18,[8,3]],%w[9 729]],
+      ['左右逢元',[19,[8,27]],%w[9 729]],
+      ['左右逢元',[20,[25,13]],%w[5 10]],
+      ['左右逢元',[21,[1]],%w[3 4 5]],
+      ['左右立式',[20,[9,8],1],%w[-50688 1728 17152 -1776 -1208 491 -170 -53 27 2 -1],%w[792 -27 -70 21 -11 -2 1]],
+      ['左右立式',[21,[1],1],%w[-6 14 110 -620 1520 -2446 2747 -1932 671 22 -60 8],%w[6 22 -50 104 -120 78 -7 -6 1]]
+    ].each do |fn,values,base,alt|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      # 立式若已去因子，两路的列宽与系数确有不同，保留机读的 different。
+      state = alt ? (!r[:ok] && r[:status]=='different' && r[:same]==false) :
+        (r[:ok] && r[:status]=='ok' && r[:same]==true)
+      abort "#{fn} 问 #{values.first} 有异 #{r[:output]}" unless state &&
+        r[:result]['base']==base && r[:result]['alt']==(alt || base)
+    end
+    %w[base alt].each do |mode|
+      r=machine.answer('fn'=>'左右逢元','values'=>[20,[10,8]],'mode'=>mode)
+      abort "二十问不应接受空因子根 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('界内无合题正整解')
+    end
+    puts '过  左右逢元，换数、两列、同题异次与空因子根'
   end
 
   def self.check_paired(lu)
