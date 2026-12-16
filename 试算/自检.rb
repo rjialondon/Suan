@@ -168,6 +168,7 @@ module Suan
     check_paired(lu)
     check_sides(lu)
     check_triple(lu)
+    check_meeting(lu)
   end
 
   def self.check_piles(lu)
@@ -269,6 +270,32 @@ module Suan
       abort "七问原字不应暗补幂 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('七问原字无正有理边')
     end
     puts '过  三才变通，原字与补幂、换数双根、十二次式'
+  end
+
+  def self.check_meeting(lu)
+    machine = Machine.new(lu)
+    [
+      ['四象朝元',[1,[8,2,4,4,4,2]],%w[12 6 8 10 0]],
+      ['四象朝元',[2,[3,16,1,4]],%w[60 6 8 10 0]],
+      ['四象朝元',[2,[6,16,4,16]],%w[30 3 4 5 0]],
+      ['四象朝元',[3,[2,2,2]],%w[24 6 8 10 0]],
+      ['四象朝元',[3,[8,8,2]],%w[96 24 32 40 0]],
+      ['四象朝元',[4,[4,2,2]],%w[40 6 8 10 0]],
+      ['四象朝元',[5,[2,2]],%w[5 6 8 10 3]],
+      ['四象朝元',[5,[64,2]],%w[16 192 256 320 0]],
+      ['四象朝元',[6,[4,1,4,27,1,2]],%w[4 48 64 80 0]],
+      ['四象立式',[4,[4,1,1]],%w[23 -73 4]],
+      ['四象立式',[6,[3,1,1,2,1,1]],%w[1152 -768 -640 1792 -384 -9008 19112 -8799 -8795 12637 2030 -19168 22292 -11112 2006]]
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 问 #{values.first} 有异 #{r[:output]}" unless r[:ok] && r[:same] &&
+        r[:result]['base']==expected && r[:result]['alt']==expected
+    end
+    %w[base alt].each do |mode|
+      r=machine.answer('fn'=>'四象朝元','values'=>[5,[1,1]],'mode'=>mode)
+      abort "五问不应暗换幂的范围 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('单取股幂不能成正整边')
+    end
+    puts '过  四象朝元，六问换数、读法、余积与十四次式'
   end
 
   def self.check_sides(lu)

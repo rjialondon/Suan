@@ -199,6 +199,18 @@ BEGIN {
     mingle["玉如二"]="一册60右–62左|10589 1 33 1 1|三角底子|15|15/1|2846835,-608439,18865,603→24982344,-2606652,78562,-603→177652224,-13902144,314248,-1809→22206528,-3475536,157124,-1809→952104888,-42575316,549934,-1809→3473536,-644360,17056,603→35279125,-3555625,51685,603→2257864,-568900,20674,603→3473536,-644360,17056,603"
     source["启八角"]="算学启蒙 39-40 41-41"
     pile["启八角"]="二册6左–7右|28|16|9408,3840,240"
+    source["玉朝一"]="四元玉鉴 1401-1401 1403-1403"
+    meeting["玉朝一"]="二册78右|5 3 1 3 4 2|句|6|6|39360,74080,5520,-280,-264,-30,-1|6,3,4,5,0|平长和较，步|和较得股，代入立方，二句为物元|弦较较与黄方相并|1|立方与平方都还正边验|39360,74080,5520,-280,-264,-30,-1|開數"
+    source["玉朝二"]="四元玉鉴 1405-1405 1407-1407"
+    meeting["玉朝二"]="二册78左–79右|3 8 1 4|句|30|30|1500,-140,3|30,3,4,5,0|两率各取子母，步|先取正比，消去句弦较与股之比|二弦四句二股|1|原书多一负根，平方的异号根亦不成边|-60000,1100,300,-9|開數"
+    source["玉朝三"]="四元玉鉴 1409-1411 1413-1413"
+    meeting["玉朝三"]="二册79右–79左|1 1 2|句|12|12|-48,40,45,-52,4|12,3,4,5,0|一段句弦和、一段三相和，步|先乘句股和与弦和和，再从幂减|三事合算为三相和|1|正文九十六，旁批九百六十，另核断句与乘回两因|-48,424,-851,68,96,-656,48|開數"
+    source["玉朝四"]="四元玉鉴 1415-1417 1419-1419"
+    meeting["玉朝四"]="二册79左–80右|4 1 2|句|20|20|80,-624,-49,4|20,3,4,5,0|五和、三事、四相和，步|两差取同大，次差用股幂减四相和|五事为三相和再添和较|1|差向待校。依字顺减两差异号，反取次差另验|7680,-75584,118160,5780,-2375,-70,8|開數"
+    source["玉朝五"]="四元玉鉴 1421-1421 1423-1423"
+    meeting["玉朝五"]="二册80右|1 2|句|4|4|64,0,0,-1|4,3,4,5,0|各自乘与十三事，步|二句二股皆取幂，开十三事|取方面，另交余积|1|幂字范围分验，书列方非零，廉空留位|3072,-112,0,-41|開數"
+    source["玉朝六"]="四元玉鉴 1425-1427 1429-1429"
+    meeting["玉朝六"]="二册80左–81左|3 1 1 2 1 1|句|2|2|1152,-768,-640,1792,-384,-9008,19112,-8799,-8795,12637,2030,-19168,22292,-11112,2006|2,3,4,5,0|五较各自乘并，元数|三相和作中间量，两二次相消|元数及三边|1|九千八与二千六分别取九千零八与二千零六，代十四次列|1152,-768,-640,1792,-384,-9008,19112,-8799,-8795,12637,2030,-19168,22292,-11112,2006|開數"
     source["玉变一"]="四元玉鉴 1341-1341 1343-1343"
     triple["玉变一"]="二册71左|1|句|17|17|34,-19,1|17,1|股弦较与三相和，步|从句幂两和取股弦较|句八、股十五，答弦|1|句负二亦可化出弦二，边负不收|34,-19,1|弦"
     source["玉变二"]="四元玉鉴 1345-1345 1347-1347"
@@ -770,7 +782,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
     # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
     if (title=="四元玉鉴") {
         if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
-        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in daily || $1 in fruits || $1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems || $1 in locks || $1 in fieldsCut || $1 in bundles || $1 in cloth || $1 in branch) {
+        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in daily || $1 in fruits || $1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems || $1 in locks || $1 in fieldsCut || $1 in bundles || $1 in cloth || $1 in branch) {
             if ($1 in cloth || $1 in branch) {
                 chapter=($1 in cloth ? "端匹" : "连枝")
                 split(($1 in cloth ? cloth[$1] : branch[$1]),fields,"[|]")
@@ -791,6 +803,11 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 else if ($1 in craft) {chapter="商功"; data=craft[$1]}
                 else if ($1 in fractions) {chapter="和分"; data=fractions[$1]}
                 else if ($1 in mingle) {chapter="如意"; data=mingle[$1]}
+                else if ($1 in meeting) {
+                    if (r[1]+0<=lastMeeting) fail("四象朝元未依书序")
+                    lastMeeting=r[1]+0
+                    chapter="四象朝元"; data=meeting[$1]
+                }
                 else if ($1 in triple) {
                     if (r[1]+0<=lastTriple) fail("三才变通未依书序")
                     lastTriple=r[1]+0
@@ -847,17 +864,17 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 else {chapter="混积"; data=mixed[$1]}
                 split(data,fields,"[|]")
                 # 命分的补积另占一栏。题表中的天元仍记书里的未知量名。
-                extra=($1 in triple ? "并验·人元" : $1 in circles ? "并验·补积" : "并验·天元")
+                extra=($1 in meeting ? "并验·物元" : $1 in triple ? "并验·人元" : $1 in circles ? "并验·补积" : "并验·天元")
                 if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col[extra] || !col["录文术句"] ||
                     $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] ||
                     $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
-                    $(col["答首母"])!=($1 in locks || $1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems ? fields[11] : $1 in song || $1 in fieldsCut ? fields[8] : ($1 in fractions || $1 in circles ? fields[7] : 1)) || $(col[extra])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
+                    $(col["答首母"])!=($1 in locks || $1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems ? fields[11] : $1 in song || $1 in fieldsCut ? fields[8] : ($1 in fractions || $1 in circles ? fields[7] : 1)) || $(col[extra])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
                 if ($1 in granary && (!col["并验·积尺"] || $(col["并验·积尺"])!=fields[6])) fail("廪粟积尺不合")
-                if (($1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in daily || $1 in fruits || $1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems || $1 in locks || $1 in fieldsCut || $1 in bundles) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
+                if (($1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in daily || $1 in fruits || $1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems || $1 in locks || $1 in fieldsCut || $1 in bundles) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
             }
             if ($1 in sight && (!col["并验·各量"] || $(col["并验·各量"])!=fields[7])) fail("测望各量不合")
-            if (($1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems) && (!col["校读"] || $(col["校读"])!=fields[12])) fail(chapter "校读有异")
-            if (($1 in fruits || $1 in locks || $1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems) && (!col["并验·各量"] || $(col["并验·各量"])!=fields[7] ||
+            if (($1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems) && (!col["校读"] || $(col["校读"])!=fields[12])) fail(chapter "校读有异")
+            if (($1 in fruits || $1 in locks || $1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems) && (!col["并验·各量"] || $(col["并验·各量"])!=fields[7] ||
                 $(col["原制"])!=fields[8] || $(col["算制"])!=fields[9] || $(col["还制"])!=fields[10])) fail(chapter "各量或三制不合")
             # 1219 行收第四答和术，又起第五问。其余各处从前术的合问后起读。
             if ($1=="玉辙五" && !sub(/^答曰：[^。]+。術曰：[^今]*合問。今有/,"今有",t)) fail("两仪第五问的起处有异")
@@ -951,7 +968,14 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 if (split(firstRoot,roots,"、")!=2 || !index(line,"又立天元一為" roots[2] "，")) fail("锁套后列天元不合")
                 firstRoot=roots[1]
             }
-            if ($1 in paired || $1 in bothsides || $1 in triple || $1 in varied || $1 in systems) {
+            if ($1 in paired || $1 in bothsides || $1 in triple || $1 in meeting || $1 in varied || $1 in systems) {
+                if ($1 in meeting) {
+                    if (!col["地元"] || !col["人元"] || !col["物元"] || !col["书列"] ||
+                        $(col["地元"])!="股" || $(col["人元"])!="弦" || $(col["物元"])!=fields[14] ||
+                        $(col["书列"])!=fields[13] ||
+                        index(line,beginning firstRoot "，地元一為股，人元一為弦，物元一為" fields[14] "，四象和會求之。")!=1) fail("四象元位或书列不合")
+                    if (fields[6]!=fields[13]) meetingOther++
+                }
                 if ($1 in triple) {
                     if (!col["地元"] || !col["人元"] || !col["书列"] || $(col["地元"])!="股" ||
                         $(col["人元"])!=fields[14] || $(col["书列"])!=fields[13] ||
@@ -990,6 +1014,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
             else if ($1 in cross) jadeCross++
             else if ($1 in circles) jadeCircles++
             else if ($1 in fruits) jadeFruit++
+            else if ($1 in meeting) jadeMeeting++
             else if ($1 in triple) jadeTriple++
             else if ($1 in bothsides) jadeBoth++
             else if ($1 in paired) jadePaired++
@@ -1263,6 +1288,7 @@ END {
     if (jadeGranary && jadeGranary!=6) fail("廪粟应有六问")
     if (jadeCraft && jadeCraft!=7) fail("商功应有七问")
     if ((all || qmpile) && qmpile!=7) fail("启蒙堆积还源应有前六问和第十四问")
+    if ((all || jadeMeeting) && (jadeMeeting!=6 || meetingOther!=4)) fail("四象应有六问，首末两列同")
     if ((all || jadeTriple) && (jadeTriple!=11 || tripleOther!=2)) fail("三才应有十一问，二、四另列")
     if ((all || jadeBoth) && (jadeBoth!=21 || bothCols!=25 || bothOther!=2)) fail("左右逢元应有二十一问二十五列，两处另列")
     if ((all || jadePaired) && jadePaired!=12) fail("两仪合辙应有十二问")
@@ -1314,7 +1340,7 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeFruit+jadeTriple+jadeBoth+jadePaired+jadeVaried+jadeSystem+jadeLock+qmOct+jadeDays+jadeCuts+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeFruit+jadeMeeting+jadeTriple+jadeBoth+jadePaired+jadeVaried+jadeSystem+jadeLock+qmOct+jadeDays+jadeCuts+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
     if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
     if (jadeCloth) printf "四元玉鉴对读  端匹互隐 %d 问\n",jadeCloth
     if (jadeGranary) printf "四元玉鉴对读  廪粟回求 %d 问\n",jadeGranary
@@ -1322,6 +1348,7 @@ END {
     if (jadeShare) printf "四元玉鉴对读  和分索隐 %d 问\n",jadeShare
     if (qmpile) printf "算学启蒙对读  堆积还源 %d 问（前六及末问）\n",qmpile
     if (jadeTriple) printf "四元玉鉴对读  三才变通 %d 问（九列同，二列另验，七问原字待校）\n",jadeTriple
+    if (jadeMeeting) printf "四元玉鉴对读  四象朝元 %d 问（首末同列，三问旁批与正文分记）\n",jadeMeeting
     if (jadeBoth) printf "四元玉鉴对读  左右逢元 %d 问（%d 列，两处另列，十八词义待校）\n",jadeBoth,bothCols
     if (jadePaired) printf "四元玉鉴对读  两仪合辙 %d 问（天元、地元、空位与四九异读）\n",jadePaired
     if (jadeVaried) printf "四元玉鉴对读  杂范 %d 问（十四列，斜长命分与徽弧分记）\n",jadeVaried
