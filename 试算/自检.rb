@@ -162,6 +162,7 @@ module Suan
     check_rods(lu)
     check_four(lu)
     check_mixed(lu)
+    check_mixed_lengths(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -558,6 +559,34 @@ module Suan
       abort "梯田不应取整 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
     end
     puts '过  混积二、四、五问原列越界、折半还形、邻数不合、梯田两端和半步，共 17 笔'
+  end
+
+  def self.check_mixed_lengths(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    ask = ->(q,t,mode) { machine.answer('fn'=>'混积问元','values'=>[q,t],'mode'=>mode) }
+    # 种金第一笔须分倍求商余，第二笔内高为零。宛田分别取升段、降段。
+    [
+      [10,[16004008000000001,4000004000000,4000001],%w[4000000000001]],
+      [10,[7680000002400000000,4000000000,3200000000],%w[2400000000]],
+      [11,[7289352018000000000],%w[60000]],
+      [12,[8670000010199999997,1700000010],%w[9 2890000003400000001]],
+      [12,[3074457345618258604,9223372036854775805],%w[9223372036854775803 4]]
+    ].each do |q,t,expected|
+      a = ask.call(q,t,'base')
+      abort "混积#{q} 原列应越界 #{a[:output]}" unless a[:status]=='stopped' && a[:output].include?('相乘越界')
+      b = ask.call(q,t,'alt')
+      abort "混积#{q} 较量有异 #{b[:output]}" unless b[:ok] && b[:result]['alt']==expected
+      [-1,1].each do |d|
+        r = ask.call(q,[t.first+d,*t.drop(1)],'alt')
+        abort "混积#{q} 邻数未拒 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+      end
+    end
+    [[10,[189,17,10]],[12,[132,32]],[13,[212305,1]]].each do |q,t|
+      r = ask.call(q,t,'alt')
+      abort "混积#{q} 不合题形 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
+    end
+    puts '过  种金、圆、上周五组大数及邻数，异侧、错和、下周过峰各一，共 23 笔'
   end
 
   def self.check_fields(lu)
