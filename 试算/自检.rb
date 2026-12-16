@@ -164,6 +164,7 @@ module Suan
     check_fruit(lu)
     check_lock(lu)
     check_system(lu)
+    check_varied(lu)
   end
 
   def self.check_piles(lu)
@@ -239,6 +240,24 @@ module Suan
     r=machine.answer('fn'=>'方程正负','values'=>[2,[28,32,37,3409,87,110,8]],'mode'=>'alt')
     abort "未拒差一文 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('原条件不合')
     puts '过  方程正负，齐分入行、斗价与共钱、四和较、四形末列'
+  end
+
+  def self.check_varied(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    [
+      ['杂范类会',[4,[9850,5690,13,124,30]],%w[5625 3380 93 620 4225]],
+      ['杂范立式',[3,[12000,4,7,740,9],2],%w[-432000 -740 63]],
+      ['杂范类会',[7,[5,74]],%w[14882 173 14982 173]],
+      ['弧田补积',[60,10,157,50],%w[350 1 63 1 413 1]],
+      ['弧田补积',[28,7,22,7],%w[245 2 14 1 273 2]]
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 还题有异 #{r[:output]}" unless r[:ok] && %w[base alt].all?{|n|r[:result][n]==expected}
+    end
+    r=machine.answer('fn'=>'杂范类会','values'=>[10,[55,40,1]],'mode'=>'alt')
+    abort "四群漏判两解 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('四群有两解')
+    puts '过  杂范类会，借钱换日、珠价次列、两种斜幂、弧田补积、四群两解'
   end
 
   def self.check_lock(lu)
