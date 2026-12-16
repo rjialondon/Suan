@@ -59,6 +59,19 @@ awk '/^[[:space:]]*#/ {next}
      END {if (bad) exit 1}' 术/*.dao 术/*/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
+if [ "${1:-}" = --交参 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --交参。'
+    printf '验  验用/交参逐排.dao\n'
+    if ! "$lu" 验用/交参逐排.dao >"$work/出" 2>"$work/鸣" ||
+       ! printf '%s\n' '724' '11' | diff -u - "$work/出" ||
+       ! awk '$0!="箭积交参：无合题的整排" {bad=1} END {if (bad || NR!=288) exit 1}' "$work/鸣"; then
+        tail -n 5 "$work/出" "$work/鸣" >&2
+        die '箭积的整排、同和别解或停因有异。'
+    fi
+    printf '交参 144 对外周，共 724 笔，含同和两解 11 笔。奇数周和两路均停。\n'
+    exit 0
+fi
+
 if [ "${1:-}" = --茭草 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --茭草。'
     printf '验  验用/茭草逐底.dao\n'

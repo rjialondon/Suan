@@ -157,6 +157,7 @@ module Suan
     end
     puts '过  8 组不合输入，均未起卷'
     check_piles(lu)
+    check_rows(lu)
     check_machine(lu)
   end
 
@@ -184,6 +185,34 @@ module Suan
     v=machine.answer('fn'=>'茭草形段','values'=>[1,[4500004500001000000]],'mode'=>'alt')
     abort '茭草大底未复原' unless v[:ok] && v[:result]['alt']=='3000000'
     puts '过  茭草七问的形段、立式、逐层三入口，另验两束底、两种层价与三百万底'
+  end
+
+  def self.check_rows(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      [2,[107,42],%w[12 30 36 6]],
+      [2,[86,42],%w[24 18]],
+      [5,[62,2,3,3,4],%w[16 18]],
+      [7,[208,2],%w[32 36]]
+    ].each do |q,values,expected|
+      r=machine.answer('fn'=>'箭积交参','values'=>[q,values],'mode'=>'both')
+      abort "箭积第#{q}问周数有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    row=machine.answer('fn'=>'箭积立式','values'=>[4,[97,5,6]],'mode'=>'both')
+    # 同乘三不改根，机读仍应如实报告两行印文不同。
+    abort '箭积第四问同约三不合' unless row[:status]=='different' && !row[:ok] && row[:same]==false &&
+      row[:result]=={'base'=>%w[-114000 1320 219],'alt'=>%w[-38000 440 73]}
+    [[2,[85,42]],[7,[208,0]],[7,[11,4]]].each do |q,values|
+      r=machine.answer('fn'=>'箭积交参','values'=>[q,values],'mode'=>'alt')
+      abort '箭积应拒无整排' unless r[:status]=='stopped' && r[:output].include?('无合题的整排')
+    end
+    big=[1,[4000000005000000002,2000000000]]
+    a=machine.answer('fn'=>'箭积交参','values'=>big)
+    b=machine.answer('fn'=>'箭积交参','values'=>big,'mode'=>'alt')
+    abort '箭积通法与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
+      b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
+    puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
   end
 
   def self.check_machine(lu)
