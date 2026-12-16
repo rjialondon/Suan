@@ -59,6 +59,21 @@ awk '/^[[:space:]]*#/ {next}
      END {if (bad) exit 1}' 术/*.dao 术/*/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
+if [ "${1:-}" = --如像 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --如像。'
+    for name in 如像辨积 如像逐日; do
+        printf '验  验用/%s.dao\n' "$name"
+        if ! "$lu" "验用/$name.dao" >"$work/出" 2>"$work/鸣" ||
+           [ -s "$work/鸣" ] || ! diff -u "验用/$name.应" "$work/出"; then
+            tail -n 8 "$work/出" "$work/鸣" >&2
+            die "$name 有异。"
+        fi
+        printf '过  验用/%s.dao\n' "$name"
+    done
+    printf '五问逐日 120 组，另核三角嵐峰、还原夹注及人八两读。\n'
+    exit 0
+fi
+
 if [ "${1:-}" = --截田 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --截田。'
     for name in 截田逐带 截田校读 截田辨兆; do
@@ -206,6 +221,9 @@ check() {
     [ "$count" -gt 0 ] || die "空验卷 $expected"
     if [ "$group" = 验 ]; then
         [ -f "../验例/$name.tsv" ] || die "缺题表 $name"
+        if [ "$art" = 如像招数术 ]; then
+            bash ../验例/对读.sh "../验例/$name.tsv" || die '如像招数两账或原文有异。'
+        fi
         if [ "$art" = 或问歌彖术 ]; then
             # 依术试算与题面校字分开查。不能去掉第八问的待校标记。
             bash ../验例/对读.sh "../验例/$name.tsv" || die '歌彖的题数或校读记录有异。'

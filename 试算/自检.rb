@@ -160,6 +160,7 @@ module Suan
     check_rows(lu)
     check_machine(lu)
     check_fields(lu)
+    check_days(lu)
   end
 
   def self.check_piles(lu)
@@ -214,6 +215,30 @@ module Suan
     abort '箭积通法与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
       b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
     puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
+  end
+
+  def self.check_days(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['如像招数', [1,[64,7,3,1864,40392]], '16'],
+      ['如像求日', [3,[12,6,4905],'人数'], '15'],
+      ['如像求日', [3,[12,6,4,93120],'支用'], '15'],
+      ['如像还原', [5,[3,1,250,15]], %w[23400 23462000]],
+      ['如像招数', [4,[3,2,2,5,679,44296]], '7']
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 日账有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    row=machine.answer('fn'=>'如像立式','values'=>[4,[5,1,3,3,447732],'支用'],'mode'=>'both')
+    abort '第四问支米列有异' unless row[:status]=='different' && !row[:ok] && row[:same]==false &&
+      row[:result]['base']==%w[-53674920 73386 36735 7950 705 24] &&
+      row[:result]['alt']==%w[-17891640 24462 12245 2650 235 8]
+    %w[base alt].each do |mode|
+      bad=machine.answer('fn'=>'如像招数','values'=>[1,[64,7,3,1864,46512]],'mode'=>mode)
+      abort '十六日人数与十七日支用混收' unless bad[:status]=='stopped' && bad[:output].include?('两账日数不同')
+    end
+    puts '过  如像招数两账、第三问每人日、第四问同约、第五问还原和两账异日'
   end
 
   def self.check_fields(lu)
