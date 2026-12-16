@@ -161,6 +161,7 @@ module Suan
     check_machine(lu)
     check_fields(lu)
     check_days(lu)
+    check_fruit(lu)
   end
 
   def self.check_piles(lu)
@@ -215,6 +216,32 @@ module Suan
     abort '箭积通法与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
       b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
     puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
+  end
+
+  def self.check_fruit(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    [
+      ['合垛三位',[7],%w[15 8 7],'base'],
+      ['合垛求底',[685,7],%w[5 12],'both'],
+      ['合垛立式',[111,-1],%w[-666 3 0 3],'base'],
+      ['合垛立式',[111,-1],%w[-222 1 0 1],'alt'],
+      ['果垛叠藏',[14,[111,-1]],%w[6 5],'both'],
+      ['果垛叠藏',[15,[20,15]],%w[7 8],'both'],
+      ['果垛叠藏',[13,[590,446,204]],%w[3 4 8],'both'],
+      ['果垛立式',[13,[590,446,204],3],%w[-3900 1 3 2],'both'],
+      ['果垛叠藏',[14,[7812506250001250000,0]],%w[2500000 2500000],'alt']
+    ].each do |fn,values,expected,mode|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      names=mode=='both' ? %w[base alt] : [mode]
+      abort "#{fn} 两垛或分层有异 #{r[:output]}" unless r[:ok] && names.all?{|n|r[:result][n]==expected}
+    end
+    [['合垛求底',[112,-1],'无合题的两正整底'],['果垛叠藏',[5,[458]],'无合题'],
+     ['果垛叠藏',[20,[65]],'无合题'],['果垛立式',[13,[590,446,204],4],'各三列']].each do |fn,v,why|
+      r=machine.answer('fn'=>fn,'values'=>v,'mode'=>'alt')
+      abort "#{fn} 未拒错量 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  启蒙末问张三位，果垛底差换号、底和移元、分层、旁校、拒平方伪根及大数先约'
   end
 
   def self.check_days(lu)
