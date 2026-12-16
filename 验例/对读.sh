@@ -31,6 +31,42 @@ BEGIN {
     source["玉假二"]="四元玉鉴 53-53 55-55"
     source["玉假三"]="四元玉鉴 59-59 61-61"
     source["玉假四"]="四元玉鉴 65-65 67-67"
+    source["玉直一"]="四元玉鉴 77-77 79-79"
+    direct["玉直一"]="一册23左–24右|169 15|句|3|3"
+    source["玉直二"]="四元玉鉴 81-81 83-83"
+    direct["玉直二"]="一册24右–24左|70 72|股|4|4"
+    source["玉直三"]="四元玉鉴 85-85 87-87"
+    direct["玉直三"]="一册24左|40 1|弦|5|5"
+    source["玉直四"]="四元玉鉴 89-91 91-91"
+    direct["玉直四"]="一册24左–25右|10 7|黃方|2|2"
+    source["玉直五"]="四元玉鉴 93-95 95-95"
+    direct["玉直五"]="一册25右–25左|8460 3|長|9|12"
+    source["玉直六"]="四元玉鉴 97-99 99-99"
+    direct["玉直六"]="一册25左|1950 7|長|12|25"
+    source["玉直七"]="四元玉鉴 101-101 103-103"
+    direct["玉直七"]="一册25左–26右|9744 4|長|16|24"
+    source["玉直八"]="四元玉鉴 105-105 107-107"
+    direct["玉直八"]="一册26右–26左|11655 33 2|平|9|9"
+    source["玉直九"]="四元玉鉴 107-109 111-111"
+    direct["玉直九"]="一册26左|71 40|長平和|23|23"
+    source["玉直十"]="四元玉鉴 113-113 115-115"
+    direct["玉直十"]="一册27右|2120 3|直積|40|40"
+    source["玉直十一"]="四元玉鉴 117-117 119-119"
+    direct["玉直十一"]="一册27右–27左|333 36|弦|15|15"
+    source["玉直十二"]="四元玉鉴 121-123 125-125"
+    direct["玉直十二"]="一册27左–28右|279630|平|18|18"
+    source["玉直十三"]="四元玉鉴 127-127 129-129"
+    direct["玉直十三"]="一册28右|46578|平|6|6"
+    source["玉直十四"]="四元玉鉴 131-131 133-133"
+    direct["玉直十四"]="一册28右–28左|155805|平|5|5"
+    source["玉直十五"]="四元玉鉴 135-135 137-137"
+    direct["玉直十五"]="一册28左–29右|78414|平|7|7"
+    source["玉直十六"]="四元玉鉴 137-139 141-141"
+    direct["玉直十六"]="一册29右–29左|3900 7|平|12|12"
+    source["玉直十七"]="四元玉鉴 143-145 147-147"
+    direct["玉直十七"]="一册29左–30右|147216|開方數|8|2"
+    source["玉直十八"]="四元玉鉴 149-151 153-153"
+    direct["玉直十八"]="一册30右–30左|177162|開方數|12|3"
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
@@ -129,7 +165,7 @@ function checkislands(    file,line,n,i,k,qa,art,ans,rows,cols,id,entry,finish) 
     close(file)
     if (rows!=i) islandfail("海岛问次数不合")
 }
-function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
+function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
     title=$foreign
     qa=$(col["问答行"])
     notespan=$(col["术草行"])
@@ -169,7 +205,30 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep) {
     # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
     if (title=="四元玉鉴") {
         if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
-        if ($1=="玉假一") {
+        if ($1 in direct) {
+            split(direct[$1],fields,"[|]")
+            if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col["并验·天元"] || !col["录文术句"] ||
+                $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] ||
+                $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
+                $(col["答首母"])!=1 || $(col["并验·天元"])!=fields[5]) fail("直段页位、天元、题数或答数有异")
+            # 有两处上一问的术与下一问同一行，另有三处答与术同一行。
+            if ($1=="玉直九" || $1=="玉直十六") sub(/^術曰：.*合問。今有/,"今有",t)
+            cut=$ask "答曰：" $ans "。"
+            if (index(t,cut)!=1) fail("直段原问或原答不合")
+            line=substr(t,length(cut)+1)
+            split(notespan,r,"-")
+            if (k!=r[1]) {
+                if (line!="") fail("直段答后多字")
+                k=0
+                while (k<r[1] && (getline line < path)>0) k++
+                close(path)
+                if (k!=r[1]) fail("直段缺术文")
+            }
+            if ($1=="玉直八" || $1=="玉直十五") sub(/今有.*/,"",line)
+            if (index(line,"術曰：立天元一為" fields[3] "，")!=1 || line!~/合問。$/ ||
+                line!=$(col["录文术句"])) fail("直段天元或术文不合")
+            jadeDirect++
+        } else if ($1=="玉假一") {
             if (index(t,"△一氣混元" $ask "答曰：" $ans "。草曰：立天元一為句，")!=1 ||
                 !index(t,"以一百六十二乘元積，相消")) fail("一气混元问答或通分依据有异")
             jadeAsk++
@@ -424,6 +483,7 @@ END {
         checkislands()
         if (more["海岛算经"]!=9) islandfail("海岛五篇须收齐九问")
     }
+    if (jadeDirect && jadeDirect!=18) fail("直段应有十八问")
     if (all) {
         for (id in source) if (!(id in elsewhere)) {
             print "另书缺问 " id > "/dev/stderr"
@@ -453,7 +513,8 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
     if (jadeFig+jadeAsk) printf "四元玉鉴对读  卷首图说 %d 条  假令 %d 问\n",jadeFig,jadeAsk
     if (more["緝古算經"]) printf "缉古对读  正文 %d 问\n",more["緝古算經"]
     if (more["夏侯陽算經"]) printf "夏侯阳对读  正文 %d 问\n",more["夏侯陽算經"]
