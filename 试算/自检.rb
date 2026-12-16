@@ -160,6 +160,7 @@ module Suan
     check_rows(lu)
     check_machine(lu)
     check_rods(lu)
+    check_four(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -490,6 +491,38 @@ module Suan
     abort '一气三母通乘与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
       b[:ok] && b[:result]['alt']==%w[0 0 125000000000000 -2500000000 -50000 1]
     puts '过  卷首三母先约、带率还尺、三才易位、按草反求、错式次及有余与越界'
+  end
+
+  def self.check_four(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['会元立式',[1,1,20],%w[0 -1 2 -1 0 0 0 0 0 0]],
+      ['会元立式',[4,2,24],%w[0 -8 -2 112 12 0 -16 -1 0 2 0 0]],
+      ['会元立式',[4,2,26],%w[1176 6 -4 0 8 0]],
+      ['会元立式',[2,9,29],%w[-1372 -63 4]],
+      ['会元按草',[1,1],%w[3 4 5 2 14]],
+      ['会元按草',[2,9],%w[6 8 10 4 28]],
+      ['会元按草',[6,10],%w[9 12 15 6 42]],
+      ['四象会元',[60000000,479999993],%w[180000000 240000000 300000000 120000000 840000000]]
+    ].each do |fn,v,expected|
+      r=machine.answer('fn'=>fn,'values'=>v)
+      abort "#{fn} #{v} 有异 #{r[:output]}" unless r[:ok] && r[:result]['base']==expected
+    end
+    [
+      ['会元立式',[1,1,19],'式次从二十起'],
+      ['会元立式',[1,1,30],'式次到二十九止'],
+      ['会元立式',[0,1,20],'首率须正'],
+      ['会元按草',[1,0],'次率须正'],
+      ['会元按草',[2,1],'开方有余'],
+      ['会元按草',[42,1],'开数有余'],
+      ['会元按草',[5,6],'开数折半有余'],
+      ['会元按草',[60000000,479999993],'相乘越界']
+    ].each do |fn,v,reason|
+      r=machine.answer('fn'=>fn,'values'=>v)
+      abort "#{fn} #{v} 未停在#{reason} #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(reason)
+    end
+    puts '过  四象会元改率立式、求开数、整步还边、三处留余与巧算边界，共 16 笔'
   end
 
   def self.check_fields(lu)
