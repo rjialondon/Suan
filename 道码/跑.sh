@@ -221,6 +221,9 @@ check() {
     [ "$count" -gt 0 ] || die "空验卷 $expected"
     if [ "$group" = 验 ]; then
         [ -f "../验例/$name.tsv" ] || die "缺题表 $name"
+        if [ "$art" = 八角田术 ] || [ "$art" = 锁套吞容术 ]; then
+            bash ../验例/对读.sh "../验例/$name.tsv" || die '八角田或锁套与原文有异。'
+        fi
         if [ "$art" = 果垛叠藏术 ] || [ "$art" = 堆积还源术 ]; then
             bash ../验例/对读.sh "../验例/$name.tsv" || die '堆积或果垛与原文有异。'
         fi

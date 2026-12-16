@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" role="img" aria-labelledby="title desc">
+  <title id="title">三道斜隙，量到哪里</title>
+  <desc id="desc">从朱点起量，沿朱线到白心圈为止。四由西南至圆池边，六由东南至斜放方池的边中，八由东南至水长的中点。虚线供复算。按题意示意，未按原题尺寸缩放。</desc>
+  <rect width="960" height="386" rx="10" fill="#faf8f0"/>
+  <g font-family="Songti SC, Noto Serif CJK SC, serif" fill="#173f39" text-anchor="middle">
+    <g font-size="24" font-weight="600">
+      <text x="160" y="43">四 · 角圆</text>
+      <text x="480" y="43">六 · 结角方池</text>
+      <text x="800" y="43">八 · 水侵一角</text>
+    </g>
+    <g stroke="#234b42" stroke-width="2.2" fill="#fffef8">
+      <rect x="60" y="72" width="200" height="200"/>
+      <rect x="380" y="72" width="200" height="200"/>
+      <rect x="700" y="72" width="200" height="200"/>
+      <g fill="#cee4db">
+        <circle cx="190" cy="142" r="70"/>
+        <path d="M444 72 508 136 444 200 380 136Z"/>
+        <path d="M700 72H800L700 172Z"/>
+      </g>
+      <path fill="none" stroke="#366f63" stroke-dasharray="6 5" d="M260 72 140.5 191.5M380 72 476 168M700 72 750 122"/>
+      <g fill="#173f39" stroke="none">
+        <circle cx="190" cy="142" r="4"/>
+        <circle cx="444" cy="136" r="4"/>
+      </g>
+      <g stroke="#b53c24" stroke-width="4" fill="#b53c24">
+        <path d="M60 272 140.5 191.5M580 272 476 168M900 272 750 122"/>
+        <circle cx="60" cy="272" r="4"/>
+        <circle cx="580" cy="272" r="4"/>
+        <circle cx="900" cy="272" r="4"/>
+        <g fill="#fffef8" stroke-width="3">
+          <circle cx="140.5" cy="191.5" r="6"/>
+          <circle cx="476" cy="168" r="6"/>
+          <circle cx="750" cy="122" r="6"/>
+        </g>
+      </g>
+    </g>
+    <g font-size="19">
+      <text x="160" y="311">西南隅至圆池边</text>
+      <text x="480" y="311">东南隅至池边中点</text>
+      <text x="800" y="311">东南隅至水长中点</text>
+    </g>
+    <path d="M314 52V317M646 52V317M45 333H915" stroke="#d7d8cb" fill="none"/>
+    <text x="480" y="365" font-size="17" fill="#7f392a">朱点起量，空心圈止。虚线为余斜。图示位置，步数依书中所取方斜率。</text>
+  </g>
+</svg>

@@ -162,6 +162,7 @@ module Suan
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
+    check_lock(lu)
   end
 
   def self.check_piles(lu)
@@ -217,6 +218,30 @@ module Suan
       b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
     puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
   end
+
+  def self.check_lock(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    [
+      ['八角田',[28],%w[16 1],'both'],
+      ['八角田积',[22],%w[116160 49],'both'],
+      ['八角田',[210000000],%w[900000000000000 1],'alt'],
+      ['锁套吞容',[9,[194880,49,17]],%w[36 22],'both'],
+      ['锁套立式',[10,[24,18],2],%w[81 -30 1],'both'],
+      ['锁套吞容',[19,[48,6]],%w[82971 97],'both'],
+      ['三池校积',[42],%w[5672 291 8042896 9409 82971 97],'base']
+    ].each do |fn,values,expected,mode|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      names=mode=='both' ? %w[base alt] : [mode]
+      abort "#{fn} 田池还积有异 #{r[:output]}" unless r[:ok] && names.all?{|n|r[:result][n]==expected}
+    end
+    [['八角田',[0],'面阔须正'],['锁套吞容',[1,[72,3]],'原题不合']].each do |fn,v,why|
+      r=machine.answer('fn'=>fn,'values'=>v,'mode'=>'alt')
+      abort "#{fn} 未拒错量 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  启蒙八角田入锁套，验环宽、双弧后列、三池命分与校积'
+  end
+
 
   def self.check_fruit(lu)
     require_relative '机读'
