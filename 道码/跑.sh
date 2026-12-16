@@ -56,7 +56,7 @@ awk '/^[[:space:]]*#/ {next}
      /【雷火丰卦】[[:space:]]+鸣停([[:space:]]|$)/ {
          print FILENAME ":" FNR " 仍在调用库私口鸣停"; bad=1
      }
-     END {if (bad) exit 1}' 术/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
+     END {if (bad) exit 1}' 术/*.dao 术/*/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
 if [ "${1:-}" = --合余 ]; then
