@@ -103,6 +103,30 @@ BEGIN {
     mixed["玉混十七"]="一册37右–37左|121815 3|池方|18|18"
     source["玉混十八"]="四元玉鉴 229-229 231-231"
     mixed["玉混十八"]="一册37左–38右|729 2 1|實徑|15|15"
+    source["玉端一"]="四元玉鉴 237-237 239-239"
+    cloth["玉端一"]="一册38右–38左|3419 578 8|尺價|52|1|263/4|526/1,13/2"
+    source["玉端二"]="四元玉鉴 241-241 243-243"
+    cloth["玉端二"]="一册38左–39右|1548 1314|尺價|86|3|54|无"
+    source["玉端三"]="四元玉鉴 245-245 247-247"
+    cloth["玉端三"]="一册39右|4080 11353|端長|48|1|48|无"
+    source["玉端四"]="四元玉鉴 249-251 253-253"
+    cloth["玉端四"]="一册39右–39左|3516 1 4|端長|48|1|48|无"
+    source["玉端五"]="四元玉鉴 255-257 259-259"
+    cloth["玉端五"]="一册39左–40右|1666 441 544|匹長尺價齊率|147|4|12|无"
+    source["玉端六"]="四元玉鉴 261-261 263-263"
+    cloth["玉端六"]="一册40右–40左|2975 3 47|匹長|38|1|38|无"
+    source["玉端七"]="四元玉鉴 265-265 267-267"
+    cloth["玉端七"]="一册40左–41右|162560 5 2|共布|256|1|256|无"
+    source["玉端八"]="四元玉鉴 269-269 271-271"
+    cloth["玉端八"]="一册41右–41左|1176 1 12|匹長開方數|25|1|5|无"
+    source["玉端九"]="四元玉鉴 273-275 277-277"
+    cloth["玉端九"]="一册41左–42右|30 896 120|綾尺數|14|1|14|16/1,56/1,14/1,64/1"
+    source["玉枝一"]="四元玉鉴 237-237 239-239"
+    branch["玉枝一"]="一册38右–38左|-3419 578 -8|尺價|263|4|13/2"
+    source["玉枝二"]="四元玉鉴 357-357 359-359"
+    branch["玉枝二"]="一册53右|-105625 0 2500|弦|13|2|无"
+    source["玉枝三"]="四元玉鉴 487-487 489-489"
+    branch["玉枝三"]="一册67左–68右|-1562500 0 24649|徽圓徑|1250|157|无"
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
@@ -241,13 +265,29 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
     # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
     if (title=="四元玉鉴") {
         if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
-        if ($1 in direct || $1 in mixed) {
-            chapter=($1 in direct ? "直段" : "混积")
-            split(($1 in direct ? direct[$1] : mixed[$1]),fields,"[|]")
-            if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col["并验·天元"] || !col["录文术句"] ||
-                $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] ||
-                $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
-                $(col["答首母"])!=1 || $(col["并验·天元"])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
+        if ($1 in direct || $1 in mixed || $1 in cloth || $1 in branch) {
+            if ($1 in cloth || $1 in branch) {
+                chapter=($1 in cloth ? "端匹" : "连枝")
+                split(($1 in cloth ? cloth[$1] : branch[$1]),fields,"[|]")
+                if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["录文术句"] ||
+                    $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] || $(col["天元"])!=fields[3]) fail(chapter "原页、题数或天元不合")
+                if ($1 in cloth) {
+                    if (!col["答首子"] || !col["答首母"] || !col["并验·天元"] || !col["并验·别解"] ||
+                        $(col["答首子"])!=fields[4] || $(col["答首母"])!=fields[5] ||
+                        $(col["并验·天元"])!=fields[6] || $(col["并验·别解"])!=fields[7]) fail("端匹答数、天元或别解不合")
+                } else {
+                    if (!col["答根子"] || !col["答根母"] || !col["并验·别根"] ||
+                        $(col["答根子"])!=fields[4] || $(col["答根母"])!=fields[5] || $(col["并验·别根"])!=fields[6]) fail("连枝答根或别根不合")
+                }
+                if (t!=$ask "答曰：" $ans "。") fail(chapter "问答多字或缺字")
+            } else {
+                chapter=($1 in direct ? "直段" : "混积")
+                split(($1 in direct ? direct[$1] : mixed[$1]),fields,"[|]")
+                if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col["并验·天元"] || !col["录文术句"] ||
+                    $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] ||
+                    $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
+                    $(col["答首母"])!=1 || $(col["并验·天元"])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
+            }
             # 有些录文在术后紧接下一问。相邻处只取本题一段。
             if ($1=="玉直九" || $1=="玉直十六" || $1~/^玉混(二|八|九|十|十五)$/) sub(/^術曰：.*合問。今有/,"今有",t)
             cut=$ask "答曰：" $ans "。"
@@ -261,11 +301,13 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
                 close(path)
                 if (k!=r[1]) fail(chapter "缺术文")
             }
-            if ($1=="玉直八" || $1=="玉直十五" || $1~/^玉混(一|七|八|九|十四)$/) sub(/今有.*/,"",line)
+            if ($1=="玉枝二" || $1=="玉直八" || $1=="玉直十五" || $1~/^玉混(一|七|八|九|十四)$/) sub(/今有.*/,"",line)
             if (index(line,"術曰：立天元一為" fields[3] "，")!=1 || line!~/合問。$/ ||
                 line!=$(col["录文术句"])) fail(chapter "天元或术文不合")
             if ($1 in direct) jadeDirect++
-            else jadeMixed++
+            else if ($1 in mixed) jadeMixed++
+            else if ($1 in cloth) jadeCloth++
+            else jadeBranch++
         } else if ($1=="玉假一") {
             if (index(t,"△一氣混元" $ask "答曰：" $ans "。草曰：立天元一為句，")!=1 ||
                 !index(t,"以一百六十二乘元積，相消")) fail("一气混元问答或通分依据有异")
@@ -521,6 +563,8 @@ END {
         checkislands()
         if (more["海岛算经"]!=9) islandfail("海岛五篇须收齐九问")
     }
+    if (jadeCloth && jadeCloth!=9) fail("端匹应有九问")
+    if (jadeBranch && jadeBranch!=3) fail("连枝应有三处书列")
     if (jadeMixed && jadeMixed!=18) fail("混积应有十八问")
     if (jadeDirect && jadeDirect!=18) fail("直段应有十八问")
     if (all) {
@@ -552,8 +596,10 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
     if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
+    if (jadeCloth) printf "四元玉鉴对读  端匹互隐 %d 问\n",jadeCloth
+    if (jadeBranch) printf "四元玉鉴对读  连枝同体 %d 处书列\n",jadeBranch
     if (jadeMixed) printf "四元玉鉴对读  混积问元 %d 问\n",jadeMixed
     if (jadeFig+jadeAsk) printf "四元玉鉴对读  卷首图说 %d 条  假令 %d 问\n",jadeFig,jadeAsk
     if (more["緝古算經"]) printf "缉古对读  正文 %d 问\n",more["緝古算經"]
