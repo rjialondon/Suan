@@ -59,6 +59,19 @@ awk '/^[[:space:]]*#/ {next}
      END {if (bad) exit 1}' 术/*.dao 术/*/*.dao 今术/*.dao 今术/*/*.dao 今验/*/*.dao 今验/*/反例/*.dao 验/*.dao 自验/*.dao 验用/*.dao 初读/*.dao 停验/*.dao >&2 ||
     die '请按格式中的「先鸣后讼」修订。'
 
+if [ "${1:-}" = --蒲葭 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --蒲葭。'
+    printf '验  验用/蒲葭试分.dao\n'
+    if ! "$lu" 验用/蒲葭试分.dao >"$work/出" 2>"$work/鸣" ||
+       ! printf '%s\n' '[396, 76, 320]' | diff -u - "$work/出" ||
+       ! awk '$0!="或问歌彖：两梢可相接，水深非有理数" {bad=1} END {if (bad || NR!=640) exit 1}' "$work/鸣"; then
+        tail -n 5 "$work/出" "$work/鸣" >&2
+        die '蒲葭的试分、两路所得或停因有异。'
+    fi
+    printf '蒲葭 396 组。76 组两路与试分逐量相同，320 组水深非有理数，两路均停。\n'
+    exit 0
+fi
+
 if [ "${1:-}" = --合余 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --合余。'
     printf '验  验用/大衍互核.dao\n'
@@ -152,6 +165,10 @@ check() {
     [ "$count" -gt 0 ] || die "空验卷 $expected"
     if [ "$group" = 验 ]; then
         [ -f "../验例/$name.tsv" ] || die "缺题表 $name"
+        if [ "$art" = 或问歌彖术 ]; then
+            # 依术试算与题面校字分开查。不能去掉第八问的待校标记。
+            bash ../验例/对读.sh "../验例/$name.tsv" || die '歌彖的题数或校读记录有异。'
+        fi
         # 核对三制是否立在术篇中，只认头注，不接受后文出现同名词。
         awk '
           BEGIN {split("原制 算制 还制", names, " ")}
@@ -218,6 +235,7 @@ check() {
             今验/*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             初读/纳丝.dao) printf '过  %s  1 题（分得、还原共 %s 行）\n' "$src" "$count" ;;
             验用/兵曹.dao) printf '过  %s  %s 题（十一问合字，给绢一问依尺还丈）\n' "$src" "$count" ;;
+            验/或问歌彖术.dao) printf '过  %s  %s 行（十一问核书答，第八问依术试算，和寸待校）\n' "$src" "$count" ;;
             验/商功修筑术.dao) printf '过  %s  %s 题（第一问壕深余分依寸异，另列实算）\n' "$src" "$count" ;;
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
             验用/缉古待校.dao|验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao|验用/纳分互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
