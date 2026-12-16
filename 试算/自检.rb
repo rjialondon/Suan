@@ -165,6 +165,7 @@ module Suan
     check_lock(lu)
     check_system(lu)
     check_varied(lu)
+    check_paired(lu)
   end
 
   def self.check_piles(lu)
@@ -240,6 +241,28 @@ module Suan
     r=machine.answer('fn'=>'方程正负','values'=>[2,[28,32,37,3409,87,110,8]],'mode'=>'alt')
     abort "未拒差一文 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('原条件不合')
     puts '过  方程正负，齐分入行、斗价与共钱、四和较、四形末列'
+  end
+
+  def self.check_paired(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    [
+      ['两仪合辙',[11,30,17],%w[144 5],'both'],
+      ['两仪合辙',[5,210,47],%w[23 12],'both'],
+      ['两仪合辙',[5,210,41],%w[1 20],'both'],
+      ['两仪十二答',[30,17],%w[18 25 30 20 7 8 1 4 6 25 144 169],'both'],
+      ['两仪立式',[4,30,17],%w[-14400 0 436 0 -1],'both'],
+      ['两仪立式',[12,30,17],%w[2873 -17],'both'],
+      ['两仪立式',[2,750000000,85000],%w[2250000000000000000 463250000000000 1775000000 -170000 1],'alt'],
+      ['两仪合辙',[2,3000000000,170000],%w[250000 120000],'alt']
+    ].each do |fn,values,expected,mode|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      names=mode=='both' ? %w[base alt] : [mode]
+      abort "#{fn} 天地配合有异 #{r[:output]}" unless r[:ok] && names.all?{|n|r[:result][n]==expected}
+    end
+    r=machine.answer('fn'=>'两仪立式','values'=>[2,750000000,85000],'mode'=>'base')
+    abort "两仪原列应报乘积越界 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('相乘越界')
+    puts '过  两仪合辙，两元分取、明积两组、十二答、空位与无隅、先消大数'
   end
 
   def self.check_varied(lu)
