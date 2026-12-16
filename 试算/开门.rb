@@ -12,7 +12,7 @@ if ARGV == ['--自检']
   Suan.check(lu)
   exit
 end
-abort '用法：./试算.command [--不打开 | --自检 | --list [古术或今术或术篇或益名] | --run [--alt | --both] 益名 输入… | --jsonl]' unless ARGV.empty? || ARGV == ['--不打开']
+abort '用法：./试算.command [--不打开 | --自检 | --list [古术或今术或术或法或篇名或益名] | --run [--alt | --both] 益名 输入… | --jsonl]' unless ARGV.empty? || ARGV == ['--不打开']
 begin
   require 'webrick'
 rescue LoadError

@@ -116,11 +116,11 @@ article{display:grid;grid-template-columns:minmax(0,1fr) minmax(356px,40%);colum
 </header>
 <main>
 <aside>
-  <div class="between"><strong>术目</strong><small id="count"></small></div>
-  <div id="categories" role="group" aria-label="按古今分术">
+  <div class="between"><strong>篇目</strong><small id="count"></small></div>
+  <div id="categories" role="group" aria-label="按古今分篇">
     <button aria-pressed="true">全部</button><button aria-pressed="false">古术</button><button aria-pressed="false">今术</button>
   </div>
-  <input type="search" id="search" aria-label="搜索术名或益名" placeholder="搜术名、益名或书名" autocomplete="off">
+  <input type="search" id="search" aria-label="搜索篇名、益名或书名" placeholder="搜篇名、益名、书名或法" autocomplete="off">
   <nav id="list" aria-label="术目"></nav>
 </aside>
 <article>
@@ -262,7 +262,9 @@ function renderList(){
   for(const [name,group] of files){
     if(!accepts(group[0]))continue;
     total++;
-    const match=group.find(m=>m.fn.includes(q));
+    const byKind=q==='法'||q==='术';
+    if(byKind&&q!==group[0].kind)continue;
+    const match=byKind?group[0]:group.find(m=>m.fn.includes(q));
     if(!match&&!(group[0].title||name).includes(q)&&!group[0].book.includes(q)&&!group[0].category.includes(q))continue;
     const b=document.createElement('button');
     const num=document.createElement('span');
@@ -277,7 +279,7 @@ function renderList(){
     list.append(b);
   }
   texts('count',q?list.childElementCount+' / '+total:total+' 篇');
-  if(!list.children.length)texts('list','本类没有相符的术。');
+  if(!list.children.length)texts('list','本类没有相符的篇目。');
 }
 function resetOutput(){
   ++version;
@@ -333,8 +335,11 @@ function choose(item){
   texts('meaning',extra[item.fn]||item.meaning);
   texts('citation',item.rule);texts('from',item.book);texts('units',item.units);texts('limits',item.limits);
   texts('originLabel',item.category==='今术'?'命题、单位与停算条件':'原文、单位与停算条件');
-  texts('filename','查看术篇 · 道码/'+item.folder+'/'+item.file+'.dao');
+  texts('filename','查看'+item.kind+'篇 · 道码/'+item.folder+'/'+item.file+'.dao');
   $('source').open=false;texts('src','');
+  const baseLabel='原'+item.kind;
+  $('mode').querySelector('[value="base"]').textContent=baseLabel;
+  $('mode').querySelector('[value="both"]').textContent=baseLabel+'与先约同算';
   $('mode').hidden=!item.alt;$('mode').value='base';
   const fields=$('fields');fields.textContent='';
   controls=item.fields.map(f=>{
@@ -353,7 +358,7 @@ function choose(item){
   if(item.fields.some(f=>f.kind==='list'))hint='各项以空格或逗号分开';
   if(item.fields.some(f=>f.title==='诸分'))hint='分子、分母成对填，用空格分开';
   if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';
-  if(item.file==='筹算乘除术')hint='高位在前，每位之间留空格';
+  if(item.file==='筹算乘除法')hint='高位在前，每位之间留空格';
   if(item.file==='共心圆柱并积术')hint='每行一根轴，横纵用空格分开。半长为全长的一半';
   if(item.file==='空间圆柱交并界术')hint='每行填起点横纵高、终点横纵高、半径，七数用空格隔开';
   if(item.fn==='挂谷')hint='面积上限须为正，每扇片数为 2 的层次幂';
@@ -400,7 +405,7 @@ form.onsubmit=async e=>{
       state='两路输出';
       if(lines.length===2){
         state=lines[0]===lines[1]?'两路印出的结果相同':'两路印出的结果有别';
-        result='原术  '+lines[0]+'\n先约  '+lines[1];
+        result='原'+item.kind+'  '+lines[0]+'\n先约  '+lines[1];
       }
     }
     const bounds=volumeBounds(item.fn,result);

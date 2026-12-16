@@ -1,8 +1,29 @@
 # encoding: utf-8
 # 只从 --自检 进入。这里的预期字样不能进入页面、术单或调用卷。
 module Suan
+  # 只核引字与位置。古称、拟名是否合义，仍要读上下文。
+  def self.check_names(items)
+    root = File.expand_path('..', __dir__)
+    books = {}
+    names = []
+    File.foreach(File.join(root,'古术','README.md'), encoding: 'UTF-8') do |line|
+      next unless line.start_with?('| [') && line.include?('](../术/')
+      row = line.match(%r{\A\| \[([^\]]+)\]\(\.\./术/\1\.md\) \| \[([^·]+) · ([^\]]+)\]\(\.\./文本底稿/([^/]+\.md)#L([1-9]\d*)\)})
+      abort "古术目录缺篇名或原句链接。#{line[0,50]}" unless row
+      file, label, quote, book, number = row.captures
+      names << file
+      abort "#{file} 通法标记和篇名不合。" unless (label == '通法') == file.end_with?('法')
+      lines = books[book] ||= File.readlines(File.join(root,'文本底稿',book), encoding: 'UTF-8')
+      abort "#{file} 引字不合 #{book} 第 #{number} 行。" unless lines[number.to_i-1].to_s.include?(quote)
+    end
+    files = items.select { |i| i[:category]=='古术' }.map { |i| i[:file] }.uniq
+    abort '古术目录与试算篇目有重漏。' unless names.sort == files.sort
+    puts "过  古术 #{names.size} 篇，篇名、引字与底稿行号相合"
+  end
+
   def self.check(lu)
     items = catalog
+    check_names(items)
     by_name = items.map { |m| [m[:fn], m] }.to_h
     files = DIRS.values.flat_map { |folder| Dir.glob(File.join(ROOT,folder,'*.dao')) }.map { |f| File.basename(f,'.dao') }
     abort '术单有重名或缺篇。' unless items.size == by_name.size && items.map { |i| i[:file] }.uniq.sort == files.sort
@@ -95,6 +116,22 @@ module Suan
     abort '分类未分清。' unless ancient.all? { |x| x[:category]=='古术' } &&
       modern.all? { |x| x[:category]=='今术' } && (ancient+modern).size==machine.list(nil)[:items].size &&
       modern.any? { |x| x[:fn]=='挂谷' } && ancient.any? { |x| x[:fn]=='今有' }
+    # 按来路与按篇性检索，必须得到同一批入口，每个入口只出现一次。
+    by_kind = KINDS.flat_map do |kind|
+      group = machine.list(kind)[:items]
+      abort "#{kind} 混入别类。" unless group.all? { |i| i[:kind] == kind && !i.key?(:formula) }
+      group
+    end
+    abort '术法合计与古今清单有异。' unless by_kind.sort_by { |i| i[:fn] } == (ancient+modern).sort_by { |i| i[:fn] }
+    ancient.group_by { |i| i[:file] }.each do |file, entries|
+      heading = File.open(File.join(__dir__,'..','术',file+'.md'), 'r:UTF-8', &:gets)
+      abort "#{file} 篇名不合。" unless heading.to_s.chomp == "# #{file}" && entries.all? { |i| file.end_with?(i[:kind]) }
+    end
+    {'筹乘'=>'筹算乘除法','进退位'=>'进退位法','正负'=>'正负术','天元验式'=>'一气混元术'}.each do |fn,file|
+      entry = machine.list(fn)[:items].first
+      abort "#{fn} 未归入 #{file}。" unless entry[:file] == file && entry[:kind] == file[-1]
+    end
+    puts "过  按术、法查篇，#{by_kind.size} 个入口无重无漏"
     modern.group_by { |i| i[:file] }.each do |file, entries|
       item = entries.first
       title = item.fetch(:title)

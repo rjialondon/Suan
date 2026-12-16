@@ -494,7 +494,7 @@ if [ "${1:-}" = --轻重 ]; then
 fi
 if [ "${1:-}" = --卷下 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --卷下。'
-    bash ../验例/对读.sh ../验例/损益术.tsv ../验例/定脚价术.tsv ../验例/进退位术.tsv
+    bash ../验例/对读.sh ../验例/损益术.tsv ../验例/定脚价术.tsv ../验例/进退位法.tsv
     for subject in 损益 脚价 进退 省算 卷下; do
         bash "../验例/${subject}对读.sh"
     done
@@ -504,7 +504,7 @@ if [ "${1:-}" = --卷下 ]; then
         check 验用 "$name"
         [ "$failed" -eq 0 ] || exit 1
     done
-    for name in 损益术 定脚价术 进退位术; do
+    for name in 损益术 定脚价术 进退位法; do
         printf '验  验/%s.dao\n' "$name"
         check 验 "$name"
         [ "$failed" -eq 0 ] || exit 1
@@ -514,10 +514,10 @@ if [ "${1:-}" = --卷下 ]; then
 fi
 if [ "${1:-}" = --进退 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --进退。'
-    bash ../验例/对读.sh ../验例/进退位术.tsv
+    bash ../验例/对读.sh ../验例/进退位法.tsv
     bash ../验例/进退对读.sh
     printf '商余等依次为整筹、余筹和所退的十进位数。\n'
-    check 验 进退位术
+    check 验 进退位法
     [ "$failed" -eq 0 ] || exit 1
     sed '$d' "$work/实得"
     printf '末三行依次列正、脚、试从总额直接扣两成所得、两种读法之差。米脚列推算值，添一文为设问。\n'
@@ -628,9 +628,9 @@ if [ "${1:-}" = --粮率 ]; then
 fi
 if [ "${1:-}" = --筹算 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --筹算。'
-    bash ../验例/对读.sh ../验例/筹算乘除术.tsv
+    bash ../验例/对读.sh ../验例/筹算乘除法.tsv
     bash ../验例/筹算对读.sh
-    check 验 筹算乘除术
+    check 验 筹算乘除法
     [ "$failed" -eq 0 ] || exit 1
     sed '$d' "$work/实得"
     for item in 筹算逐位 筹算九九 筹算互核 筹算长积; do

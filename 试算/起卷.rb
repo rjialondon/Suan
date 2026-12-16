@@ -6,10 +6,11 @@ module Suan
   class InputError < StandardError; end
   ROOT = File.expand_path('../道码', __dir__)
   DIRS = {'古术'=>'术', '今术'=>'今术'}.freeze
+  KINDS = %w[术 法].freeze
   module_function
 
   def category(file)
-    raise ArgumentError, '术名有误' unless /\A\p{Han}+\z/.match?(file)
+    raise ArgumentError, '篇名有误' unless /\A\p{Han}+\z/.match?(file)
     found = DIRS.keys.select { |key| File.file?(File.join(ROOT, DIRS[key], file+'.dao')) }
     raise "#{file} 缺篇或古今重名" unless found.one?
     found.first
@@ -22,7 +23,16 @@ module Suan
     unless match && match[2] == file && match[1] != file && !DIRS.key?(match[1]) && !DIRS.key?(file)
       raise "#{file} 第二行须写「# 术：题意名（现代对照名）」，两名须有别，括内与文件名相同"
     end
-    {purpose: match[1], title: "#{match[1]}（#{file}）"}
+    {kind: '术', purpose: match[1], title: "#{match[1]}（#{file}）"}
+  end
+
+  # 古今看出处，术法看篇首。城垣、用徒等篇名之后还附有小注。
+  def ancient_names(file, source)
+    match = /\A# (术|法)：(\p{Han}+)(?:（[^）]+）)?\z/.match(source.lines[1].to_s.chomp)
+    unless match && match[2] == file && file.end_with?(match[1])
+      raise "#{file} 篇名和第二行的术、法标记不合"
+    end
+    {kind: match[1]}
   end
 
   def catalog
@@ -34,9 +44,9 @@ module Suan
       kind_name = category(file)
       folder = DIRS.fetch(kind_name)
       source = File.read(File.join(ROOT,folder,file+'.dao'), encoding: 'UTF-8')
-      nameset = kind_name == '今术' ? modern_names(file, source) : {}
+      nameset = kind_name == '今术' ? modern_names(file, source) : ancient_names(file, source)
       [file, nameset[:purpose]].compact.each do |name|
-        raise "术名相撞：#{name}" unless (owners[name] ||= file) == file
+        raise "篇名相撞：#{name}" unless (owners[name] ||= file) == file
       end
       meta = source.scan(/^# ([^：\n]+)：(.*)$/).to_h
       methods = source.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
@@ -59,7 +69,7 @@ module Suan
        alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
        book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}.merge(nameset)
     end
-    items.each { |i| raise "益名与术名相撞：#{i[:fn]}" if owners.key?(i[:fn]) }
+    items.each { |i| raise "益名与篇名或类别相撞：#{i[:fn]}" if owners.key?(i[:fn]) || KINDS.include?(i[:fn]) }
     items
   end
 
@@ -67,7 +77,7 @@ module Suan
     raise InputError, "#{label}须填十进整数。分数请分填子、母。" unless /\A-?(?:0|[1-9][0-9]*)\z/.match?(s)
     digits = s.delete_prefix('-')
     if digits.size > 19 || (digits.size == 19 && digits > '9223372036854775807')
-      raise InputError, "#{label}超过本入口的单整数范围。长数可用筹算乘除术，逐位输入。"
+      raise InputError, "#{label}超过本入口的单整数范围。长数可用筹算乘除法，逐位输入。"
     end
     s
   end
