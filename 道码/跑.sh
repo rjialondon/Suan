@@ -76,7 +76,7 @@ fi
 
 if [ "${1:-}" = --截田 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --截田。'
-    for name in 截田逐带 截田校读 截田辨兆; do
+    for name in 截田夹矢 截田同径 截田逐带 截田校读 截田辨兆; do
         printf '验  验用/%s.dao\n' "$name"
         if ! "$lu" "验用/$name.dao" >"$work/出" 2>"$work/鸣" ||
            [ -s "$work/鸣" ] || ! diff -u "验用/$name.应" "$work/出"; then
@@ -85,7 +85,7 @@ if [ "${1:-}" = --截田 ]; then
         fi
         printf '过  验用/%s.dao\n' "$name"
     done
-    printf '四人逐带 256 组，另验四不等田、两处校字、同径择根与九点辨兆。\n'
+    printf '课分 625 组，夹矢 96 题及 3 笔有根题，四人逐带 256 组，另验四不等田、两处校字、同径择根、前问造题反求与九点辨兆。\n'
     exit 0
 fi
 

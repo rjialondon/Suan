@@ -461,7 +461,19 @@ module Suan
     abort '拨换截田未承甲段末广' unless row[:ok] && row[:result]['base']==%w[-50375 710 1]
     missing=machine.answer('fn'=>'截田立式','values'=>[17,[63,180,2,3],2])
     abort '拨换截田错收代验列' unless missing[:status]=='stopped' && missing[:output].include?('次列仅据书代验')
+    check_chords(lu)
     puts '过  拨换截田两侧求高、半广、四人承接、锯圆材、车辋及代验边界'
+  end
+
+  def self.check_chords(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    eq=machine.answer('fn'=>'截田同径式','values'=>[[63,180,2,3]],'mode'=>'both')
+    abort "截田另列有异 #{eq[:output]}" unless eq[:ok] && eq[:same] &&
+      eq[:result]['base']==%w[-291600 291600 -93960 6480 963 -123 5]
+    big=machine.answer('fn'=>'拨换截田','values'=>[17,[63000000,180000000,2,3000]],'mode'=>'alt')
+    abort "截田按径夹矢有异 #{big[:output]}" unless big[:ok] && big[:result]['alt']==%w[3000 18000 6000 24000]
+    puts '过  截田十七另立乙矢式、千倍长度夹矢'
   end
 
   def self.check_machine(lu)
