@@ -86,9 +86,14 @@ if [ "${1:-}" = --直段 ]; then
     exit 0
 fi
 
-if [ "${1:-}" = --混积 ]; then
-    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --混积。'
-    for name in 混积交数 混积折半 混积较量; do
+if [ "${1:-}" = --混积 ] || [ "${1:-}" = --端匹 ]; then
+    [ "$#" -eq 1 ] || die "请单独运行 bash 道码/跑.sh $1。"
+    if [ "$1" = --端匹 ]; then
+        set -- 端匹交数 端匹同份 端匹两段
+    else
+        set -- 混积交数 混积折半 混积较量
+    fi
+    for name in "$@"; do
         printf '验  验用/%s.dao\n' "$name"
         if ! "$lu" "验用/$name.dao" >"$work/出" 2>"$work/鸣" ||
            [ -s "$work/鸣" ] || ! diff -u "验用/$name.应" "$work/出"; then
@@ -97,7 +102,11 @@ if [ "${1:-}" = --混积 ]; then
         fi
         printf '过  验用/%s.dao\n' "$name"
     done
-    printf '直段、三才、田术交数入混积。方、梯、圭 68 组，另核两尖、圆径、上下周、弧田与车辋。\n'
+    if [ "$1" = 端匹交数 ]; then
+        printf '端匹九问交数。首尾按份造题 300 组，第三、八问分段核候 342 组，另验大数。\n'
+    else
+        printf '直段、三才、田术交数入混积。方、梯、圭 68 组，另核两尖、圆径、上下周、弧田与车辋。\n'
+    fi
     exit 0
 fi
 

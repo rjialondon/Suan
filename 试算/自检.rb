@@ -164,6 +164,7 @@ module Suan
     check_mixed(lu)
     check_mixed_lengths(lu)
     check_mixed_arcs(lu)
+    check_silks(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -616,6 +617,37 @@ module Suan
       abort "混积#{q} 半数错收 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('没有合题的正整步解')
     end
     puts '过  弧田、车辋四组大数及邻数，半数两旁各二，共 20 笔'
+  end
+
+  def self.check_silks(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    ask = ->(q,t,mode) { machine.answer('fn'=>'端匹互隐','values'=>[q,t],'mode'=>mode) }
+    [
+      [1,[4000000001,8000000001,4000000000],%w[4000000000 1 4000000001 4000000000 4000000001 1 1 1]],
+      [3,[400000000,800020000],%w[20000 1 20000 1]],
+      [8,[999999998400000000,1,65000],%w[625000000 1 1600000000 1]],
+      [9,[8000000002,8000000004000000000,4000000001],%w[4000000000 1 2000000001 1 4000000002 1 2000000000 1 4000000002 1 2000000000 1 4000000000 1 2000000001 1]],
+      [9,[8000000001,8000000001,4],%w[8000000001 2 2 1 8000000001 2 2 1]]
+    ].each do |q,t,want|
+      old=ask.call(q,t,'base')
+      why=[3,8].include?(q) ? '整候超过' : '相乘越界'
+      abort "端匹#{q} 原路停处有异 #{old[:output]}" unless old[:status]=='stopped' && old[:output].include?(why)
+      new_result=ask.call(q,t,'alt')
+      abort "端匹#{q} 先约有异 #{new_result[:output]}" unless new_result[:ok] && new_result[:result]['alt']==want
+    end
+    [
+      [1,[4000000002,8000000001,4000000000],'没有正有理根'],
+      [3,[1,268468228],'没有合题的正有理解'],
+      [8,[1,1,16386],'没有合题的正有理解'],
+      [8,[145474193,9223372036854775807,3037000501],'相乘越界'],
+      [9,[7,1,4],'两份之和不能开尽'],
+      [9,[8,1,8],'没有正有理根']
+    ].each do |q,t,why|
+      r=ask.call(q,t,'alt')
+      abort "端匹#{q} 先约停处有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  端匹五笔大数各验两路，另核无解、开不尽与交答越界六笔，共 16 笔'
   end
 
   def self.check_fields(lu)
