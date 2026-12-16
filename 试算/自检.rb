@@ -159,6 +159,7 @@ module Suan
     check_piles(lu)
     check_rows(lu)
     check_machine(lu)
+    check_rods(lu)
     check_fields(lu)
     check_days(lu)
     check_fruit(lu)
@@ -442,6 +443,39 @@ module Suan
       abort '十六日人数与十七日支用混收' unless bad[:status]=='stopped' && bad[:output].include?('两账日数不同')
     end
     puts '过  如像招数两账、第三问每人日、第四问同约、第五问还原和两账异日'
+  end
+
+  def self.check_rods(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['一气立式',[240,25,3],%w[0 0 15625 -625 -25 1]],
+      ['一气立式',[240,25,4],%w[-300000 0 15625 -625 -25 1]],
+      ['化元立式',[14,2,5],%w[0 0 0 1 0 28 2 0 -28 -1 0 0]],
+      ['化元立式',[14,2,9],%w[-1344 -272 20 1]],
+      ['化元按草',[3,24],%w[80 84 116 48]]
+    ].each do |fn,v,expected|
+      mode=fn=='一气立式' ? 'both' : 'base'
+      r=machine.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      keys=mode=='both' ? %w[base alt] : [mode]
+      abort "#{fn} #{v} 有异 #{r[:output]}" unless r[:ok] && keys.all?{|key| r[:result][key]==expected}
+    end
+    [
+      ['一气立式',[24,9,2],'式次只取三或四'],
+      ['化元立式',[1,1,4],'式次从五起'],
+      ['化元立式',[1,1,10],'式次到九止'],
+      ['化元按草',[2,1],'无合题整股'],
+      ['化元按草',[7,1],'还原两元有余']
+    ].each do |fn,v,reason|
+      r=machine.answer('fn'=>fn,'values'=>v)
+      abort "#{fn} #{v} 未停在#{reason} #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(reason)
+    end
+    big={'fn'=>'一气立式','values'=>[1,50000,3]}
+    a=machine.answer(big)
+    b=machine.answer(big.merge('mode'=>'alt'))
+    abort '一气三母通乘与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
+      b[:ok] && b[:result]['alt']==%w[0 0 125000000000000 -2500000000 -50000 1]
+    puts '过  卷首三母先约、换数立式、按草反求、错式次、开方与还原有余'
   end
 
   def self.check_fields(lu)
