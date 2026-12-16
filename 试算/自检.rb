@@ -156,7 +156,34 @@ module Suan
       end
     end
     puts '过  8 组不合输入，均未起卷'
+    check_piles(lu)
     check_machine(lu)
+  end
+
+  def self.check_piles(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['茭草形段', [5,[9]], '2'],
+      ['茭草逐层', [5,[2]], '9'],
+      ['茭草立式', [7,[42846,6,5]], %w[-257076 13 18 5]],
+      ['茭草逐层', [6,[3,1,2]], '22'],
+      ['茭草逐层', [7,[3,1,2]], '14']
+    ].each do |fn,values,expected|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 两路有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['茭草形段',[5,[8]],'不能还整底'],
+      ['茭草形段',[1,[4500004500001000000]],'相乘越界'],
+      ['茭草逐层',[1,[3000000]],'逐层限']
+    ].each do |fn,values,why|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>'base')
+      abort "#{fn} 停因有异" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    v=machine.answer('fn'=>'茭草形段','values'=>[1,[4500004500001000000]],'mode'=>'alt')
+    abort '茭草大底未复原' unless v[:ok] && v[:result]['alt']=='3000000'
+    puts '过  茭草七问的形段、立式、逐层三入口，另验两束底、两种层价与三百万底'
   end
 
   def self.check_machine(lu)
