@@ -179,6 +179,22 @@ BEGIN {
     fractions["玉隐十二"]="一册56左–57右|6409 6 2 1 3 5 55 6|平|26|26/3|-12818,-55,-31,24→-2954,4057,545,24→-1701504,97368,545,1|3"
     source["玉隐十三"]="四元玉鉴 405-405 407-407"
     fractions["玉隐十三"]="一册57右–57左|1692227 144 55 12|平|26|26/3|-1695252,3960,1729,-2640,576→-545300,704392,159553,15792,576→-104208452812800,233700360192,91902528,15792,1|3"
+    source["启堆一"]="算学启蒙 7-8 9-9"
+    pile["启堆一"]="三册6右|54|1485|2970,2,0"
+    source["启堆二"]="算学启蒙 11-12 13-13"
+    pile["启堆二"]="三册6右–6左|54|271|3240,12,1"
+    source["启堆三"]="算学启蒙 15-16 17-17"
+    pile["启堆三"]="三册6左|44|144|2304,16,0"
+    source["启堆四"]="算学启蒙 19-20 21-21"
+    pile["启堆四"]="三册6左–7右|44|15180|91080,6,0"
+    source["启堆五"]="算学启蒙 23-24 25-25"
+    pile["启堆五"]="三册7右|44|29370|88110,3,0"
+    source["启堆六"]="算学启蒙 27-28 29-29"
+    pile["启堆六"]="三册7右–7左|16|2304|36864,16,0"
+    source["玉如一"]="四元玉鉴 415-417 419-419"
+    mingle["玉如一"]="一册58左–60右|1779479 55264 136543323 13816 1 1 7 9 168 168|金圓周|9|9/1|-5368113,49464,-29682,10051→-5338280,20253,471,10051→-5307505,51348,30624,10051"
+    source["玉如二"]="四元玉鉴 421-423 425-425"
+    mingle["玉如二"]="一册60右–62左|10589 1 33 1 1|三角底子|15|15/1|2846835,-608439,18865,603→24982344,-2606652,78562,-603→177652224,-13902144,314248,-1809→22206528,-3475536,157124,-1809→952104888,-42575316,549934,-1809→3473536,-644360,17056,603→35279125,-3555625,51685,603→2257864,-568900,20674,603→3473536,-644360,17056,603"
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
@@ -314,10 +330,25 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
         t=t line
     }
     close(path)
+    if ($1 in pile) {
+        split(pile[$1],fields,"[|]")
+        if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere || t!=$ask "答曰" $ans) fail("启蒙重号或问答有异")
+        if (!col["正本页"] || !col["底数"] || !col["答积子"] || !col["答积母"] || !col["并验·实法"] ||
+            $(col["正本页"])!=fields[1] || $(col["底数"])!=fields[2] || $(col["答积子"])!=fields[3] ||
+            $(col["答积母"])!=1 || $(col["并验·实法"])!=fields[4]) fail("启蒙页位、题数、积或实法不合")
+        split(notespan,r,"-")
+        k=0
+        while (k<r[1] && (getline line < path)>0) k++
+        close(path)
+        if (k!=r[1] || !col["录文术句"] || line!=$(col["录文术句"]) || line!~/^術曰.*合問$/) fail("启蒙术句不合")
+        elsewhere[$1]=1
+        qmpile++
+        return
+    }
     # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
     if (title=="四元玉鉴") {
         if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
-        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in cloth || $1 in branch) {
+        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in mingle || $1 in cloth || $1 in branch) {
             if ($1 in cloth || $1 in branch) {
                 chapter=($1 in cloth ? "端匹" : "连枝")
                 split(($1 in cloth ? cloth[$1] : branch[$1]),fields,"[|]")
@@ -337,6 +368,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
                 else if ($1 in granary) {chapter="廪粟"; data=granary[$1]}
                 else if ($1 in craft) {chapter="商功"; data=craft[$1]}
                 else if ($1 in fractions) {chapter="和分"; data=fractions[$1]}
+                else if ($1 in mingle) {chapter="如意"; data=mingle[$1]}
                 else {chapter="混积"; data=mixed[$1]}
                 split(data,fields,"[|]")
                 if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col["并验·天元"] || !col["录文术句"] ||
@@ -344,7 +376,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
                     $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
                     $(col["答首母"])!=($1 in fractions ? fields[7] : 1) || $(col["并验·天元"])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
                 if ($1 in granary && (!col["并验·积尺"] || $(col["并验·积尺"])!=fields[6])) fail("廪粟积尺不合")
-                if (($1 in craft || $1 in fractions) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
+                if (($1 in craft || $1 in fractions || $1 in mingle) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
             }
             # 有些录文在术后紧接下一问。相邻处只取本题一段。
             if ($1=="玉隐二" || $1=="玉隐三" || $1=="玉直九" || $1=="玉直十六" || $1~/^玉混(二|八|九|十|十五)$/) sub(/^術曰：.*合問。今有/,"今有",t)
@@ -368,6 +400,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields) {
             else if ($1 in granary) jadeGranary++
             else if ($1 in craft) jadeCraft++
             else if ($1 in fractions) jadeShare++
+            else if ($1 in mingle) jadeRuyi++
             else jadeBranch++
         } else if ($1=="玉假一") {
             if (index(t,"△一氣混元" $ask "答曰：" $ans "。草曰：立天元一為句，")!=1 ||
@@ -627,6 +660,8 @@ END {
     if (jadeCloth && jadeCloth!=9) fail("端匹应有九问")
     if (jadeGranary && jadeGranary!=6) fail("廪粟应有六问")
     if (jadeCraft && jadeCraft!=7) fail("商功应有七问")
+    if (qmpile && qmpile!=6) fail("启蒙堆积还源应有前六问")
+    if (jadeRuyi && jadeRuyi!=2) fail("如意应有二问")
     if (jadeShare && jadeShare!=13) fail("和分应有十三问")
     if (jadeBranch && jadeBranch!=3) fail("连枝应有三处书列")
     if (jadeMixed && jadeMixed!=18) fail("混积应有十八问")
@@ -660,12 +695,14 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
     if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
     if (jadeCloth) printf "四元玉鉴对读  端匹互隐 %d 问\n",jadeCloth
     if (jadeGranary) printf "四元玉鉴对读  廪粟回求 %d 问\n",jadeGranary
     if (jadeCraft) printf "四元玉鉴对读  商功修筑 %d 问（壕深余分存异）\n",jadeCraft
     if (jadeShare) printf "四元玉鉴对读  和分索隐 %d 问\n",jadeShare
+    if (qmpile) printf "算学启蒙对读  堆积还源前 %d 问\n",qmpile
+    if (jadeRuyi) printf "四元玉鉴对读  如意混和 %d 问\n",jadeRuyi
     if (jadeBranch) printf "四元玉鉴对读  连枝同体 %d 处书列\n",jadeBranch
     if (jadeMixed) printf "四元玉鉴对读  混积问元 %d 问\n",jadeMixed
     if (jadeFig+jadeAsk) printf "四元玉鉴对读  卷首图说 %d 条  假令 %d 问\n",jadeFig,jadeAsk
