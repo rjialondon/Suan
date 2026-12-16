@@ -195,6 +195,44 @@ BEGIN {
     mingle["玉如一"]="一册58左–60右|1779479 55264 136543323 13816 1 1 7 9 168 168|金圓周|9|9/1|-5368113,49464,-29682,10051→-5338280,20253,471,10051→-5307505,51348,30624,10051"
     source["玉如二"]="四元玉鉴 421-423 425-425"
     mingle["玉如二"]="一册60右–62左|10589 1 33 1 1|三角底子|15|15/1|2846835,-608439,18865,603→24982344,-2606652,78562,-603→177652224,-13902144,314248,-1809→22206528,-3475536,157124,-1809→952104888,-42575316,549934,-1809→3473536,-644360,17056,603→35279125,-3555625,51685,603→2257864,-568900,20674,603→3473536,-644360,17056,603"
+    source["玉拨一"]="四元玉鉴 781-783 785-785"
+    fieldsCut["玉拨一"]="二册11右–11左|50 10 15 4|半種金田之中股|25|8/1,9/1|2400,100,-50→4176,-3344,635,-44,1|25,16|1|半种金田长五十、斜阔十|试补句股求中股，再以圭积换田|先长后阔"
+    source["玉拨二"]="四元玉鉴 787-789 791-791"
+    fieldsCut["玉拨二"]="二册11左–12右|26 25 14 17 5 7|四不等之元方面|31|24/1,12/1|480,28,-2→-744,14,-8,1|31,12|1|四不等田，先东西再南北|两侧各取正高，邪田换直田|长、平"
+    source["玉拨三"]="四元玉鉴 793-793 795-795"
+    fieldsCut["玉拨三"]="二册12右–12左|50 54 12 6|截長|50|50/3|2500,0,-9|50,3,36|3|长阔步、银两|价比开方，以截长还全阔|截长十六步太半步，闊三十六步"
+    source["玉拨四"]="四元玉鉴 797-797 799-799"
+    fieldsCut["玉拨四"]="二册12左|12 20 32000 4 9500|截闊|18|18/1|324,0,-1|18,16|1|一贯按千文|从大端按价分两广幂差|截阔、元长"
+    source["玉拨五"]="四元玉鉴 801-801 803-803"
+    fieldsCut["玉拨五"]="二册13右|25 65 160 1792 1|截長|56|56/1|-14336,200,1|56,39,1|1|七亩一百一十二步|一亩二百四十积步，从小端入|截长、阔"
+    source["玉拨六"]="四元玉鉴 805-805 807-807"
+    fieldsCut["玉拨六"]="二册13右–13左|42 18 120 5175 2|截長|75|75/1|-25875,420,-1|75,27,1|1|十亩一百八十七步又半|折步通二，从大端入|截长、截阔"
+    source["玉拨七"]="四元玉鉴 809-809 811-811"
+    fieldsCut["玉拨七"]="二册13左–14右|136 68 576 1|截長|48|48/1|-2304,0,1|48,24,1|1|二亩四分|一分亩二十四积步，从尖入|截长、截阔"
+    source["玉拨八"]="四元玉鉴 813-813 815-815"
+    fieldsCut["玉拨八"]="二册14右|120 48 1755 1|截長|45|45/1|-8775,240,-1|45,30,1|1|七亩七十五步|从阔入，二分益隅通五|截长、截阔"
+    source["玉拨九"]="四元玉鉴 817-817 819-819"
+    fieldsCut["玉拨九"]="二册14右–14左|174 116 675 2|截句|15|15/1|-225,0,1|15,45,1|1|三百三十七步半|据旁字全阔一百一十六折半|截句、截股"
+    source["玉拨十"]="四元玉鉴 821-821 823-823"
+    fieldsCut["玉拨十"]="二册14左|86 258 10 1536 10|截長|32|32/1|-1024,0,1|32,48,5|1|阔与积各通十|从尖入，保留余分|阔九步六分"
+    source["玉拨十一"]="四元玉鉴 825-825 827-827"
+    fieldsCut["玉拨十一"]="二册15右|95 57 3915 2|截長|45|45/1|6525,-190,1|45,30,1|1|八亩三十七步半|从句入，依书换号|截长、截阔"
+    source["玉拨十二"]="四元玉鉴 829-831 833-833"
+    fieldsCut["玉拨十二"]="二册15右–16右|60 150 2090 1805 605|乙截句|55|38/1,55/1|-1444,0,1→-3025,0,1|55,38,95,38,55,22|1|句、股与甲乙丙三积|乙去十字，丙二分从隅通五|甲长阔，乙丙股句"
+    source["玉拨十三"]="四元玉鉴 835-837 839-839"
+    fieldsCut["玉拨十三"]="二册16右–17右|210 50 92 12705 10075 4325 2715 2|甲截長|105|105/1,65/1,25/1,15/1|-63525,500,1→-50375,710,1→-21625,840,1→-13575,890,1|105,71,65,84,25,89,15,92|1|四人各带半步，合母二|每段末广入下段，后三列通五|逐段截长、截阔"
+    source["玉拨十四"]="四元玉鉴 841-841 843-843"
+    fieldsCut["玉拨十四"]="二册17右–17左|70 25 26 1|截矢|24|2/1|-2704,0,104,296,-5|24,2|1|旧弦、旧矢与新弧积|锯圆材求径，再以弧田逆求|先弦后矢"
+    source["玉拨十五"]="四元玉鉴 845-845 847-847"
+    fieldsCut["玉拨十五"]="二册17左–18右|267 2625 2|截矢|25|25/1|6890625,0,-5250,-356,5|25,80|1|圆周与一千三百一十二步中半步|周三径一，积通二|先矢后弦"
+    source["玉拨十六"]="四元玉鉴 849-851 853-853"
+    fieldsCut["玉拨十六"]="二册18右–18左|90 567 1053 2|甲截矢|9|9/1,18/1|321489,0,-1134,-360,5→-2624400,0,3240,360,-5|9,54,9,72|1|二积同母二|共矢减去甲矢|甲、乙各矢弦"
+    source["玉拨十七"]="四元玉鉴 855-857 859-859"
+    fieldsCut["玉拨十七"]="二册18左–19左|63 180 2 3|甲截矢|3|3/1,6/1|35721,35721,10773,-9666,207,33,-5→代验-60,16,-1|3,18,6,24|1|甲积中半步，两积同通二|同径交乘，次列仅代验|甲、乙各矢弦"
+    source["玉拨十八"]="四元玉鉴 861-863 865-865"
+    fieldsCut["玉拨十八"]="二册19左–20左|6 61 64 5 8 445 2 3|大圓徑|8|40/1,5/1|-1600,0,1→432915125,-42430800,-12601450,-226154,187511,5702,-753,-14,1|8,32,5,20|1|亩、分亩、小大径比、并弧积、矢差|古率求径，消根后验积|大、小各矢弦"
+    source["玉拨十九"]="四元玉鉴 867-869 871-873"
+    fieldsCut["玉拨十九"]="二册20左–22右|8 3 4 20 538|環之實徑|6|10/1,6/1|-700,-20,-1,1→14099791755591936,-2558300039838720,18782984630016,2765453909760,-12451868064,-922743360,-4955664,82320,2401|6,36,186,5,352,5,14,10|1|强半取四分之三，兆作万万亿|环积求厚，内外周通母|内外周按十分步还原"
     source["玉参一"]="四元玉鉴 753-753 755-755"
     bundles["玉参一"]="二册8左|97 4|圓箭外周|24|24/1|-4608,24,7|36,61|共积九十七隻，圆周多四隻|圆周减四得方周|先圆后方，各记隻"
     source["玉参二"]="四元玉鉴 757-757 759-759"
@@ -502,7 +540,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
     # 卷首三图为图说，答数嵌在段中。问、幂辞和相邻段数字样须同时在原行。
     if (title=="四元玉鉴") {
         if (k!=r[2]+0 || !$ask || !$ans || $1 in elsewhere) fail("玉鉴重号或缺文")
-        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in bundles || $1 in cloth || $1 in branch) {
+        if ($1 in direct || $1 in mixed || $1 in granary || $1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in fieldsCut || $1 in bundles || $1 in cloth || $1 in branch) {
             if ($1 in cloth || $1 in branch) {
                 chapter=($1 in cloth ? "端匹" : "连枝")
                 split(($1 in cloth ? cloth[$1] : branch[$1]),fields,"[|]")
@@ -523,6 +561,12 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 else if ($1 in craft) {chapter="商功"; data=craft[$1]}
                 else if ($1 in fractions) {chapter="和分"; data=fractions[$1]}
                 else if ($1 in mingle) {chapter="如意"; data=mingle[$1]}
+                else if ($1 in fieldsCut) {
+                    if (r[1]+0<=cutLastLine) fail("拨换问次未依原书先后")
+                    cutLastLine=r[1]+0
+                    chapter="拨换"
+                    data=fieldsCut[$1]
+                }
                 else if ($1 in bundles) {chapter="箭积"; data=bundles[$1]}
                 else if ($1 in hay) {chapter="茭草"; data=hay[$1]}
                 else if ($1 in song) {chapter="歌彖"; data=song[$1]}
@@ -537,11 +581,13 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 if (!col["正本页"] || !col["题数"] || !col["天元"] || !col["答首子"] || !col["答首母"] || !col[extra] || !col["录文术句"] ||
                     $(col["正本页"])!=fields[1] || $(col["题数"])!=fields[2] ||
                     $(col["天元"])!=fields[3] || $(col["答首子"])!=fields[4] ||
-                    $(col["答首母"])!=($1 in song ? fields[8] : ($1 in fractions || $1 in circles ? fields[7] : 1)) || $(col[extra])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
+                    $(col["答首母"])!=($1 in song || $1 in fieldsCut ? fields[8] : ($1 in fractions || $1 in circles ? fields[7] : 1)) || $(col[extra])!=fields[5]) fail(chapter "页位、天元、题数或答数有异")
                 if ($1 in granary && (!col["并验·积尺"] || $(col["并验·积尺"])!=fields[6])) fail("廪粟积尺不合")
-                if (($1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in bundles) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
+                if (($1 in craft || $1 in fractions || $1 in mingle || $1 in cross || $1 in circles || $1 in showarea || $1 in sight || $1 in song || $1 in hay || $1 in fieldsCut || $1 in bundles) && (!col["并验·复核"] || $(col["并验·复核"])!=fields[6])) fail(chapter "复核量不合")
             }
             if ($1 in sight && (!col["并验·各量"] || $(col["并验·各量"])!=fields[7])) fail("测望各量不合")
+            if ($1 in fieldsCut && (!col["并验·各量"] || $(col["并验·各量"])!=fields[7] ||
+                $(col["原制"])!=fields[9] || $(col["算制"])!=fields[10] || $(col["还制"])!=fields[11])) fail("拨换所求或三制不合")
             if ($1 in bundles && (!col["并验·两积"] || $(col["并验·两积"])!=fields[7] ||
                 $(col["原制"])!=fields[8] || $(col["算制"])!=fields[9] || $(col["还制"])!=fields[10])) fail("箭积两积或三制不合")
             if ($1 in hay && (!col["并验·回积"] || $(col["并验·回积"])!=fields[7])) fail("茭草回积不合")
@@ -601,7 +647,15 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
                 line=line secondLine
             }
             if ($1=="玉究十四" && !sub(/○明積演段（二十問）$/,"",line)) fail("三率末问与明积演段分界有异")
-            if (index(line,"術曰：立天元一為" fields[3] "，")!=1 || line!~/合問。$/ ||
+            if ($1=="玉拨十九") {
+                k=0
+                while (k<r[2] && (getline secondLine < path)>0) k++
+                close(path)
+                if (k!=r[2] || secondLine!~/^又立天元一為截池矢，/) fail("拨换缺池矢列")
+                line=line secondLine
+            }
+            beginning=($1=="玉拨十四" ? "術曰：先求得圓徑七十四步。立天元一為" : "術曰：立天元一為")
+            if (index(line,beginning fields[3] "，")!=1 || line!~/合問。$/ ||
                 line!=$(col["录文术句"])) fail(chapter "天元或术文不合")
             if ($1 in direct) jadeDirect++
             else if ($1 in mixed) jadeMixed++
@@ -612,6 +666,7 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
             else if ($1 in mingle) jadeRuyi++
             else if ($1 in cross) jadeCross++
             else if ($1 in circles) jadeCircles++
+            else if ($1 in fieldsCut) jadeCuts++
             else if ($1 in bundles) jadeBundles++
             else if ($1 in hay) jadeHay++
             else if ($1 in song) jadeSong++
@@ -877,6 +932,7 @@ END {
     if (jadeGranary && jadeGranary!=6) fail("廪粟应有六问")
     if (jadeCraft && jadeCraft!=7) fail("商功应有七问")
     if (qmpile && qmpile!=6) fail("启蒙堆积还源应有前六问")
+    if (jadeCuts && jadeCuts!=19) fail("拨换应有十九问")
     if (jadeBundles && jadeBundles!=7) fail("箭积应有七问")
     if (jadeHay && jadeHay!=7) fail("茭草应有七问")
     if (jadeSong && jadeSong!=12) fail("歌彖应有十二问")
@@ -918,13 +974,14 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeCuts+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
     if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
     if (jadeCloth) printf "四元玉鉴对读  端匹互隐 %d 问\n",jadeCloth
     if (jadeGranary) printf "四元玉鉴对读  廪粟回求 %d 问\n",jadeGranary
     if (jadeCraft) printf "四元玉鉴对读  商功修筑 %d 问（壕深余分存异）\n",jadeCraft
     if (jadeShare) printf "四元玉鉴对读  和分索隐 %d 问\n",jadeShare
     if (qmpile) printf "算学启蒙对读  堆积还源前 %d 问\n",qmpile
+    if (jadeCuts) printf "四元玉鉴对读  拨换截田 %d 问（二十八列推得，一列代验）\n",jadeCuts
     if (jadeBundles) printf "四元玉鉴对读  箭积交参 %d 问（七列二十一位，两积各点）\n",jadeBundles
     if (jadeHay) printf "四元玉鉴对读  茭草形段 %d 问（五种垛形，两种层价，七列三十四位）\n",jadeHay
     if (jadeSong) printf "四元玉鉴对读  或问歌彖 %d 问（二十八列，第八问和寸待校，第十一问命分）\n",jadeSong

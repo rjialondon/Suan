@@ -159,6 +159,7 @@ module Suan
     check_piles(lu)
     check_rows(lu)
     check_machine(lu)
+    check_fields(lu)
   end
 
   def self.check_piles(lu)
@@ -213,6 +214,26 @@ module Suan
     abort '箭积通法与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
       b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
     puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
+  end
+
+  def self.check_fields(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      [2,[26,25,14,17,5,7],%w[31 12]],
+      [9,[174,116,675,2],%w[15 45 1]],
+      [13,[210,50,92,12705,10075,4325,2715,2],%w[105 71 65 84 25 89 15 92]],
+      [14,[70,25,26,1],%w[24 2]],
+      [19,[8,3,4,20,538],%w[6 36 186 5 352 5 14 10]]
+    ].each do |q,values,expected|
+      r=machine.answer('fn'=>'拨换截田','values'=>[q,values],'mode'=>'both')
+      abort "拨换截田第#{q}问有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    row=machine.answer('fn'=>'截田立式','values'=>[13,[210,50,92,12705,10075,4325,2715,2],2])
+    abort '拨换截田未承甲段末广' unless row[:ok] && row[:result]['base']==%w[-50375 710 1]
+    missing=machine.answer('fn'=>'截田立式','values'=>[17,[63,180,2,3],2])
+    abort '拨换截田错收代验列' unless missing[:status]=='stopped' && missing[:output].include?('次列仅据书代验')
+    puts '过  拨换截田两侧求高、半广、四人承接、锯圆材、车辋及代验边界'
   end
 
   def self.check_machine(lu)
