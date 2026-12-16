@@ -163,6 +163,7 @@ module Suan
     check_days(lu)
     check_fruit(lu)
     check_lock(lu)
+    check_system(lu)
   end
 
   def self.check_piles(lu)
@@ -217,6 +218,27 @@ module Suan
     abort '箭积通法与先约界限有异' unless a[:status]=='stopped' && a[:output].include?('相乘越界') &&
       b[:ok] && b[:result]['alt']==%w[4000000000 6000000000]
     puts '过  箭积同和两解、重根、无解、同约三、第二圈与大数先约'
+  end
+
+  def self.check_system(lu)
+    require_relative '机读'
+    machine=Machine.new(lu)
+    grain=[28,32,37,3408,87,110,8]
+    [
+      ['齐分入行',[[1,3,5,8,1,2],87],%w[8 15 12 2088],'base'],
+      ['方程正负',[2,grain],%w[16 72 18 64 24 46],'both'],
+      ['正负立式',[2,grain,2],%w[768 -12],'base'],
+      ['正负立式',[2,grain,2],%w[64 -1],'alt'],
+      ['方程正负',[7,[520,152,110,56]],%w[24 70 74],'both'],
+      ['正负立式',[8,[2,-2,2,-2,1,1],4],%w[-348 29 14 5],'both']
+    ].each do |fn,values,expected,mode|
+      r=machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      names=mode=='both' ? %w[base alt] : [mode]
+      abort "#{fn} 入行或还题有异 #{r[:output]}" unless r[:ok] && names.all?{|n|r[:result][n]==expected}
+    end
+    r=machine.answer('fn'=>'方程正负','values'=>[2,[28,32,37,3409,87,110,8]],'mode'=>'alt')
+    abort "未拒差一文 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('原条件不合')
+    puts '过  方程正负，齐分入行、斗价与共钱、四和较、四形末列'
   end
 
   def self.check_lock(lu)
