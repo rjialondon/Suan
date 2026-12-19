@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1320' height='1020' viewBox='0 0 1320 1020' role='img' aria-labelledby='题 说'>
+<title id='题'>两头截田，怎样以盈补虚</title>
+<desc id='说'>图上从窄头或宽头截田，青为所截，灰为余田。把绿三角移到黄三角，截下的田恰好成为同积的长方形。第五问两端各差七步，第六问各差七步半。</desc>
+<rect width='1320' height='1020' fill='#fcfbf6'/><g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' fill='#173f3e'>
+<text x='50' y='65' font-size='36' font-weight='bold'>两头截田，怎样以盈补虚？</text><text x='1268' y='60' text-anchor='end' font-size='20'>《四元玉鉴》卷中　拨换截田</text>
+<path d='M50 103H1270 M50 531H1270 M50 951H1270 M894 135V492 M894 565V915' stroke='#bdcdc4'/>
+<g font-size='25' font-weight='bold'><text x='50' y='156'>第五问　从小头截七亩一百一十二步</text><text x='50' y='578'>第六问　从大头截十亩一百八十七步半</text></g>
+<g font-size='21' fill='#48645e'><text x='942' y='159'>把所截的地摊成直田</text><text x='942' y='581'>半积步也要带进来</text></g>
+<g transform='translate(100 458)'>
+<path d='M0 0V-100L224 -156V0Z' fill='#cce5da'/>
+<path d='M224 0V-156L640 -260V0Z' fill='#ece6d8'/>
+<path d='M0 -100V-128H112Z' fill='#efb65f'/><path d='M224 -156V-128H112Z' fill='#08776c'/>
+<path d='M0 -128H224' stroke='#173f3e' stroke-width='2' stroke-dasharray='7 5'/>
+<path d='M0 0V-100L640 -260V0Z' fill='none' stroke='#164742' stroke-width='2.5'/>
+<path d='M224 -168V22' stroke='#af4226' stroke-width='3'/><circle cx='224' cy='-156' r='5' fill='#af4226'/>
+<text x='224' y='-178' text-anchor='middle' fill='#af4226' font-size='23'>截阔 39</text>
+<path d='M0 5V21M0 14H640M640 5V21' stroke='#436660' fill='none' stroke-width='1.5'/>
+<text x='112' y='46' text-anchor='middle' fill='#006b60' font-size='22'>56 步</text>
+<text x='432' y='46' text-anchor='middle' fill='#705f43' font-size='22'>104 步</text>
+<text x='112' y='-43' text-anchor='middle' fill='#075d53' font-size='22'>1792 积步</text>
+<text x='432' y='-43' text-anchor='middle' fill='#614e31' font-size='22'>5408 积步</text>
+<text x='-14' y='-42' text-anchor='end' fill='#173f3e' font-size='23'>25</text>
+<text x='654' y='-42' text-anchor='start' fill='#173f3e' font-size='23'>65</text>
+<text x='842' y='-194' text-anchor='start' fill='#173f3e' font-size='24'>1792 ÷ 56 = 32</text>
+<text x='842' y='-147' text-anchor='start' fill='#075d53' font-size='30'>平均宽 32 步</text>
+<text x='842' y='-97' text-anchor='start' fill='#173f3e' font-size='23'>两端各差 7 步</text>
+<text x='842' y='-50' text-anchor='start' fill='#48645e' font-size='21'>合长 56 ＋ 104 = 160</text>
+</g>
+<g transform='translate(100 880)'>
+<path d='M720 0V-252L270 -162V0Z' fill='#cce5da'/>
+<path d='M270 0V-162L0 -108V0Z' fill='#ece6d8'/>
+<path d='M270 -162V-207H495Z' fill='#efb65f'/><path d='M720 -252V-207H495Z' fill='#08776c'/>
+<path d='M720 -207H270' stroke='#173f3e' stroke-width='2' stroke-dasharray='7 5'/>
+<path d='M720 0V-252L0 -108V0Z' fill='none' stroke='#164742' stroke-width='2.5'/>
+<path d='M270 -219V22' stroke='#af4226' stroke-width='3'/><circle cx='270' cy='-162' r='5' fill='#af4226'/>
+<text x='270' y='-229' text-anchor='middle' fill='#af4226' font-size='23'>截阔 27</text>
+<path d='M0 5V21M0 14H720M720 5V21' stroke='#436660' fill='none' stroke-width='1.5'/>
+<text x='495' y='46' text-anchor='middle' fill='#006b60' font-size='22'>75 步</text>
+<text x='135' y='46' text-anchor='middle' fill='#705f43' font-size='22'>45 步</text>
+<text x='495' y='-43' text-anchor='middle' fill='#075d53' font-size='22'>2587½ 积步</text>
+<text x='135' y='-43' text-anchor='middle' fill='#614e31' font-size='22'>1012½ 积步</text>
+<text x='-14' y='-42' text-anchor='end' fill='#173f3e' font-size='23'>18</text>
+<text x='734' y='-42' text-anchor='start' fill='#173f3e' font-size='23'>42</text>
+<text x='842' y='-194' text-anchor='start' fill='#173f3e' font-size='24'>2587½ ÷ 75 = 34½</text>
+<text x='842' y='-147' text-anchor='start' fill='#075d53' font-size='30'>平均宽 34½ 步</text>
+<text x='842' y='-97' text-anchor='start' fill='#173f3e' font-size='23'>两端各差 7½ 步</text>
+<text x='842' y='-50' text-anchor='start' fill='#48645e' font-size='21'>合长 75 ＋ 45 = 120</text>
+</g>
+<g font-size='20'><rect x='50' y='978' width='21' height='14' fill='#08776c'/><text x='81' y='993'>盈</text><rect x='138' y='978' width='21' height='14' fill='#efb65f'/><text x='169' y='993'>虚</text><text x='230' y='993'>把绿三角移到黄三角，从底边到虚线的高度就是平均宽。</text><text x='1268' y='993' text-anchor='end'>各图横纵同尺　·　长与阔均以步计</text></g></g></svg>
