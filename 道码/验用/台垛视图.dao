@@ -1,0 +1,105 @@
+震 卷首 展
+# 卷下果垛八。点足一方，另点方外所余。两色分层，朱点仍归大的一层。
+家人 "启篇" "../术/堆积还源术.dao"
+离 "垛" 启篇 "垛实"
+益 "点" "横" "纵" "色" {
+    召 "字" 【离为火卦】 拼 "<circle cx='" 横 "' cy='" 纵 "' r='7' fill='" 色 "'/>"
+    兑 字
+}
+益 "拼方" "横" "次" {
+    乾 "上" 11
+    震 "上" - 次
+    乾 "下" 10
+    震 "下" + 次
+    召 垛 1 上 = "小排"
+    召 垛 1 下 = "大排"
+    召 "头" 【离为火卦】 拼 "<text class='h' x='" 横 "' y='190'>底 " 上 " 与 " 下 "</text>"
+    兑 头
+    乾 "行" 0
+    乾 "纵" 231
+    乾 "青" 0
+    乾 "黄" 0
+    复 {
+        艮 行 == 11 { 破 }
+        乾 "位" 横
+        震 "位" - 110
+        乾 "列" 0
+        复 {
+            艮 列 == 11 { 破 }
+            乾 "斜" 行
+            震 "斜" + 列
+            艮 斜 < 上 {
+                召 点 位 纵 "#13685e"
+                震 "青" + 1
+            } 不然 {
+                召 点 位 纵 "#c19246"
+                震 "黄" + 1
+            }
+            震 "列" + 1
+            震 "位" + 22
+        }
+        震 "行" + 1
+        震 "纵" + 22
+    }
+    讼 青 == 小排
+    乾 "朱" 0
+    乾 "纵" 501
+    乾 "行" 1
+    复 {
+        艮 行 == 次 { 破 }
+        乾 "列" 1
+        乾 "偏" 次
+        震 "偏" - 1
+        震 "偏" * 11
+        乾 "位" 横
+        震 "位" - 偏
+        复 {
+            艮 列 > 次 { 破 }
+            召 点 位 纵 "#b63e27"
+            震 "朱" + 1
+            震 "位" + 22
+            震 "列" + 1
+        }
+        震 "行" + 1
+        震 "纵" + 22
+    }
+    震 "黄" + 朱
+    讼 黄 == 大排
+    乾 "数" 青
+    震 "数" + 黄
+    艮 朱 == 0 { 兑 "<path stroke='#bfae91' stroke-width='2' d='M187 523h30'/>" }
+    召 "辞" 【离为火卦】 拼 "<text class='r' x='" 横 "' y='597'>方外 " 朱 " 枚</text><text x='" 横 "' y='645' font-size='26'>" 青 " ＋ " 黄 " ＝ " 数 "</text>"
+    兑 辞
+    乾 "果" 朱
+}
+兑 "<svg xmlns='http://www.w3.org/2000/svg' width='1400' height='808' viewBox='0 0 1400 808' role='img' aria-labelledby='题 意'>"
+兑 "<title id='题'>三角台垛，四对成方</title><desc id='意'>底和二十一。从十与十一向外配层。每对拼成十一乘十一的方阵，方外依次余零、二、六、十二枚。共五百零四枚。</desc>"
+兑 "<style>.h{font-size:29px;font-family:'Songti SC','Noto Serif CJK SC',serif;font-weight:bold}.r{fill:#a23d27}.s{fill:#576e64;font-size:20px}</style>"
+兑 "<rect width='1400' height='808' fill='#fcf9f0'/><g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' font-size='22' fill='#183c36'>"
+兑 "<rect x='44' y='38' width='47' height='47' rx='6' fill='#ae472b'/><text class='h' x='68' y='73' text-anchor='middle' fill='#fffaf0'>算</text>"
+兑 "<text x='111' y='80' font-size='46' font-weight='bold' font-family='Songti SC,Noto Serif CJK SC,serif' letter-spacing='3'>三角台垛</text><text x='351' y='75'>上下底合二十一，从中间两层向外配</text>"
+兑 "<text x='1356' y='75' text-anchor='end' class='s'>《四元玉鉴》卷下　果垛叠藏 · 八</text>"
+兑 "<path d='M44 116H1356M44 680H1356M368 152V646M700 152V646M1032 152V646M76 477H328M408 477H660M740 477H992M1072 477H1324' stroke='#d3ceba'/>"
+兑 "<g text-anchor='middle'>"
+乾 "次" 0
+乾 "横" 202
+乾 "额外" 0
+复 {
+    艮 次 == 4 { 破 }
+    震 "次" + 1
+    召 拼方 横 次 = "补"
+    震 "额外" + 补
+    震 "横" + 332
+}
+召 垛 4 3 = "余垛"
+震 "余垛" * 2
+讼 余垛 == 额外
+乾 "积" 11
+震 "积" * 11
+震 "积" * 次
+震 "积" + 额外
+讼 积 == 504
+兑 "</g><text x='52' y='739' font-weight='bold'>一方 11 × 11</text><text x='52' y='774' class='s'>每点一枚，青点为较小一层，黄点与朱点合为较大一层。</text>"
+召 "尾" 【离为火卦】 拼 "<text x='1345' y='755' text-anchor='end' font-size='35' font-weight='bold'>4 × 121 ＋ <tspan class='r'>" 额外 "</tspan> ＝ " 积 " 枚</text></g></svg>"
+兑 尾
+艮 卷终
