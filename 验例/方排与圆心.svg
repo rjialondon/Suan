@@ -1,0 +1,414 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1400' height='842' viewBox='0 0 1400 842' role='img' aria-labelledby='题 说'>
+<title id='题'>方排与圆心</title><desc id='说'>左图逐日列新来的方排与圆排，朱点为圆心。右图每行一天，重数仍在册的圆心，十五行合一百二十人日。</desc>
+<style>.h{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:29px;font-weight:bold}.n{font-size:19px;fill:#596f67}text{stroke:none}</style>
+<rect width='1400' height='842' fill='#fcf9f0'/><g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' font-size='22' fill='#193f37'>
+<rect x='44' y='38' width='47' height='47' rx='6' fill='#ae472b'/><text x='68' y='73' text-anchor='middle' class='h' fill='#fffaf0'>算</text>
+<text x='112' y='80' font-size='46' font-weight='bold' font-family='Songti SC,Noto Serif CJK SC,serif' letter-spacing='4'>方排与圆心</text><text x='414' y='75' fill='#536e65'>《算学启蒙》堆积还源　／　《四元玉鉴》如像招数</text>
+<text x='1356' y='75' text-anchor='end' fill='#536e65'>卷中　第二、三问</text><path stroke='#b9c9bf' d='M44 114H1356M44 207H951M44 469H951M44 752H1356'/>
+<g text-anchor='middle'><text x='126' y='177' class='n'>当天新来</text><text x='126' y='297' class='h' fill='#245169'>方排</text><text x='126' y='335' class='n'>每日增二尺</text>
+<text x='126' y='578' class='h' fill='#187562'>圆排</text><text x='126' y='616' class='n'>外周增六只</text>
+<text x='332' y='179' class='h'>第一日</text>
+<g fill='#245169'>
+<circle cx='302' cy='277' r='6'/>
+<circle cx='322' cy='277' r='6'/>
+<circle cx='342' cy='277' r='6'/>
+<circle cx='362' cy='277' r='6'/>
+<circle cx='302' cy='297' r='6'/>
+<circle cx='322' cy='297' r='6'/>
+<circle cx='342' cy='297' r='6'/>
+<circle cx='362' cy='297' r='6'/>
+<circle cx='302' cy='317' r='6'/>
+<circle cx='322' cy='317' r='6'/>
+<circle cx='342' cy='317' r='6'/>
+<circle cx='362' cy='317' r='6'/>
+<circle cx='302' cy='337' r='6'/>
+<circle cx='322' cy='337' r='6'/>
+<circle cx='342' cy='337' r='6'/>
+<circle cx='362' cy='337' r='6'/>
+<text x='332' y='433'>边 4　添 16 人</text>
+</g><g fill='#187562'>
+<circle cx='312' cy='552' r='6'/>
+<circle cx='332' cy='552' r='6'/>
+<circle cx='352' cy='552' r='6'/>
+<circle cx='302' cy='570' r='6'/>
+<circle cx='322' cy='570' r='6'/>
+<circle cx='342' cy='570' r='6'/>
+<circle cx='362' cy='570' r='6'/>
+<circle cx='292' cy='588' r='6'/>
+<circle cx='312' cy='588' r='6'/>
+<circle cx='332' cy='588' r='8' fill='#bc472e'/>
+<circle cx='352' cy='588' r='6'/>
+<circle cx='372' cy='588' r='6'/>
+<circle cx='302' cy='606' r='6'/>
+<circle cx='322' cy='606' r='6'/>
+<circle cx='342' cy='606' r='6'/>
+<circle cx='362' cy='606' r='6'/>
+<circle cx='312' cy='624' r='6'/>
+<circle cx='332' cy='624' r='6'/>
+<circle cx='352' cy='624' r='6'/>
+<text x='332' y='718'>周 12　添 19 人</text>
+</g>
+<text x='577' y='179' class='h'>第二日</text>
+<g fill='#245169'>
+<circle cx='527' cy='257' r='6'/>
+<circle cx='547' cy='257' r='6'/>
+<circle cx='567' cy='257' r='6'/>
+<circle cx='587' cy='257' r='6'/>
+<circle cx='607' cy='257' r='6'/>
+<circle cx='627' cy='257' r='6'/>
+<circle cx='527' cy='277' r='6'/>
+<circle cx='547' cy='277' r='6'/>
+<circle cx='567' cy='277' r='6'/>
+<circle cx='587' cy='277' r='6'/>
+<circle cx='607' cy='277' r='6'/>
+<circle cx='627' cy='277' r='6'/>
+<circle cx='527' cy='297' r='6'/>
+<circle cx='547' cy='297' r='6'/>
+<circle cx='567' cy='297' r='6'/>
+<circle cx='587' cy='297' r='6'/>
+<circle cx='607' cy='297' r='6'/>
+<circle cx='627' cy='297' r='6'/>
+<circle cx='527' cy='317' r='6'/>
+<circle cx='547' cy='317' r='6'/>
+<circle cx='567' cy='317' r='6'/>
+<circle cx='587' cy='317' r='6'/>
+<circle cx='607' cy='317' r='6'/>
+<circle cx='627' cy='317' r='6'/>
+<circle cx='527' cy='337' r='6'/>
+<circle cx='547' cy='337' r='6'/>
+<circle cx='567' cy='337' r='6'/>
+<circle cx='587' cy='337' r='6'/>
+<circle cx='607' cy='337' r='6'/>
+<circle cx='627' cy='337' r='6'/>
+<circle cx='527' cy='357' r='6'/>
+<circle cx='547' cy='357' r='6'/>
+<circle cx='567' cy='357' r='6'/>
+<circle cx='587' cy='357' r='6'/>
+<circle cx='607' cy='357' r='6'/>
+<circle cx='627' cy='357' r='6'/>
+<text x='577' y='433'>边 6　添 36 人</text>
+</g><g fill='#187562'>
+<circle cx='547' cy='534' r='6'/>
+<circle cx='567' cy='534' r='6'/>
+<circle cx='587' cy='534' r='6'/>
+<circle cx='607' cy='534' r='6'/>
+<circle cx='537' cy='552' r='6'/>
+<circle cx='557' cy='552' r='6'/>
+<circle cx='577' cy='552' r='6'/>
+<circle cx='597' cy='552' r='6'/>
+<circle cx='617' cy='552' r='6'/>
+<circle cx='527' cy='570' r='6'/>
+<circle cx='547' cy='570' r='6'/>
+<circle cx='567' cy='570' r='6'/>
+<circle cx='587' cy='570' r='6'/>
+<circle cx='607' cy='570' r='6'/>
+<circle cx='627' cy='570' r='6'/>
+<circle cx='517' cy='588' r='6'/>
+<circle cx='537' cy='588' r='6'/>
+<circle cx='557' cy='588' r='6'/>
+<circle cx='577' cy='588' r='8' fill='#bc472e'/>
+<circle cx='597' cy='588' r='6'/>
+<circle cx='617' cy='588' r='6'/>
+<circle cx='637' cy='588' r='6'/>
+<circle cx='527' cy='606' r='6'/>
+<circle cx='547' cy='606' r='6'/>
+<circle cx='567' cy='606' r='6'/>
+<circle cx='587' cy='606' r='6'/>
+<circle cx='607' cy='606' r='6'/>
+<circle cx='627' cy='606' r='6'/>
+<circle cx='537' cy='624' r='6'/>
+<circle cx='557' cy='624' r='6'/>
+<circle cx='577' cy='624' r='6'/>
+<circle cx='597' cy='624' r='6'/>
+<circle cx='617' cy='624' r='6'/>
+<circle cx='547' cy='642' r='6'/>
+<circle cx='567' cy='642' r='6'/>
+<circle cx='587' cy='642' r='6'/>
+<circle cx='607' cy='642' r='6'/>
+<text x='577' y='718'>周 18　添 37 人</text>
+</g>
+<text x='822' y='179' class='h'>第三日</text>
+<g fill='#245169'>
+<circle cx='752' cy='237' r='6'/>
+<circle cx='772' cy='237' r='6'/>
+<circle cx='792' cy='237' r='6'/>
+<circle cx='812' cy='237' r='6'/>
+<circle cx='832' cy='237' r='6'/>
+<circle cx='852' cy='237' r='6'/>
+<circle cx='872' cy='237' r='6'/>
+<circle cx='892' cy='237' r='6'/>
+<circle cx='752' cy='257' r='6'/>
+<circle cx='772' cy='257' r='6'/>
+<circle cx='792' cy='257' r='6'/>
+<circle cx='812' cy='257' r='6'/>
+<circle cx='832' cy='257' r='6'/>
+<circle cx='852' cy='257' r='6'/>
+<circle cx='872' cy='257' r='6'/>
+<circle cx='892' cy='257' r='6'/>
+<circle cx='752' cy='277' r='6'/>
+<circle cx='772' cy='277' r='6'/>
+<circle cx='792' cy='277' r='6'/>
+<circle cx='812' cy='277' r='6'/>
+<circle cx='832' cy='277' r='6'/>
+<circle cx='852' cy='277' r='6'/>
+<circle cx='872' cy='277' r='6'/>
+<circle cx='892' cy='277' r='6'/>
+<circle cx='752' cy='297' r='6'/>
+<circle cx='772' cy='297' r='6'/>
+<circle cx='792' cy='297' r='6'/>
+<circle cx='812' cy='297' r='6'/>
+<circle cx='832' cy='297' r='6'/>
+<circle cx='852' cy='297' r='6'/>
+<circle cx='872' cy='297' r='6'/>
+<circle cx='892' cy='297' r='6'/>
+<circle cx='752' cy='317' r='6'/>
+<circle cx='772' cy='317' r='6'/>
+<circle cx='792' cy='317' r='6'/>
+<circle cx='812' cy='317' r='6'/>
+<circle cx='832' cy='317' r='6'/>
+<circle cx='852' cy='317' r='6'/>
+<circle cx='872' cy='317' r='6'/>
+<circle cx='892' cy='317' r='6'/>
+<circle cx='752' cy='337' r='6'/>
+<circle cx='772' cy='337' r='6'/>
+<circle cx='792' cy='337' r='6'/>
+<circle cx='812' cy='337' r='6'/>
+<circle cx='832' cy='337' r='6'/>
+<circle cx='852' cy='337' r='6'/>
+<circle cx='872' cy='337' r='6'/>
+<circle cx='892' cy='337' r='6'/>
+<circle cx='752' cy='357' r='6'/>
+<circle cx='772' cy='357' r='6'/>
+<circle cx='792' cy='357' r='6'/>
+<circle cx='812' cy='357' r='6'/>
+<circle cx='832' cy='357' r='6'/>
+<circle cx='852' cy='357' r='6'/>
+<circle cx='872' cy='357' r='6'/>
+<circle cx='892' cy='357' r='6'/>
+<circle cx='752' cy='377' r='6'/>
+<circle cx='772' cy='377' r='6'/>
+<circle cx='792' cy='377' r='6'/>
+<circle cx='812' cy='377' r='6'/>
+<circle cx='832' cy='377' r='6'/>
+<circle cx='852' cy='377' r='6'/>
+<circle cx='872' cy='377' r='6'/>
+<circle cx='892' cy='377' r='6'/>
+<text x='822' y='433'>边 8　添 64 人</text>
+</g><g fill='#187562'>
+<circle cx='782' cy='516' r='6'/>
+<circle cx='802' cy='516' r='6'/>
+<circle cx='822' cy='516' r='6'/>
+<circle cx='842' cy='516' r='6'/>
+<circle cx='862' cy='516' r='6'/>
+<circle cx='772' cy='534' r='6'/>
+<circle cx='792' cy='534' r='6'/>
+<circle cx='812' cy='534' r='6'/>
+<circle cx='832' cy='534' r='6'/>
+<circle cx='852' cy='534' r='6'/>
+<circle cx='872' cy='534' r='6'/>
+<circle cx='762' cy='552' r='6'/>
+<circle cx='782' cy='552' r='6'/>
+<circle cx='802' cy='552' r='6'/>
+<circle cx='822' cy='552' r='6'/>
+<circle cx='842' cy='552' r='6'/>
+<circle cx='862' cy='552' r='6'/>
+<circle cx='882' cy='552' r='6'/>
+<circle cx='752' cy='570' r='6'/>
+<circle cx='772' cy='570' r='6'/>
+<circle cx='792' cy='570' r='6'/>
+<circle cx='812' cy='570' r='6'/>
+<circle cx='832' cy='570' r='6'/>
+<circle cx='852' cy='570' r='6'/>
+<circle cx='872' cy='570' r='6'/>
+<circle cx='892' cy='570' r='6'/>
+<circle cx='742' cy='588' r='6'/>
+<circle cx='762' cy='588' r='6'/>
+<circle cx='782' cy='588' r='6'/>
+<circle cx='802' cy='588' r='6'/>
+<circle cx='822' cy='588' r='8' fill='#bc472e'/>
+<circle cx='842' cy='588' r='6'/>
+<circle cx='862' cy='588' r='6'/>
+<circle cx='882' cy='588' r='6'/>
+<circle cx='902' cy='588' r='6'/>
+<circle cx='752' cy='606' r='6'/>
+<circle cx='772' cy='606' r='6'/>
+<circle cx='792' cy='606' r='6'/>
+<circle cx='812' cy='606' r='6'/>
+<circle cx='832' cy='606' r='6'/>
+<circle cx='852' cy='606' r='6'/>
+<circle cx='872' cy='606' r='6'/>
+<circle cx='892' cy='606' r='6'/>
+<circle cx='762' cy='624' r='6'/>
+<circle cx='782' cy='624' r='6'/>
+<circle cx='802' cy='624' r='6'/>
+<circle cx='822' cy='624' r='6'/>
+<circle cx='842' cy='624' r='6'/>
+<circle cx='862' cy='624' r='6'/>
+<circle cx='882' cy='624' r='6'/>
+<circle cx='772' cy='642' r='6'/>
+<circle cx='792' cy='642' r='6'/>
+<circle cx='812' cy='642' r='6'/>
+<circle cx='832' cy='642' r='6'/>
+<circle cx='852' cy='642' r='6'/>
+<circle cx='872' cy='642' r='6'/>
+<circle cx='782' cy='660' r='6'/>
+<circle cx='802' cy='660' r='6'/>
+<circle cx='822' cy='660' r='6'/>
+<circle cx='842' cy='660' r='6'/>
+<circle cx='862' cy='660' r='6'/>
+<text x='822' y='718'>周 24　添 61 人</text>
+</g>
+<rect x='988' y='146' width='368' height='580' rx='12' fill='#eaf0e6'/><text x='1172' y='201' class='h'>只数每日的圆心</text>
+<text x='1172' y='241' class='n'>朱点为新到　青点为留册</text><path d='M1020 608H1324' stroke='#b8c9bc'/><g fill='#488174'>
+<g fill='#bc472e'>
+<circle cx='1032' cy='285' r='6'/>
+</g>
+<circle cx='1032' cy='305' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1052' cy='305' r='6'/>
+</g>
+<circle cx='1032' cy='325' r='6'/>
+<circle cx='1052' cy='325' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1072' cy='325' r='6'/>
+</g>
+<circle cx='1032' cy='345' r='6'/>
+<circle cx='1052' cy='345' r='6'/>
+<circle cx='1072' cy='345' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1092' cy='345' r='6'/>
+</g>
+<circle cx='1032' cy='365' r='6'/>
+<circle cx='1052' cy='365' r='6'/>
+<circle cx='1072' cy='365' r='6'/>
+<circle cx='1092' cy='365' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1112' cy='365' r='6'/>
+</g>
+<circle cx='1032' cy='385' r='6'/>
+<circle cx='1052' cy='385' r='6'/>
+<circle cx='1072' cy='385' r='6'/>
+<circle cx='1092' cy='385' r='6'/>
+<circle cx='1112' cy='385' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1132' cy='385' r='6'/>
+</g>
+<circle cx='1032' cy='405' r='6'/>
+<circle cx='1052' cy='405' r='6'/>
+<circle cx='1072' cy='405' r='6'/>
+<circle cx='1092' cy='405' r='6'/>
+<circle cx='1112' cy='405' r='6'/>
+<circle cx='1132' cy='405' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1152' cy='405' r='6'/>
+</g>
+<circle cx='1032' cy='425' r='6'/>
+<circle cx='1052' cy='425' r='6'/>
+<circle cx='1072' cy='425' r='6'/>
+<circle cx='1092' cy='425' r='6'/>
+<circle cx='1112' cy='425' r='6'/>
+<circle cx='1132' cy='425' r='6'/>
+<circle cx='1152' cy='425' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1172' cy='425' r='6'/>
+</g>
+<circle cx='1032' cy='445' r='6'/>
+<circle cx='1052' cy='445' r='6'/>
+<circle cx='1072' cy='445' r='6'/>
+<circle cx='1092' cy='445' r='6'/>
+<circle cx='1112' cy='445' r='6'/>
+<circle cx='1132' cy='445' r='6'/>
+<circle cx='1152' cy='445' r='6'/>
+<circle cx='1172' cy='445' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1192' cy='445' r='6'/>
+</g>
+<circle cx='1032' cy='465' r='6'/>
+<circle cx='1052' cy='465' r='6'/>
+<circle cx='1072' cy='465' r='6'/>
+<circle cx='1092' cy='465' r='6'/>
+<circle cx='1112' cy='465' r='6'/>
+<circle cx='1132' cy='465' r='6'/>
+<circle cx='1152' cy='465' r='6'/>
+<circle cx='1172' cy='465' r='6'/>
+<circle cx='1192' cy='465' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1212' cy='465' r='6'/>
+</g>
+<circle cx='1032' cy='485' r='6'/>
+<circle cx='1052' cy='485' r='6'/>
+<circle cx='1072' cy='485' r='6'/>
+<circle cx='1092' cy='485' r='6'/>
+<circle cx='1112' cy='485' r='6'/>
+<circle cx='1132' cy='485' r='6'/>
+<circle cx='1152' cy='485' r='6'/>
+<circle cx='1172' cy='485' r='6'/>
+<circle cx='1192' cy='485' r='6'/>
+<circle cx='1212' cy='485' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1232' cy='485' r='6'/>
+</g>
+<circle cx='1032' cy='505' r='6'/>
+<circle cx='1052' cy='505' r='6'/>
+<circle cx='1072' cy='505' r='6'/>
+<circle cx='1092' cy='505' r='6'/>
+<circle cx='1112' cy='505' r='6'/>
+<circle cx='1132' cy='505' r='6'/>
+<circle cx='1152' cy='505' r='6'/>
+<circle cx='1172' cy='505' r='6'/>
+<circle cx='1192' cy='505' r='6'/>
+<circle cx='1212' cy='505' r='6'/>
+<circle cx='1232' cy='505' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1252' cy='505' r='6'/>
+</g>
+<circle cx='1032' cy='525' r='6'/>
+<circle cx='1052' cy='525' r='6'/>
+<circle cx='1072' cy='525' r='6'/>
+<circle cx='1092' cy='525' r='6'/>
+<circle cx='1112' cy='525' r='6'/>
+<circle cx='1132' cy='525' r='6'/>
+<circle cx='1152' cy='525' r='6'/>
+<circle cx='1172' cy='525' r='6'/>
+<circle cx='1192' cy='525' r='6'/>
+<circle cx='1212' cy='525' r='6'/>
+<circle cx='1232' cy='525' r='6'/>
+<circle cx='1252' cy='525' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1272' cy='525' r='6'/>
+</g>
+<circle cx='1032' cy='545' r='6'/>
+<circle cx='1052' cy='545' r='6'/>
+<circle cx='1072' cy='545' r='6'/>
+<circle cx='1092' cy='545' r='6'/>
+<circle cx='1112' cy='545' r='6'/>
+<circle cx='1132' cy='545' r='6'/>
+<circle cx='1152' cy='545' r='6'/>
+<circle cx='1172' cy='545' r='6'/>
+<circle cx='1192' cy='545' r='6'/>
+<circle cx='1212' cy='545' r='6'/>
+<circle cx='1232' cy='545' r='6'/>
+<circle cx='1252' cy='545' r='6'/>
+<circle cx='1272' cy='545' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1292' cy='545' r='6'/>
+</g>
+<circle cx='1032' cy='565' r='6'/>
+<circle cx='1052' cy='565' r='6'/>
+<circle cx='1072' cy='565' r='6'/>
+<circle cx='1092' cy='565' r='6'/>
+<circle cx='1112' cy='565' r='6'/>
+<circle cx='1132' cy='565' r='6'/>
+<circle cx='1152' cy='565' r='6'/>
+<circle cx='1172' cy='565' r='6'/>
+<circle cx='1192' cy='565' r='6'/>
+<circle cx='1212' cy='565' r='6'/>
+<circle cx='1232' cy='565' r='6'/>
+<circle cx='1252' cy='565' r='6'/>
+<circle cx='1272' cy='565' r='6'/>
+<circle cx='1292' cy='565' r='6'/>
+<g fill='#bc472e'>
+<circle cx='1312' cy='565' r='6'/>
+</g>
+<text x='1172' y='655' class='h'>15 人 · 120 人日</text><text x='1172' y='701'>每人每日四升，共 480 升</text>
+</g></g><text x='44' y='804' font-size='23' fill='#a13c28'>「加心箭一隻」</text><text x='244' y='804'>若每天漏一心，十五日就少算 15 人，少发 480 升米。</text><text x='1356' y='804' text-anchor='end' class='n'>圆排按六隅逐圈点数</text></g></svg>
