@@ -690,7 +690,13 @@ module Suan
   def self.check_fields(lu)
     require_relative '机读'
     machine = Machine.new(lu)
+    # 东、南求高 24，西、北求高 48。两边各自能开尽，不能据此合成一块田。
+    %w[base alt].each do |mode|
+      r=machine.answer('fn'=>'拨换截田','values'=>[2,[26,50,14,34,5,7]],'mode'=>mode)
+      abort '拨换截田两侧异高仍获放行' unless r[:status]=='stopped' && r[:output].include?('尺寸或积不合原题')
+    end
     [
+      [1,[50,10,15,4],%w[25 16]],
       [2,[26,25,14,17,5,7],%w[31 12]],
       [9,[174,116,675,2],%w[15 45 1]],
       [13,[210,50,92,12705,10075,4325,2715,2],%w[105 71 65 84 25 89 15 92]],
