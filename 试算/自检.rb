@@ -157,6 +157,8 @@ module Suan
       ['寻针',%w[5 -12 5 5],'base','[4, 24, 24, 160, 5]'],
       ['守维',%w[9],'base','[1, 2112, 90, 5]'],
       ['叠积',%w[3],'base','[8, 21, 14167, 15120, 14167, 30240]'],
+      ['约分',%w[1800 3],'both',"[600, 1]\n[600, 1]"],
+      ['约分',%w[3 -1800],'alt','[-1, 600]'],
       ['约分',%w[18 27],'base','[2, 3]'],
       ['约分',%w[18 28],'base','[9, 14]'],
       ['约分',%w[300000000000000003 600000000000000006],'base','[1, 2]'],
@@ -168,9 +170,11 @@ module Suan
       abort "#{fn} 实得有异 #{result[:output]}" unless result[:ok] && result[:output] == expected
       puts "过  #{fn}  #{values.join(' | ').tr("\n",'；')}  →  #{result[:output].gsub("\n",'、')}"
     end
-    stop = run(lu,script(by_name.fetch('约分'),%w[17 0],'base'))
-    abort '未见原术拒绝零母。' if stop[:ok] || !stop[:output].include?('约分术：母为零')
-    puts '过  零母交约分术停算'
+    %w[base alt].each do |mode|
+      stop = run(lu,script(by_name.fetch('约分'),%w[17 0],mode))
+      abort "约分 #{mode} 未拒绝零母。" if stop[:ok] || !stop[:output].include?('约分术：母为零')
+    end
+    puts '过  原术与先约均拒绝零母'
     [
       ['约分',["2\n兑 0",'7']], ['约分',%w[1.5 3]], ['约分',[1,'3']],
       ['约分',%w[9223372036854775808 1]], ['约分',['','2']], ['合分',['1,,2']],
