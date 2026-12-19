@@ -157,7 +157,8 @@ module Suan
         end
         sleep 0.04
       end
-      output = File.binread(log,262144).force_encoding('UTF-8').scrub.gsub(/\e\[[0-9;]*m/,'').strip
+      # 指定长度读空文件会得到 nil。保留已判定的超时或限量，否则报无实得。
+      output = (File.binread(log,262144) || String.new).force_encoding('UTF-8').scrub.gsub(/\e\[[0-9;]*m/,'').strip
       stop ||= '本次输出超过 256 KiB。' if File.size(log) > 262144
       ok = !stop && pair.last.success? && !output.empty?
       output = '香炉没有返回实得。' if output.empty?

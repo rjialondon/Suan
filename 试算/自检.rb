@@ -21,7 +21,15 @@ module Suan
     puts "过  古术 #{names.size} 篇，篇名、引字与底稿行号相合"
   end
 
+  # 真跑一卷无输出的道码。即使香炉正常退出，也不能把空当作答案。
+  def self.check_empty(lu)
+    r = run(lu,"震 卷首 展\n乾 \"空卷\" 1\n艮 卷终\n")
+    abort "空卷停因有异。#{r[:output]}" unless !r[:ok] && r[:output] == '香炉没有返回实得。'
+    puts '过  无输出时明报无实得'
+  end
+
   def self.check(lu)
+    check_empty(lu)
     items = catalog
     check_names(items)
     by_name = items.map { |m| [m[:fn], m] }.to_h
