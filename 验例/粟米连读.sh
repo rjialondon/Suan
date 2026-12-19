@@ -107,7 +107,31 @@ FILENAME ~ /^验例\/(经率术|其率术|反其率术)\.tsv$/ {
     notes[n]=$9 "。" $10 "。<br>还制　" $11 "。"
     next
 }
+FILENAME=="底稿.sha256" {
+    path=$0
+    sub(/^[0-9a-f]+  /,"",path)
+    title=path
+    sub(/^文本底稿\//,"",title)
+    sub(/\.md$/,"",title)
+    if (path in catalog) fail("底稿清单重列 " path)
+    catalog[path]="<a href=\"" path "\">" title "</a>"
+    books++
+    next
+}
 FILENAME=="开卷.html" {
+    if (index($0,"<section id=\"books\">")) inbooks=1
+    if (inbooks) {
+        nav=nav $0
+        if (index($0,"</nav>")) {
+            directory++
+            inbooks=0
+            sub(/<\/nav>.*/,"",nav)
+            for (path in catalog)
+                if (!index(nav,catalog[path])) fail("开卷页底稿缺名或路径不合 " path)
+            if (gsub(/<a href=/,"&",nav)!=books || books!=14 || !index(nav,"<h2>底稿十四种</h2>"))
+                fail("开卷页题头与底稿清单应逐一相合")
+        }
+    }
     if (index($0,"<details id=\"p")) {
         card++
         if (!index($0,"<details id=\"p" card "\"")) fail("开卷序号不合")
@@ -126,10 +150,11 @@ FILENAME=="开卷.html" {
     }
 }
 END {
+    if (directory!=1) fail("开卷页应有一处底稿目录")
     if (m!=20 || placed!=m || r!=20 || n!=46 || cnt!=n || call!=31 || card!=n || labels!=n || asked!=n || arts!=n || readings!=15 || rows!=5)
         fail("须对上二十物、四十六问、换率验卷和开卷页")
     if (bad) exit 1
     print "粟米连读  " r " 物  " n " 问"
 }
 ' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米列率.dao \
-    验例/粟米问次.md 验例/经率术.tsv 验例/其率术.tsv 验例/反其率术.tsv 开卷.html
+    验例/粟米问次.md 验例/经率术.tsv 验例/其率术.tsv 验例/反其率术.tsv 底稿.sha256 开卷.html
