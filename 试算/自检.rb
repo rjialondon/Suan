@@ -362,7 +362,11 @@ module Suan
       ['左右逢元',[1,[240,63,4]],%w[20 21 29]],
       ['左右逢元',[2,[16,34]],%w[8 15 17]],
       ['左右逢元',[3,[46,3]],%w[3 4]],
+      ['左右逢元',[3,[966,63]],%w[3 4]],
+      ['左右逢元',[4,[1]],%w[3 4]],
       ['左右逢元',[5,[24]],%w[80 4 20]],
+      ['左右逢元',[5,[549]],%w[810 9 90]],
+      ['左右逢元',[6,[15,1]],%w[4 6]],
       ['左右逢元',[8,[38,36]],%w[1 18 4 6]],
       ['左右逢元',[9,[28,11,18]],%w[4 8]],
       ['左右逢元',[16,[2]],%w[5 6 11 1]],
@@ -382,6 +386,8 @@ module Suan
         r[:result]['base']==base && r[:result]['alt']==(alt || base)
     end
     %w[base alt].each do |mode|
+      r=machine.answer('fn'=>'左右逢元','values'=>[5,[780]],'mode'=>mode)
+      abort "五问直积越界未分报 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('有合题整田，直积超出本问天元范围')
       r=machine.answer('fn'=>'左右逢元','values'=>[20,[10,8]],'mode'=>mode)
       abort "二十问不应接受空因子根 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('界内无合题正整解')
     end
