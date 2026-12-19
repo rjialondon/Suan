@@ -1,0 +1,100 @@
+震 卷首 展
+# 一格长一升，十六个图中单位。画每店添倍后的酒，饮与留恰好分掉整条。
+家人 "歌" "../术/或问歌彖术.dao"
+离 "走四店" 歌 "游春逐店先约"
+离 "问出门" 歌 "或问歌彖"
+益 "取" "列" "位" {
+    召 "果" 【巽为风卦】 项 列 位
+}
+益 "读升" "子" "母" {
+    艮 母 == 1 {
+        乾 "果" 子
+    } 不然 {
+        召 "果" 【离为火卦】 拼 子 "/" 母
+    }
+}
+益 "条长" "子" "母" {
+    震 "子" * 16
+    子 除 母 = "果" "余"
+    讼 余 == 0
+}
+益 "画店" "账" "次" "纵" "名" "饮" {
+    乾 "位" 次
+    震 "位" * 2
+    召 取 账 位 = "来子"
+    震 "位" + 1
+    召 取 账 位 = "来母"
+    震 "位" + 1
+    召 取 账 位 = "留子"
+    震 "位" + 1
+    召 取 账 位 = "留母"
+    召 读升 来子 来母 = "来"
+    召 读升 留子 留母 = "去"
+    召 条长 来子 来母 = "全"
+    震 "全" * 2
+    召 条长 留子 留母 = "青"
+    乾 "赭" 饮
+    震 "赭" * 16
+    乾 "并" 青
+    震 "并" + 赭
+    讼 并 == 全
+    乾 "分界" 358
+    震 "分界" + 赭
+    乾 "末" 分界
+    震 "末" + 青
+    震 "末" + 18
+    召 "行" 【离为火卦】 拼 "<g transform='translate(0 " 纵 ")'>"
+    兑 行
+    召 "店" 【离为火卦】 拼 "<text x='55' y='10' font-size='26' font-family='Songti SC,Noto Serif CJK SC,serif'>" 名 "</text>"
+    兑 店
+    召 "量" 【离为火卦】 拼 "<text x='248' y='10' font-weight='bold' font-size='29' text-anchor='end'>" 来 "</text>"
+    兑 量
+    兑 "<path d='M278 0H331 M324 -7L331 0L324 7' stroke='#78928b' stroke-width='2' fill='none'/>"
+    召 "杯" 【离为火卦】 拼 "<rect x='358' y='-23' width='" 赭 "' height='46' fill='#c46838'/>"
+    兑 杯
+    艮 青 > 0 {
+        召 "余酒" 【离为火卦】 拼 "<rect x='" 分界 "' y='-23' width='" 青 "' height='46' fill='#10675e'/>"
+        兑 余酒
+    }
+    召 "格" 【离为火卦】 拼 "<rect x='358' y='-23' width='" 全 "' height='46' fill='url(#tick)'/>"
+    兑 格
+    召 "辞" 【离为火卦】 拼 "<text x='" 末 "' y='10' font-size='29' font-weight='bold' fill='#10675e'>" 去 " 升</text>"
+    兑 辞
+    兑 "</g>"
+}
+小畜 "饮列" 19 19 19 19
+召 走四店 饮列 = "账"
+小畜 "题" 19 4
+召 问出门 4 题 = "始"
+召 取 始 0 = "子"
+召 取 始 1 = "母"
+召 取 账 0 = "初子"
+召 取 账 1 = "初母"
+讼 初子 == 子
+讼 初母 == 母
+召 读升 子 母 = "初"
+兑 "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 740' width='1200' height='740' role='img' aria-labelledby='题 说'>"
+兑 "<title id='题'>一壶酒走四店</title><desc id='说'>每店先把酒添至两倍，再饮十九升。四条酒量按升同尺画，赭色是喝掉的酒，青色是带往下一店的余酒。第四店酒尽。</desc>"
+兑 "<defs><pattern id='tick' width='16' height='46' patternUnits='userSpaceOnUse' x='358' y='-23'><path d='M0 0V46' stroke='#fcfbf6' stroke-opacity='.42' stroke-width='1.5'/></pattern></defs>"
+兑 "<rect width='1200' height='740' fill='#fbf8ef'/><g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' fill='#183f3b' font-size='21'>"
+兑 "<path d='M52 44h6v44h-6z' fill='#b85227'/><text x='79' y='82' font-size='42' font-family='Songti SC,Noto Serif CJK SC,serif' font-weight='bold'>一壶酒走四店</text>"
+兑 "<text x='1148' y='76' text-anchor='end' fill='#647d77'>四元玉鉴　/　或问歌彖　第四问</text>"
+兑 "<path d='M52 118H1148 M52 613H1148' stroke='#aec2b9'/><g fill='#526d67'>"
+兑 "<text x='55' y='166'>店次</text><text x='248' y='166' text-anchor='end'>入店前（升）</text>"
+兑 "<text x='358' y='166'>添至两倍　·　一格一升</text></g>"
+兑 "<rect x='723' y='149' width='17' height='17' fill='#c46838'/><text x='756' y='166'>饮去十九升</text><rect x='940' y='149' width='17' height='17' fill='#10675e'/><text x='973' y='166'>余酒入下一店</text>"
+小畜 "次序" "一店" "二店" "三店" "四店"
+乾 "次" 0
+乾 "纵" 241
+复 {
+    艮 次 == 4 { 破 }
+    召 取 次序 次 = "名"
+    召 取 饮列 次 = "饮"
+    召 画店 账 次 纵 名 饮
+    震 "次" + 1
+    震 "纵" + 100
+}
+兑 "<text x='54' y='683' font-size='24' font-weight='bold' fill='#ac4f23'>倒着算</text><text x='171' y='683' font-size='23'>从空壶起，每次还十九升，再折半。如此四次。</text>"
+召 "末行" 【离为火卦】 拼 "<text x='1148' y='684' text-anchor='end' font-size='31' font-weight='bold'>出门酒　" 初 " 升</text></g></svg>"
+兑 末行
+艮 卷终

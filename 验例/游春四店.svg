@@ -1,0 +1,47 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 740' width='1200' height='740' role='img' aria-labelledby='题 说'>
+<title id='题'>一壶酒走四店</title><desc id='说'>每店先把酒添至两倍，再饮十九升。四条酒量按升同尺画，赭色是喝掉的酒，青色是带往下一店的余酒。第四店酒尽。</desc>
+<defs><pattern id='tick' width='16' height='46' patternUnits='userSpaceOnUse' x='358' y='-23'><path d='M0 0V46' stroke='#fcfbf6' stroke-opacity='.42' stroke-width='1.5'/></pattern></defs>
+<rect width='1200' height='740' fill='#fbf8ef'/><g font-family='PingFang SC,Noto Sans CJK SC,sans-serif' fill='#183f3b' font-size='21'>
+<path d='M52 44h6v44h-6z' fill='#b85227'/><text x='79' y='82' font-size='42' font-family='Songti SC,Noto Serif CJK SC,serif' font-weight='bold'>一壶酒走四店</text>
+<text x='1148' y='76' text-anchor='end' fill='#647d77'>四元玉鉴　/　或问歌彖　第四问</text>
+<path d='M52 118H1148 M52 613H1148' stroke='#aec2b9'/><g fill='#526d67'>
+<text x='55' y='166'>店次</text><text x='248' y='166' text-anchor='end'>入店前（升）</text>
+<text x='358' y='166'>添至两倍　·　一格一升</text></g>
+<rect x='723' y='149' width='17' height='17' fill='#c46838'/><text x='756' y='166'>饮去十九升</text><rect x='940' y='149' width='17' height='17' fill='#10675e'/><text x='973' y='166'>余酒入下一店</text>
+<g transform='translate(0 241)'>
+<text x='55' y='10' font-size='26' font-family='Songti SC,Noto Serif CJK SC,serif'>一店</text>
+<text x='248' y='10' font-weight='bold' font-size='29' text-anchor='end'>285/16</text>
+<path d='M278 0H331 M324 -7L331 0L324 7' stroke='#78928b' stroke-width='2' fill='none'/>
+<rect x='358' y='-23' width='304' height='46' fill='#c46838'/>
+<rect x='662' y='-23' width='266' height='46' fill='#10675e'/>
+<rect x='358' y='-23' width='570' height='46' fill='url(#tick)'/>
+<text x='946' y='10' font-size='29' font-weight='bold' fill='#10675e'>133/8 升</text>
+</g>
+<g transform='translate(0 341)'>
+<text x='55' y='10' font-size='26' font-family='Songti SC,Noto Serif CJK SC,serif'>二店</text>
+<text x='248' y='10' font-weight='bold' font-size='29' text-anchor='end'>133/8</text>
+<path d='M278 0H331 M324 -7L331 0L324 7' stroke='#78928b' stroke-width='2' fill='none'/>
+<rect x='358' y='-23' width='304' height='46' fill='#c46838'/>
+<rect x='662' y='-23' width='228' height='46' fill='#10675e'/>
+<rect x='358' y='-23' width='532' height='46' fill='url(#tick)'/>
+<text x='908' y='10' font-size='29' font-weight='bold' fill='#10675e'>57/4 升</text>
+</g>
+<g transform='translate(0 441)'>
+<text x='55' y='10' font-size='26' font-family='Songti SC,Noto Serif CJK SC,serif'>三店</text>
+<text x='248' y='10' font-weight='bold' font-size='29' text-anchor='end'>57/4</text>
+<path d='M278 0H331 M324 -7L331 0L324 7' stroke='#78928b' stroke-width='2' fill='none'/>
+<rect x='358' y='-23' width='304' height='46' fill='#c46838'/>
+<rect x='662' y='-23' width='152' height='46' fill='#10675e'/>
+<rect x='358' y='-23' width='456' height='46' fill='url(#tick)'/>
+<text x='832' y='10' font-size='29' font-weight='bold' fill='#10675e'>19/2 升</text>
+</g>
+<g transform='translate(0 541)'>
+<text x='55' y='10' font-size='26' font-family='Songti SC,Noto Serif CJK SC,serif'>四店</text>
+<text x='248' y='10' font-weight='bold' font-size='29' text-anchor='end'>19/2</text>
+<path d='M278 0H331 M324 -7L331 0L324 7' stroke='#78928b' stroke-width='2' fill='none'/>
+<rect x='358' y='-23' width='304' height='46' fill='#c46838'/>
+<rect x='358' y='-23' width='304' height='46' fill='url(#tick)'/>
+<text x='680' y='10' font-size='29' font-weight='bold' fill='#10675e'>0 升</text>
+</g>
+<text x='54' y='683' font-size='24' font-weight='bold' fill='#ac4f23'>倒着算</text><text x='171' y='683' font-size='23'>从空壶起，每次还十九升，再折半。如此四次。</text>
+<text x='1148' y='684' text-anchor='end' font-size='31' font-weight='bold'>出门酒　285/16 升</text></g></svg>
