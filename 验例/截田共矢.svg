@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1320' height='646' viewBox='0 0 1320 646' role='img' aria-labelledby='题 说'>
+<title id='题'>两弦之间的地怎样算</title><desc id='说'>拨换截田第十六问。甲从弧背截取，乙得两弦之间。用共矢量出整弧的积，再扣甲积。</desc>
+<rect width='1320' height='646' fill='#fcf8ef'/><g fill='#163f3b' font-family='PingFang SC,Noto Sans CJK SC,sans-serif'>
+<text x='54' y='50' font-size='20' fill='#996027'>《四元玉鉴》卷中　／　拨换截田　第十六问</text><text x='54' y='105' font-size='40' font-weight='bold'>两弦之间的地怎样算？</text>
+<text x='1266' y='99' font-size='21' text-anchor='end'>长度用步　·　面积用积步</text><path d='M54 132 H1266 M789 164 V466' stroke='#c1c8b8' stroke-width='1.5'/>
+<path d='M84 371 A405 405 0 0 1 732 371 Z' fill='#f3c77c' stroke='#174744' stroke-width='2.5'/>
+<path d='M165 290 A405 405 0 0 1 651 290 Z' fill='#0c7367' stroke='#174744' stroke-width='2.5'/>
+<path stroke='#f9f6ec' stroke-width='2' stroke-dasharray='5 4' d='M408 209 V290'/><path stroke='#714a1e' stroke-width='2' stroke-dasharray='5 4' d='M408 290 V371'/>
+<path d='M73 249 H127 L165 290' fill='none' stroke='#0c7367' stroke-width='2'/><circle cx='165' cy='290' r='4' fill='#0c7367'/>
+<path d='M84 371 V420 M732 371 V420 M84 407 H320 M495 407 H732' fill='none' stroke='#906329' stroke-width='1.8'/>
+<text x='74' y='236' text-anchor='start' fill='#0c7367' font-size='24'>甲弦 54</text>
+<text x='408' y='416' text-anchor='middle' fill='#724d1c' font-size='25'>乙弦 72</text>
+<text x='385' y='263' text-anchor='end' fill='#ffffff' font-size='25'>甲矢 9</text>
+<text x='385' y='341' text-anchor='end' fill='#533912' font-size='25'>乙矢 9</text>
+<text x='408' y='472' text-anchor='middle' fill='#163f3b' font-size='24'>共矢 9 + 9 = 18</text>
+<g font-size='22' font-weight='bold'><text x='831' y='200' fill='#0c7367'>甲　从弧背到第一弦</text><text x='831' y='306'>甲乙共截　从弧背到第二弦</text><text x='831' y='412' fill='#86531a'>乙　只取两弦之间</text></g>
+<text x='831' y='244' text-anchor='start' fill='#163f3b' font-size='29'>9 × (54 + 9) ÷ 2 = 283½</text>
+<text x='831' y='350' text-anchor='start' fill='#163f3b' font-size='29'>18 × (72 + 18) ÷ 2 = 810</text>
+<text x='831' y='456' text-anchor='start' fill='#163f3b' font-size='29'>810 − 283½ = 526½</text>
+<rect x='54' y='507' width='1212' height='76' rx='6' fill='#f2e8d9'/><text x='79' y='554' font-size='23' fill='#8c3926' font-weight='bold'>若把乙矢当共矢</text>
+<text x='327' y='554' text-anchor='start' fill='#7c382b' font-size='25'>9 × (72 + 9) ÷ 2 = 364½，少算 162 积步。</text>
+<text x='54' y='620' font-size='18' fill='#476360'>图按弦矢等尺绘制。地积依《九章算术》弧田旧术取概数。</text></g></svg>
