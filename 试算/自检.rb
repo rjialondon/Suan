@@ -322,9 +322,9 @@ module Suan
     end
     %w[base alt].each do |mode|
       r=machine.answer('fn'=>'三才变通','values'=>[7,[1,2,1]],'mode'=>mode)
-      abort "七问原字不应暗补幂 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('七问原字无正有理边')
+      abort "七问选择字本无幂不应暗换夹行 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('七问按字本无幂读无正有理边')
     end
-    puts '过  三才变通，原字与补幂、换数双根、十二次式'
+    puts '过  三才变通，字本与夹行、换数双根、十二次式'
   end
 
   def self.check_meeting(lu)
