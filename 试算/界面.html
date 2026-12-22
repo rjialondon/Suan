@@ -335,7 +335,7 @@ function choose(item){
   texts('meaning',extra[item.fn]||item.meaning);
   texts('citation',item.rule);texts('from',item.book);texts('units',item.units);texts('limits',item.limits);
   texts('originLabel',item.category==='今术'?'命题、单位与停算条件':'原文、单位与停算条件');
-  texts('filename','查看'+item.kind+'篇 · 道码/'+item.folder+'/'+item.file+'.dao');
+  texts('filename','查看'+item.kind+'篇 · 道码/'+item.folder+'/'+item.entry);
   $('source').open=false;texts('src','');
   const baseLabel='原'+item.kind;
   $('mode').querySelector('[value="base"]').textContent=baseLabel;
@@ -356,6 +356,7 @@ function choose(item){
   });
   let hint='填整数，分数分填子、母';
   if(item.fields.some(f=>f.kind==='list'))hint='各项以空格或逗号分开';
+  if(item.fn==='分和求边')hint='每行填句和子、母、股和子、母、实步，以空格分开。减项的子写负数';
   if(item.fields.some(f=>f.title==='诸分'))hint='分子、分母成对填，用空格分开';
   if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';
   if(item.file==='筹算乘除法')hint='高位在前，每位之间留空格';
@@ -389,7 +390,7 @@ form.onsubmit=async e=>{
   const input=values.map((s,i)=>item.fields[i].title+' '+s.replace(/\n/g,'；')).join(' · ');
   resetOutput();const turn=version;
   busy=true;$('run').disabled=true;texts('live','本机香炉 · 忙');
-  texts('state','香炉试算中…');texts('info','正在执行 '+item.file+'.dao');
+  texts('state','香炉试算中…');texts('info','正在执行 '+item.entry);
   const start=Date.now(), timer=setInterval(()=>{if(turn===version)texts('timing',Math.floor((Date.now()-start)/1000)+' 秒')},1000);
   try{
     const data=await request('/run',{id:item.id,mode,values});

@@ -198,6 +198,9 @@ BEGIN {
     source["玉如二"]="四元玉鉴 421-423 425-425"
     mingle["玉如二"]="一册60右–62左|10589 1 33 1 1|三角底子|15|15/1|2846835,-608439,18865,603→24982344,-2606652,78562,-603→177652224,-13902144,314248,-1809→22206528,-3475536,157124,-1809→952104888,-42575316,549934,-1809→3473536,-644360,17056,603→35279125,-3555625,51685,603→2257864,-568900,20674,603→3473536,-644360,17056,603"
     source["启八角"]="算学启蒙 39-40 41-41"
+    source["启226"]="算学启蒙·卷下 125-126 127-127"
+    source["启227"]="算学启蒙·卷下 128-129 130-130"
+    source["启230"]="算学启蒙·卷下 137-138 139-139"
     pile["启八角"]="二册6左–7右|28|16|9408,3840,240"
     source["玉朝一"]="四元玉鉴 1401-1401 1403-1403"
     meeting["玉朝一"]="二册78右|5 3 1 3 4 2|句|6|6|39360,74080,5520,-280,-264,-30,-1|6,3,4,5,0|平长和较，步|和较得股，代入立方，二句为物元|弦较较与黄方相并|1|立方与平方都还正边验|39360,74080,5520,-280,-264,-30,-1|開數"
@@ -621,6 +624,7 @@ BEGIN {
     cross["玉错八"]="一册66右–66左|1698 157 4|開方數|36|3/1|-10188,1884,10488,2072,225,-450,-75"
     source["玉错九"]="四元玉鉴 475-477 479-479"
     cross["玉错九"]="一册66左–67右|2304 1 18 2|開方數|12|2/1|-1152,0,0,-56,30,19,6,1"
+    source["张鸡一"]="張丘建算經 1365-1378 1379-1405"
     source["孙01"]="孙子算经 571-572 573-577"
     source["孙02"]="孙子算经 126-126 127-132"
     source["孙03"]="孙子算经 133-134 135-142"
@@ -756,6 +760,28 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
         t=t line
     }
     close(path)
+    if ($1=="启226" || $1=="启227") {
+        if ($1 in elsewhere || k!=r[2]+0 || t!=$ask "答曰" $ans || $(col["答面母"])!=1) fail("布商问答或面母有异")
+        if ($1=="启226" && ($(col["正本页"])!="三册26右–26左" || $(col["答面子"])!=64 ||
+            $(col["并验·方法"])!="600,124" || $(col["并验·余实"])!="496,0")) fail("平方布商有异")
+        if ($1=="启227" && ($(col["正本页"])!="三册26左–27右" || $(col["答面子"])!=26 ||
+            $(col["并验·方法"])!="4000,1596" || $(col["并验·余实"])!="9576,0")) fail("立方布商有异")
+        elsewhere[$1]=1
+        qmDigit++
+        return
+    }
+    if ($1=="启230") {
+        if ($1 in elsewhere || k!=138 || t!=$ask "答曰" $ans || $(col["正本页"])!="三册28右–28左" ||
+            $(col["答面子"])!=163 || $(col["答面母"])!=5 || $(col["并验·定实"])!="705911761/625" ||
+            $(col["并验·余积"])!="0") fail("开三乘方问答、页位或定实有异")
+        k=0
+        while (k<139 && (getline line < path)>0) k++
+        close(path)
+        if (k!=139 || !index(line,"三乘方開之得一百六十三") || !index(line,"開三乘方而一得五")) fail("开三乘方子母两开有异")
+        elsewhere[$1]=1
+        qmFourth++
+        return
+    }
     if ($1 in pile) {
         if ($1!="启八角") {
             if (r[1]+0<=lastPile) fail("堆积还源未依原书次序")
@@ -1044,6 +1070,22 @@ function checksource(    title,qa,notespan,path,k,line,r,t,cut,sep,fields,extra)
         elsewhere[$1]=1
         return
     }
+    if ($1=="张鸡一") {
+        if (!col["录文术句"] || !col["答首翁子"] || !col["答首翁母"] || !col["并验·补草商余"] ||
+            $(col["答首翁子"])!=4 || $(col["答首翁母"])!=1 || $(col["并验·补草商余"])!="11/1" ||
+            split($ans,fields,"又答")!=3 || $1 in elsewhere) fail("张书一问三答、补草或首翁数有异")
+        # 不把题后的补草当成原术。两处说法与三组价各有本位。
+        cut=0
+        while ((getline line < path)>0) {
+            cut++
+            if (cut==1379 && (line!=$(col["录文术句"]) || line!="術曰雞翁每增四雞母每減七雞雛每益三即得")) fail("百鸡增损有异")
+            if (cut==1384 && !index(line,"擬立術草剏新添入")) fail("百鸡补草分界有异")
+            if (cut==1385 && !index(line,"其術曰置錢一百在地以九為法除之")) fail("百鸡补草取法有异")
+            if (cut==1405) break
+        }
+        close(path)
+        if (cut!=1405 || line!="得百雞百錢之數亦合前問") fail("百鸡补草止处有异")
+    }
     sep=($1~/^缉/ || $1=="衍01" || $1=="衍07" || $1=="衍08"?"荅曰":"答曰")
     if (k!=r[2]+0 || !$ask || t!=($ask sep $ans)) fail(title " " qa " 原问或原答不合")
     elsewhere[$1]=1
@@ -1288,6 +1330,7 @@ END {
     if (jadeGranary && jadeGranary!=6) fail("廪粟应有六问")
     if (jadeCraft && jadeCraft!=7) fail("商功应有七问")
     if ((all || qmpile) && qmpile!=7) fail("启蒙堆积还源应有前六问和第十四问")
+    if (all && more["張丘建算經"]!=1) fail("须对读张书百鸡一问三答")
     if ((all || jadeMeeting) && (jadeMeeting!=6 || meetingOther!=4)) fail("四象应有六问，首末两列同")
     if ((all || jadeTriple) && (jadeTriple!=11 || tripleOther!=2)) fail("三才应有十一问，二、四另列")
     if ((all || jadeBoth) && (jadeBoth!=21 || bothCols!=25 || bothOther!=2)) fail("左右逢元应有二十一问二十五列，两处另列")
@@ -1296,6 +1339,8 @@ END {
     if ((all || jadeSystem) && jadeSystem!=8) fail("方程正负应有八问")
     if ((all || jadeLock) && jadeLock!=19) fail("锁套应有十九问")
     if ((all || qmOct) && qmOct!=1) fail("启蒙八角田应有一问")
+    if ((all || qmDigit) && qmDigit!=2) fail("启蒙开方布商应有两问")
+    if ((all || qmFourth) && qmFourth!=1) fail("启蒙开三乘方应有一问")
     if ((all || jadeFruit) && jadeFruit!=20) fail("果垛应有二十问")
     if ((all || jadeDays) && jadeDays!=5) fail("如像应有五问，或问还原只作夹注")
     if (jadeCuts && jadeCuts!=19) fail("拨换应有十九问")
@@ -1340,7 +1385,7 @@ END {
             bad=1
         }
     }
-    if (bad || !(questions+notes+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeFruit+jadeMeeting+jadeTriple+jadeBoth+jadePaired+jadeVaried+jadeSystem+jadeLock+qmOct+jadeDays+jadeCuts+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
+    if (bad || !(questions+notes+qmFourth+qmDigit+jadeAsk+jadeFig+jadeDirect+jadeMixed+jadeCloth+jadeGranary+jadeCraft+jadeShare+jadeCross+jadeCircles+jadeArea+jadeSight+jadeSong+jadeHay+jadeFruit+jadeMeeting+jadeTriple+jadeBoth+jadePaired+jadeVaried+jadeSystem+jadeLock+qmOct+jadeDays+jadeCuts+jadeBundles+jadeRuyi+qmpile+jadeBranch+more["緝古算經"]+more["張丘建算經"]+more["孙子算经"]+more["数书九章"]+more["海岛算经"]+more["夏侯陽算經"]+elsewhere["衍11"])) exit 1
     if (jadeDirect) printf "四元玉鉴对读  直段求源 %d 问\n",jadeDirect
     if (jadeCloth) printf "四元玉鉴对读  端匹互隐 %d 问\n",jadeCloth
     if (jadeGranary) printf "四元玉鉴对读  廪粟回求 %d 问\n",jadeGranary
@@ -1355,6 +1400,8 @@ END {
     if (jadeSystem) printf "四元玉鉴对读  方程正负 %d 问（二十一列，分辨题字与图）\n",jadeSystem
     if (jadeLock) printf "四元玉鉴对读  锁套 %d 问（二十一列，末问第二列依书命分）\n",jadeLock
     if (qmOct) printf "算学启蒙对读  八角田 %d 问\n",qmOct
+    if (qmDigit) printf "算学启蒙对读  开方布商 %d 问\n",qmDigit
+    if (qmFourth) printf "算学启蒙对读  开三乘方 %d 问\n",qmFourth
     if (jadeFruit) printf "四元玉鉴对读  果垛 %d 问（二十四列，分层两题各三列）\n",jadeFruit
     if (jadeDays) printf "四元玉鉴对读  如像招数 %d 问（第三问字本八、图本人，另验还原夹注）\n",jadeDays
     if (jadeCuts) printf "四元玉鉴对读  拨换截田 %d 问（二十八列推得，一列代验）\n",jadeCuts
@@ -1372,6 +1419,7 @@ END {
     if (more["緝古算經"]) printf "缉古对读  正文 %d 问\n",more["緝古算經"]
     if (more["夏侯陽算經"]) printf "夏侯阳对读  正文 %d 问\n",more["夏侯陽算經"]
     if (more["海岛算经"]) printf "海岛对读  正文 %d 问\n",more["海岛算经"]
+    if (more["張丘建算經"]) print "张书对读  百鸡一问三答，原术与补草分记"
     if (more["孙子算经"] || more["数书九章"])
         printf "另书对读  孙子算经 %d 问  数书九章 %d 问\n",more["孙子算经"],more["数书九章"]
     if (questions+notes) printf "九章对读  正文 %d 问  注积 %d 笔\n",questions,notes
@@ -1401,4 +1449,5 @@ if [ "$all" -eq 1 ]; then
     bash "$base/推星对读.sh"
     bash "$base/递乘对读.sh"
     bash "$base/筹算对读.sh"
+    bash "$base/启蒙/对读.sh"
 fi

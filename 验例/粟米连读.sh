@@ -128,7 +128,7 @@ FILENAME=="开卷.html" {
             sub(/<\/nav>.*/,"",nav)
             for (path in catalog)
                 if (!index(nav,catalog[path])) fail("开卷页底稿缺名或路径不合 " path)
-            if (gsub(/<a href=/,"&",nav)!=books || books!=14 || !index(nav,"<h2>底稿十四种</h2>"))
+            if (gsub(/<a href=/,"&",nav)!=books || books!=17 || !index(nav,"<h2>底稿十七份</h2>"))
                 fail("开卷页题头与底稿清单应逐一相合")
         }
     }

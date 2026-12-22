@@ -58,7 +58,7 @@ server.mount_proc('/') do |req,res|
   when ['GET','/source']
     item = items.find { |x| x[:id].to_s == req.query['id'] }
     raise Suan::InputError,'未找到此术。' unless item
-    src = File.read(File.join(Suan::ROOT,item[:folder],item[:file]+'.dao'), encoding: 'UTF-8')
+    src = File.read(File.join(Suan::ROOT,item[:folder],item[:entry]), encoding: 'UTF-8')
     res.body = JSON.generate(source: src)
   when ['POST','/run']
     unless req.content_type == 'application/json' && !req['Transfer-Encoding'] && (1..32768).cover?(req.content_length)

@@ -49,8 +49,23 @@ module Suan
         raise "篇名相撞：#{name}" unless (owners[name] ||= file) == file
       end
       meta = source.scan(/^# ([^：\n]+)：(.*)$/).to_h
+      # 一篇可收多法。标了益名的说明只给这一益看。
+      source.scan(/^# #{Regexp.escape(fn)}·([^：\n]+)：(.*)$/) { |key, value| meta[key] = value }
       methods = source.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
       signature = methods.fetch(fn)
+      # 按益分篇时，题目仍归原篇。只准直召原篇已经用「家人」引入的同名小篇。
+      section = meta['分篇']
+      if section
+        unless /\A\p{Han}+\/#{Regexp.escape(fn)}\.dao\z/.match?(section) &&
+               source.match?(/^家人 "[^"]+" "#{Regexp.escape(section)}"$/)
+          raise "#{file} #{fn} 分篇须由本篇引入且与益同名"
+        end
+        part = File.read(File.join(ROOT,folder,section), encoding:'UTF-8')
+        exports = part.scan(/^益 "([^"]+)"([^{}\n]*)\{/).to_h
+        [fn,fn+'先约'].each do |name|
+          raise "#{file} #{name} 分篇交数不合" unless methods[name] == exports[name]
+        end
+      end
       args = names.split
       vals = values.split('|')
       raise "#{file} #{fn} 入数有异" unless args.size == vals.size && signature.count('"') == args.size*2 && args.size <= 10
@@ -66,7 +81,7 @@ module Suan
         { title: title, kind: kind, choices: choices, sample: choices.first || raw.delete('[]').gsub('; ', "\n") }
       end
       {id: id, file: file, fn: fn, category: kind_name, folder: folder, fields: fields, returns: returns,
-       alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
+       entry: section || file+'.dao', alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
        book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}.merge(nameset)
     end
     items.each { |i| raise "益名与篇名或类别相撞：#{i[:fn]}" if owners.key?(i[:fn]) || KINDS.include?(i[:fn]) }
@@ -96,7 +111,7 @@ module Suan
     raise InputError, '请按本术的输入项填写。' unless valid
     raise InputError, '本术没有这个入口。' unless mode == 'base' || (item[:alt] && %w[alt both].include?(mode))
     fn = item[:fn]
-    code = ['震 卷首 展', %Q(家人 "本篇" "#{item[:folder]}/#{item[:file]}.dao")]
+    code = ['震 卷首 展', %Q(家人 "本篇" "#{item[:folder]}/#{item[:entry]}")]
     calls = mode == 'base' ? [fn] : (mode == 'alt' ? [fn+'先约'] : [fn,fn+'先约'])
     calls.each { |name| code << %Q(离 "#{name}" 本篇 "#{name}") }
     args = fields.zip(values).map.with_index do |(field,raw),i|
