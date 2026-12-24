@@ -18,9 +18,9 @@ trap 'exit 2' HUP INT TERM
 # 先尊重显式指定的目录。备有本地成品目录时只用该目录，缺包或验包不合即停。
 from_wangtian() {
     case "$(uname -s)-$(uname -m)" in
-        Darwin-arm64) plat=macos-arm64; digest=f77b684e2fa6140f1bcd0bb189c970de727c11365967c8b5b5dac4f851fee5fe ;;
-        Linux-arm64|Linux-aarch64) plat=linux-arm64; digest=421d534ce059aa5f17f04d92d875a9e09a398294dccc05f9aa882e9a6db3fcee ;;
-        Linux-x86_64|Linux-amd64) plat=linux-x86_64; digest=fb542ea7ebc37164a9ff81fc7961e9d27533d08bd9c70080c88fc6723b266cb8 ;;
+        Darwin-arm64) plat=macos-arm64; digest=0fee888fd91724356ed1abe401119da040dad09a89469069cfacead6f4207d97 ;;
+        Linux-arm64|Linux-aarch64) plat=linux-arm64; digest=5343b6c9a3050c6f93040b94f940920636388e1c123e694aa6c4bf1ce84a2ec5 ;;
+        Linux-x86_64|Linux-amd64) plat=linux-x86_64; digest=cfd95cf026bc7d4017fca3704b80f7d5270b4c87237763427ea1eb5a0d1afdf7 ;;
         *) die '这一版没有对应平台的香炉包，可用 XL 指定已有的香炉。' ;;
     esac
     if [ -n "${WANGTIAN_ROOT:-}" ]; then

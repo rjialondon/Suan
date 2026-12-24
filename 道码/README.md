@@ -73,7 +73,9 @@ XL="/实际路径/香炉" bash 道码/跑.sh --停验
 
 ## 用望天的成品包
 
-从[这个版本的望天](https://github.com/rjialondon/WangTian/tree/13f538de71ffca476afe7323000a19dd687cf5b9/香炉成品)取本机对应的原包，保留文件名。香炉的使用条件见[望天成品说明](https://github.com/rjialondon/WangTian/blob/13f538de71ffca476afe7323000a19dd687cf5b9/香炉成品/说明.md)。
+本版按道码 `b076cdb214d3` 跑卷。「是、非、成、败」是答与报的字面值，旧卷以单字命名的局部量已按题义改名。题面的「成」仍照原字传入。
+
+从[这个版本的望天](https://github.com/rjialondon/WangTian/tree/d32a4dda431b01bc276ca2d2416ef39b2ca838d2/香炉成品)取本机对应的原包，保留文件名。香炉的使用条件见[望天成品说明](https://github.com/rjialondon/WangTian/blob/d32a4dda431b01bc276ca2d2416ef39b2ca838d2/香炉成品/说明.md)。
 
 | 系统 | 原包 |
 |---|---|
