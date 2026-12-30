@@ -50,6 +50,20 @@ else
     from_wangtian
 fi
 [ -f "$lu" ] && [ -x "$lu" ] || die "香炉不可执行 $lu"
+selection=0
+if [ "${1:-}" = --取篇 ]; then
+    command -v ruby >/dev/null || die '按益取篇需 Ruby 2.6 或更高版本。'
+    shift
+    case "${1:-}" in
+        *.dao)
+            [ "$#" -eq 1 ] || die '请一次只给一卷。'
+            ruby -EUTF-8:UTF-8 "$base/../试算/取篇.rb" "$lu" "$1"
+            exit 0 ;;
+        --古术|--今术) ;;
+        --*) die '取篇可给一卷、篇名、--古术或--今术。' ;;
+    esac
+    selection=1
+fi
 cd "$base"
 
 if [ "${1:-}" = --试算 ]; then
@@ -771,6 +785,15 @@ if [ "${1:-}" = --玉鉴 ]; then
     printf '四元玉鉴按书序验 %s 篇，每篇正验、自验各一卷。\n' "$#"
 fi
 
+# 题表、三制、应答与反例查法不变。省略 --取篇 仍由香炉整篇读入。
+run_sheet() {
+    if [ "$selection" = 1 ]; then
+        ruby -EUTF-8:UTF-8 "$base/../试算/取篇.rb" "$lu" "$1"
+    else
+        "$lu" "$1"
+    fi
+}
+
 # 古术对书答，今术对独立算例。空参仍跑全库。
 scope=全部
 case "${1:-}" in
@@ -966,7 +989,7 @@ check() {
         cmp -s "$expected" "$work/书答" || die "$name 题表与应答不合，请核对题号、子母、入量和原答。"
     fi
     rc=0
-    "$lu" "$src" >"$work/实得" 2>&1 || rc=$?
+    run_sheet "$src" >"$work/实得" 2>&1 || rc=$?
     printf 'rc%s\n' "$rc" >>"$work/实得"
     if [ "$rc" -eq 0 ] && cmp -s "$expected" "$work/实得"; then
         case "$src" in
@@ -2052,7 +2075,7 @@ for name in "$@"; do
             src="$group/反例/$fault.dao"
             [ -f "$src" ] && [ -n "$condition" ] || die "反例缺卷或条件 $fault"
             rc=0
-            "$lu" "$src" >"$work/出" 2>"$work/鸣" || rc=$?
+            run_sheet "$src" >"$work/出" 2>"$work/鸣" || rc=$?
             if [ "$rc" -ne 1 ] || [ -s "$work/出" ] || ! grep -Fq '断不立' "$work/鸣" ||
                ! grep -Fq "讼 $condition" "$work/鸣"; then
                 cat "$work/出" "$work/鸣" >&2

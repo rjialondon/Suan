@@ -1,6 +1,7 @@
 # encoding: utf-8
 # 只组织术单、核输入字形、写最小调用卷并启动香炉。题里的运算全在道码术篇。
 require 'tmpdir'
+require_relative '取篇'
 
 module Suan
   class InputError < StandardError; end
@@ -153,8 +154,17 @@ module Suan
   def run(lu, code)
     started = clock
     Dir.mktmpdir('suan-') do |dir|
-      DIRS.each_value { |folder| File.symlink(File.join(ROOT,folder),File.join(dir,folder)) }
-      File.write(File.join(dir,'试算.dao'),code)
+      begin
+        selected = File.join(dir,'按卷')
+        Dir.mkdir(selected)
+        staged = Selection.new(ROOT,selected).prepare(code)
+        dir = selected
+      rescue Selection::Unsupported
+        # 遇到尚未识别的篇式，沿用原来的整篇调用，不省略语句。
+        staged = code
+        DIRS.each_value { |folder| File.symlink(File.join(ROOT,folder),File.join(dir,folder)) }
+      end
+      File.write(File.join(dir,'试算.dao'),staged)
       log = File.join(dir,'输出')
       pid = Process.spawn(lu, '试算.dao', chdir: dir, in: File::NULL, out: log, err: [:child,:out])
       stop = nil
