@@ -34,10 +34,38 @@ FILENAME=="验例/今有术.tsv" {
     id[++n]=$1
     ask[$1]=$2
     want[$1]=$3
+    if ($1!=sprintf((n<=20?"今%02d":"粟%02d"),n)) fail("卷二换物次序有异")
+    if (n!=22 && (n<12 || n>14)) {
+        rr[++nr]=sprintf("粟率%02d",n)
+        ri[nr]=$1
+        spanOf[nr]=index($9,"-") ? $9 : $9 "-" $9
+    } else if (n!=22 && ($2!=ask["今11"] || $9!=spanOf[nr])) fail("菽荅麻麥应同条")
     q[n]="九章 · " $8 "</dt><dd>" $10 "<br>" $11 "</dd>"
     legend[n]="术 · " $9 "</dt><dd>" lineart($9) "</dd>"
     label[n]=$1 "</span><strong>" $2 " 求 " $3 "</strong>"
     value[n]=pairstr($4,$5) " 升 <i>→</i> " pairstr($6,$7) " 升"
+    next
+}
+FILENAME=="验例/粟米之法.tsv" {
+    if (FNR==1) next
+    key=ri[++rateRows]
+    wanted=want[key]
+    if (key=="今11") wanted=wanted want["今12"] want["今13"] want["今14"]
+    if (NF!=11 || $1!=rr[rateRows] || $2!=spanOf[rateRows] || $7!=ask[key] || $8!=wanted)
+        fail("题下两物与换物原问不合 " $1)
+    next
+}
+FILENAME=="道码/验/粟米之法.dao" {
+    if ($0~/^[[:space:]]*召[[:space:]]+验一条[[:space:]]/) {
+        width=split($0,f," ")
+        key=ri[++rateCalls]
+        if (width!=5 || unquote(f[3])!=rr[rateCalls] || unquote(f[4])!=ask[key] || unquote(f[5])!=want[key])
+            fail("验卷两物与换物原问不合 " key)
+    }
+    if ($0~/^[[:space:]]*召[[:space:]]+两率[[:space:]]+有物[[:space:]]+"/) {
+        width=split($0,f," ")
+        if (width!=6 || unquote(f[4])!=want[id[11+(++shared)]]) fail("同条异名有异")
+    }
     next
 }
 FILENAME=="道码/验/今有术.dao" {
@@ -45,12 +73,12 @@ FILENAME=="道码/验/今有术.dao" {
     width=split($0,f," ")
     key=unquote(f[3])
     call++
-    if (width!=14 || key!=id[call] || unquote(f[4])!=want[key] ||
-        f[9] " " f[10]!=ratio[ask[key]] || f[11] " " f[12]!=ratio[want[key]])
+    if (width!=15 || key!=id[call] || unquote(f[4])!=ask[key] || unquote(f[5])!=want[key] ||
+        f[10] " " f[11]!=ratio[ask[key]] || f[12] " " f[13]!=ratio[want[key]])
         fail("请核 " key " 的验卷物名与两率")
     next
 }
-FILENAME=="道码/验用/粟米列率.dao" {
+FILENAME=="道码/术/九章/粟米列率.dao" {
     sub(/^    /,"")
     if (index($0,"小畜 \"诸物\" ")==1) {
         width=split($0,f," ")
@@ -150,11 +178,12 @@ FILENAME=="开卷.html" {
     }
 }
 END {
+    if (nr!=27 || rateRows!=nr || rateCalls!=nr || shared!=3) fail("粟米之法须对上二十七条及同条三物")
     if (directory!=1) fail("开卷页应有一处底稿目录")
     if (m!=20 || placed!=m || r!=20 || n!=46 || cnt!=n || call!=31 || card!=n || labels!=n || asked!=n || arts!=n || readings!=15 || rows!=5)
         fail("须对上二十物、四十六问、换率验卷和开卷页")
     if (bad) exit 1
     print "粟米连读  " r " 物  " n " 问"
 }
-' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 道码/验/今有术.dao 道码/验用/粟米列率.dao \
+' 文本底稿/九章算术.md 率/粟米.tsv 验例/今有术.tsv 验例/粟米之法.tsv 道码/验/粟米之法.dao 道码/验/今有术.dao 道码/术/九章/粟米列率.dao \
     验例/粟米问次.md 验例/经率术.tsv 验例/其率术.tsv 验例/反其率术.tsv 底稿.sha256 开卷.html

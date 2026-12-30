@@ -134,9 +134,9 @@ FNR==1 {
         if ($j=="原书") abroad=j
         if ($j=="九章原答" || $j=="原答") answer=j
         if ($j=="依草答") worked=j
-        if ($j=="注中所求") annotation=j
+        if ($j=="注中所求" || ($j=="题下所求" && file=="粟米之法")) annotation=j
     }
-    if (!cell && !abroad && (!annotation || file!="割圆术")) fail("不识题表 " FILENAME)
+    if (!cell && !abroad && (!annotation || (file!="割圆术" && file!="校斛术·圆斛" && file!="丸中立方术" && file!="方周率术" && file!="合盖术" && file!="粟米之法" && file!="宛田术·见幂" && file!="齐旧四量术" && file!="以少从多术" && file!="方亭术·三品棋" && file!="鼈臑术·赤黑棋" && file!="刍甍术·分棋" && file!="刍童术·分棋"))) fail("不识题表 " FILENAME)
     next
 }
 abroad {
@@ -153,12 +153,99 @@ abroad {
 }
 cell { connect();next }
 {
-    if (where[$1]!=file || at[$1]!=FNR-1) fail("注积错位 " $1)
+    if (where[$1]!=file || at[$1]!=FNR-1) fail("注数错位 " $1)
+    if (file=="鼈臑术·赤黑棋") {
+        if ($1!="棋分" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("赤黑棋注答有异")
+        assigned[$1]=1
+        splitNote++
+        next
+    }
+    if (file=="刍童术·分棋") {
+        if ($1!="童棋" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("刍童分棋注答有异")
+        assigned[$1]=1
+        tongNote++
+        next
+    }
+    if (file=="刍甍术·分棋") {
+        if ($1!="甍棋" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("刍甍分棋注答有异")
+        assigned[$1]=1
+        roofNote++
+        next
+    }
+    if (file=="方亭术·三品棋") {
+        if ($1!="亭棋" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("方亭三品棋注答有异")
+        assigned[$1]=1
+        pavilionNote++
+        next
+    }
+    if (file=="以少从多术") {
+        if (($1!="车配" && $1!="卒配") || !answer || $answer!="除之適盡" || !index(" " expected[$1] " "," " $answer " ")) fail("以少从多末余注答有异")
+        assigned[$1]=1
+        transfer[$1]++
+        next
+    }
+    if (file=="齐旧四量术") {
+        if ($1!="齐量" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("齐旧四量注答有异")
+        assigned[$1]=1
+        qiNote++
+        next
+    }
+    if (file=="粟米之法") {
+        if ($1!~/^粟率[0-9][0-9]$/ || $1=="粟率22" || !answer ||
+            expected[$1]!=($1 " " $5 "/" $6 " " $answer)) fail("粟米乘除错位")
+        assigned[$1]=1
+        riceNote++
+        next
+    }
+    if (file=="宛田术·见幂") {
+        if ($1!="宛锥" || where[$1]!=file || at[$1]!=FNR-1 || !answer || !$answer ||
+            !index(" " expected[$1] " "," " $answer " ")) fail("宛田方锥注答有异")
+        assigned[$1]=1
+        coneFace++
+        next
+    }
+    if (file=="合盖术") {
+        if ($1!="合盖" || where[$1]!=file || at[$1]!=FNR-1 || !answer || !$answer ||
+            !index(" " expected[$1] " "," " $answer " ")) fail("合盖占大方注答有异")
+        assigned[$1]=1
+        gaiNote++
+        next
+    }
+    if (file=="方周率术") {
+        if ($1!="方周" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("方周率注答有异")
+        assigned[$1]=1
+        squareNote++
+        next
+    }
+    if (file=="丸中立方术") {
+        if ($1!="丸方" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("丸中立方注答有异")
+        assigned[$1]=1
+        cubeNote++
+        next
+    }
+    if (file=="校斛术·圆斛") {
+        if ($1!="斛圆" || !answer || !index(" " expected[$1] " "," " $answer " ")) fail("铜斛注答有异")
+        assigned[$1]=1
+        vessels++
+        next
+    }
     assigned[$1]=1
     notes++
 }
 END {
     for (i in expected) if (!(i in assigned)) fail("应答未入表 " i)
+    if (splitNote!=1) fail("赤黑棋另列一笔")
+    if (tongNote!=1) fail("刍童分棋另列一笔")
+    if (roofNote!=1) fail("刍甍分棋另列一笔")
+    if (pavilionNote!=1) fail("方亭三品棋另列一笔")
+    if (transfer["车配"]!=1 || transfer["卒配"]!=1) fail("均输移余另列两笔")
+    if (qiNote!=1) fail("齐旧四量另列一笔")
+    if (riceNote!=27) fail("卷二粟米乘除另列二十七条")
+    if (coneFace!=1) fail("宛田注见幂另列一笔")
+    if (gaiNote!=1) fail("合八内棋另列一笔")
+    if (squareNote!=1) fail("方周率二尺另列一笔")
+    if (cubeNote!=1) fail("丸中立方另列一笔")
+    if (vessels!=1) fail("铜斛两读另列一笔")
     if (notes!=2) fail("割圆另列两笔")
     if (book[1694]!~/^九章算術卷五訂訛/ || book[1696]!=book[1384] ||
         book[1700]!=book[1400] || book[1702]!~/^荅曰/) fail("卷五订讹须复核")

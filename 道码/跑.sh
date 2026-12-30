@@ -800,6 +800,99 @@ check() {
         if [ "$art" = 八角田术 ] || [ "$art" = 锁套吞容术 ] || [ "$art" = 方程正负术 ] || [ "$art" = 杂范类会术 ] || [ "$art" = 两仪合辙术 ] || [ "$art" = 左右逢元术 ] || [ "$art" = 三才变通术 ] || [ "$art" = 四象朝元术 ]; then
             bash ../验例/对读.sh "../验例/$name.tsv" || die '八角田、锁套、方程正负、杂范、两仪合辙、左右逢元、三才变通或四象朝元与原文有异。'
         fi
+        if [ "$name" = 损益术·入炉 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "三经入炉问答、两铢或草数有异。"; fi
+        if [ "$name" = 圆堢壔术·壤土 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "圆堢壔坚壤或原法有异。"; fi
+        if [ "$name" = 衰分术·转迟 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "逐日行里或草实有异。"; fi
+        if [ "$name" = 其率术·晷长 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "晷长节次或损益术文有异。"; fi
+        if [ "$name" = 校斛术·圆斛 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "铜斛两读与书有异。"; fi
+        if [ "$name" = 鼈臑术·赤黑棋 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "阳马注赤黑棋或四分之三有异。"; fi
+        if [ "$name" = 刍童术·分棋 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "刍童两又法、分棋或曲池并周有异。"; fi
+        if [ "$name" = 刍甍术·分棋 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "斩亭、甍棋或袤差又术有异。"; fi
+        if [ "$name" = 方亭术·三品棋 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "方亭分棋或方差又术有异。"; fi
+        case "$art" in
+            望井术) bash ../验例/对读.sh "../验例/$name.tsv" || die "望井的入径、见句或全高有异。" ;;
+            望山术) bash ../验例/对读.sh "../验例/$name.tsv" || die "望山的高距、进率或夹注有异。" ;;
+            望木术) bash ../验例/对读.sh "../验例/$name.tsv" || die "望木的句率、股率、见量或进率有异。" ;;
+            户广术) bash ../验例/对读.sh "../验例/$name.tsv" || die "户广与试竿的并差弦、丈尺寸或夹注有异。" ;;
+            圆束环积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "环积题答、原率或余缺有异。" ;;
+            推知籴数术) bash ../验例/对读.sh "../验例/$name.tsv" || die "米价、两商、牙牵与折米有异。" ;;
+            天池测雨术) bash ../验例/对读.sh "../验例/$name.tsv" || die "天池、圆罂问答、两本口径或草按有异。" ;;
+            揆日究微术) bash ../验例/对读.sh "../验例/$name.tsv" || die "揆日问答、草图、取位或还制有异。" ;;
+            竹器验雪术) bash ../验例/对读.sh "../验例/$name.tsv" || die "竹器问答、草图、方廉或命分有异。" ;;
+            峻积验雪术) bash ../验例/对读.sh "../验例/$name.tsv" || die "峻积问答、实隅、倚木图按或还制有异。" ;;
+            古池推元术) bash ../验例/对读.sh "../验例/$name.tsv" || die "古池问答、草图、逐位投实或命分有异。" ;;
+            均货推本术) bash ../验例/对读.sh "../验例/$name.tsv" || die "均货问答、互借四价或三次支物有异。" ;;
+            已筑术) bash ../验例/对读.sh "../验例/$name.tsv" || die "已筑两广、斩接或还寸有异。" ;;
+            差品术) bash ../验例/对读.sh "../验例/$name.tsv" || die "差品钱银、逐差或实法有异。" ;;
+            绢直术) bash ../验例/对读.sh "../验例/$name.tsv" || die "裨钱、过限绢直或答辞有异。" ;;
+            练染术) bash ../验例/对读.sh "../验例/$name.tsv" || die "练染问答、实法、两铢或草末异母有异。" ;;
+            推求典本术) bash ../验例/对读.sh "../验例/$name.tsv" || die "典本问答、积日、月息或草按有异。" ;;
+            累收库本术) bash ../验例/对读.sh "../验例/$name.tsv" || die "库本问答、月率或末次实纳有异。" ;;
+            方变锐阵术) bash ../验例/对读.sh "../验例/$name.tsv" || die "锐阵两余、并路或补队有异。" ;;
+            围田先计术) bash ../验例/对读.sh "../验例/$name.tsv" || die "围田两港、草余或按法有异。" ;;
+            计定城筑术) bash ../验例/对读.sh "../验例/$name.tsv" || die "城筑每丈工料或草按有异。" ;;
+            计作清台术) bash ../验例/对读.sh "../验例/$name.tsv" || die "清台棚道、土功或起夫有异。" ;;
+            三合均价术) bash ../验例/对读.sh "../验例/$name.tsv" || die "三合均价、色分或求等有异。" ;;
+            计米易曲术) bash ../验例/对读.sh "../验例/$name.tsv" || die "易曲四对、六率或五实有异。" ;;
+            推求本息术) bash ../验例/对读.sh "../验例/$name.tsv" || die "本息三差、九本或共息有异。" ;;
+            折解轻赍术) bash ../验例/对读.sh "../验例/$name.tsv" || die "轻赍钱制、分限或佣钱有异。" ;;
+            课籴术) bash ../验例/对读.sh "../验例/$name.tsv" || die "课籴五州斗率、贵贱或异数有异。" ;;
+            宽减屯租术) bash ../验例/对读.sh "../验例/$name.tsv" || die "屯租种率、折麦率与两读有异。" ;;
+            户税移割术) bash ../验例/对读.sh "../验例/$name.tsv" || die "移割田地、旧纳、匹法或题按有异。" ;;
+            复邑修赋术) bash ../验例/对读.sh "../验例/$name.tsv" || die "复邑九率、乡法或等则有异。" ;;
+            表望浮图术) bash ../验例/对读.sh "../验例/$name.tsv" || die "浮图的锔间、退竿、股较或放长有异。" ;;
+            望知敌众术) bash ../验例/对读.sh "../验例/$name.tsv" || die "知众的收弃、层径或余周有异。" ;;
+            望敌圆营术) bash ../验例/对读.sh "../验例/$name.tsv" || die "圆营的两径、命分或还股有异。" ;;
+            遥度圆城术) bash ../验例/对读.sh "../验例/$name.tsv" || die "遥度圆城的消益、径周或两本异数有异。" ;;
+            表望方城术) bash ../验例/对读.sh "../验例/$name.tsv" || die "方城的两隅、里步或按语有异。" ;;
+            望山高远术) bash ../验例/对读.sh "../验例/$name.tsv" || die "秦氏望山、原草两法或步寸有异。" ;;
+            临台测水术) bash ../验例/对读.sh "../验例/$name.tsv" || die "临台的两笔草答、三制或异文有异。" ;;
+            均分梯田术) bash ../验例/对读.sh "../验例/$name.tsv" || die "梯田的原母、截长或校记有异。" ;;
+            环田三积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "环田三积的进退、命分或和较有异。" ;;
+            计地容民术) bash ../验例/对读.sh "../验例/$name.tsv" || die "沙洲问答、分积、加寄或户余有异。" ;;
+            漂田堆积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "漂田全答、三种取积或校记有异。" ;;
+            蕉田求积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "蕉田的三半、角法或按语有异。" ;;
+            三斜求积术|斜荡求积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "田域三斜、斜荡或里法有异。" ;;
+            尖田求积术) bash ../验例/对读.sh "../验例/$name.tsv" || die "尖田的两率、翻法或积步有异。" ;;
+            容方术) bash ../验例/对读.sh "../验例/$name.tsv" || die "容方的原法、两廉或术注有异。" ;;
+            容圆术) bash ../验例/对读.sh "../验例/$name.tsv" || die "容圆的单位、三边列衰或两半合径有异。" ;;
+            锯圆材术) bash ../验例/对读.sh "../验例/$name.tsv" || die "锯圆材道长、倍深或寸尺有异。" ;;
+            会行术) bash ../验例/对读.sh "../验例/$name.tsv" || die "会行两题的句弦并、里步或半邑有异。" ;;
+            股弦术) bash ../验例/对读.sh "../验例/$name.tsv" || die "股弦差并、池葭与折竹夹注或各题原制有异。" ;;
+            句股术) bash ../验例/对读.sh "../验例/$name.tsv" || die "句股三问、葛绕木或夹注的句股倒互有异。" ;;
+            正负术) bash ../验例/对读.sh "../验例/$name.tsv" || die "损益、卖买、所借各量或订讹有异。" ;;
+            共井术) bash ../验例/对读.sh "../验例/$name.tsv" || die "井率、初法实或重求商余有异。" ;;
+            方程新术) bash ../验例/对读.sh "../验例/$name.tsv" || die "方程末问相当数、同麻或定麻实法有异。" ;;
+            方程术) bash ../验例/对读.sh "../验例/$name.tsv" || die "逐行实数、留法或直除术注有异。" ;;
+            金银术|蜀贾术) bash ../验例/对读.sh "../验例/$name.tsv" || die "盘重、银母、五返或分钱有异。" ;;
+            两物术|器容术|易油术) bash ../验例/对读.sh "../验例/$name.tsv" || die "两实、斗升、漆油或订讹有异。" ;;
+            日倍自半术|还迎术) bash ../验例/对读.sh "../验例/$name.tsv" || die "前积、分日、破半或订讹有异。" ;;
+            假令术) bash ../验例/对读.sh "../验例/$name.tsv" || die "故米与瓜瓠的两试、量制或订讹有异。" ;;
+            盈不足术|两盈两不足术) bash ../验例/对读.sh "../验例/$name.tsv" || die "合买两维、正率或旁证有异。" ;;
+            凫雁术|同齐术) bash ../验例/对读.sh "../验例/$name.tsv" || die "凫雁齐至或令同与术注有异。" ;;
+            金箠术|锥行术|竹节术) bash ../验例/对读.sh "../验例/$name.tsv" || die "金箠末衰、锥行或竹节平率与原注有异。" ;;
+            追及术|追还术) bash ../验例/对读.sh "../验例/$name.tsv" || die "追及率或追客所行与原注有异。" ;;
+            重今有术) bash ../验例/对读.sh "../验例/$name.tsv" || die "重今有合率、两练或又术有异。" ;;
+            负笼术) bash ../验例/对读.sh "../验例/$name.tsv" || die "负笼重行率、里法或注答有异。" ;;
+            均赋术|返衰术|禀粟术) bash ../验例/对读.sh "../验例/$name.tsv" || die "反费、等米或禀粟取率有异。" ;;
+            穿地为垣术|仓高术|圆囷术) bash ../验例/对读.sh "../验例/$name.tsv" || die "卷五立幂、仓底或周方有异。" ;;
+        esac
+        if [ "$art" = 以少从多术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "卷六移余从次或注答有异。"; fi
+        if [ "$art" = 齐旧四量术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "卷五齐旧四量、音义或异率有异。"; fi
+        if [ "$art" = 宛田术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "宛田题答或方锥见幂有异。"; fi
+        if [ "$art" = 粟米之法 ]; then
+            bash ../验例/对读.sh "../验例/$name.tsv" || die "粟米题下乘除与原书不合。"
+            bash ../验例/粟米连读.sh || die "二十物列率或按名换物验卷有异。"
+        fi
+        if [ "$art" = 合盖术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "卷四设棋、合盖或丸率有异。"; fi
+        if [ "$art" = 方周率术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "卷四方周率或一尺续句有异。"; fi
+        if [ "$art" = 丸中立方术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "卷四丸中立方注有异。"; fi
+        if [ "$art" = 月后天术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "周髀岁日、积周、经月、月后天或余分有异。"; fi
+        if [ "$art" = 周天历度法 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "周髀平地、位径、周度或宿度有异。"; fi
+        if [ "$art" = 日光相及术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "周髀所照、所望或相及里数有异。"; fi
+        if [ "$art" = 璇玑四游术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "周髀绳端、过不及或径周有异。"; fi
+        if [ "$art" = 衡度术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "周髀日道、东西望、游程、里步、内衡或去极原列有异。"; fi
+        if [ "$art" = 望日术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "刘序或周髀书数有异。"; fi
         if [ "$art" = 百鸡术 ]; then bash ../验例/对读.sh "../验例/$name.tsv" || die "百鸡题表与书有异。"; fi
         if [ "$art" = 开方布商法 ] || [ "$art" = 开三乘方术 ]; then
             bash ../验例/对读.sh "../验例/$name.tsv" || die '开方布商或三乘方与原文有异。'
@@ -880,10 +973,59 @@ check() {
             今验/*) printf '过  %s  %s 行\n' "$src" "$count" ;;
             初读/纳丝.dao) printf '过  %s  1 题（分得、还原共 %s 行）\n' "$src" "$count" ;;
             验用/兵曹.dao) printf '过  %s  %s 题（十一问合字，给绢一问依尺还丈）\n' "$src" "$count" ;;
+            验/其率术·晷长.dao) printf '过  %s  周髀气损益一问（小暑、秋分另记）\n' "$src" ;;
+            验/校斛术·圆斛.dao) printf '过  %s  铜斛一笔（二毫、七毫分验）\n' "$src" ;;
+            验/衡度术·日道.dao) printf '过  %s  周髀夏冬与二分日道（并核四极）\n' "$src" ;;
+            验/衡度术·东西.dao) printf '过  %s  周髀正东西望（两至及四极）\n' "$src" ;;
+            验/周天历度法.dao) printf '过  %s  周髀位径分度与游仪量宿\n' "$src" ;;
+            验/衡度术·南北游.dao) printf '过  %s  周髀南北游日（并核一衡之隔）\n' "$src" ;;
+            验/鼈臑术·赤黑棋.dao) printf '过  %s  卷五阳马注一例（赤黑棋每分知余中四分之三）\n' "$src" ;;
+            验/刍童术·分棋.dao) printf '过  %s  卷五刍童注一例（两端、十二棋和两又法）\n' "$src" ;;
+            验/刍甍术·分棋.dao) printf '过  %s  卷五刍甍注一例（二堵四马，十四为六倍积）\n' "$src" ;;
+            验/方亭术·三品棋.dao) printf '过  %s  卷五方亭注一例（二十七棋成三亭）\n' "$src" ;;
+            验/以少从多术.dao) printf '过  %s  卷六移余两笔（车、卒各一）\n' "$src" ;;
+            验/齐旧四量术.dao) printf '过  %s  卷五夹注一笔（音义试差，外圆容待校）\n' "$src" ;;
+            验/宛田术·见幂.dao) printf '过  %s  卷一宛田注方锥见幂（并核句、弦、方周）\n' "$src" ;;
+            验/粟米之法.dao) printf '过  %s  卷二乘除 27 条（糳米求粟另验）\n' "$src" ;;
+            验/合盖术.dao) printf '过  %s  卷四夹注八棋成盖（内棋、盖率与丸率）\n' "$src" ;;
+            验/方周率术.dao) printf '过  %s  卷四夹注二尺一笔（一尺同率与试配分验）\n' "$src" ;;
+            验/丸中立方术.dao) printf '过  %s  卷四夹注一笔（并核两幂、二质相率与旧率推浑）\n' "$src" ;;
+            验/月后天术·经月.dao) printf '过  %s  周髀积岁、积周与经月三除\n' "$src" ;;
+            验/月后天术.dao) printf '过  %s  周髀月后天六条（并核积度与经月余分）\n' "$src" ;;
+            验/日光相及术.dao) printf '过  %s  周髀日中与夜半日光（两至相及，二分另校）\n' "$src" ;;
+            验/璇玑四游术.dao) printf '过  %s  周髀璇玑四游（过与不及、径与周）\n' "$src" ;;
+            验/衡度术.dao) printf '过  %s  周髀去极三条（牵牛、娄与角、东井）\n' "$src" ;;
+            验/望日术.dao) printf '过  %s  周髀一段（日径与邪至日）\n' "$src" ;;
             验/或问歌彖术.dao) printf '过  %s  %s 行（十一问核书答，第八问依术试算，和寸待校）\n' "$src" "$count" ;;
             验/商功修筑术.dao) printf '过  %s  %s 题（第一问壕深余分依寸异，另列实算）\n' "$src" "$count" ;;
+            验/天池测雨术.dao) printf '过  %s  %s 题（天池一问合，圆罂一问另列待校）\n' "$src" "$count" ;;
+            验/揆日究微术.dao) printf '过  %s  %s 题（午景半杪与时余另记，另列待校）\n' "$src" "$count" ;;
+            验/竹器验雪术.dao) printf '过  %s  %s 题（依草与图，题答母有异，另列待校）\n' "$src" "$count" ;;
+            验/均货推本术.dao) printf '过  %s  %s 题（推求物价一问合，均货推本一问另列待校）\n' "$src" "$count" ;;
+            验/圆束环积术.dao) printf '过  %s  %s 题（圆阵一问合，敷布一问另列待校）\n' "$src" "$count" ;;
+            验/方变锐阵术.dao) printf '过  %s  %s 题（方变锐阵，术草按分列，全问待校）\n' "$src" "$count" ;;
+            验/围田先计术.dao) printf '过  %s  %s 题（埂土至泛高，草按分列，全问待校）\n' "$src" "$count" ;;
+            验/计定城筑术.dao) printf '过  %s  %s 题（城墙至钱米，草按分列，全问待校）\n' "$src" "$count" ;;
+            验/计作清台术.dao) printf '过  %s  %s 题（土功至砖石，草按分列，全问待校）\n' "$src" "$count" ;;
+            验/三合均价术.dao) printf '过  %s  %s 题（三色金，钱两各求等）\n' "$src" "$count" ;;
+            验/计米易曲术.dao) printf '过  %s  %s 题（五实合，公等与谷名待校）\n' "$src" "$count" ;;
+            验/推求本息术.dao) printf '过  %s  %s 题（三库九本，逐库还息）\n' "$src" "$count" ;;
+            验/折解轻赍术.dao) printf '过  %s  %s 题（四郡三限，佣钱两读待校）\n' "$src" "$count" ;;
+            验/课籴术.dao) printf '过  %s  %s 题（潭州两读，平江草字待校）\n' "$src" "$count" ;;
+            验/宽减屯租术.dao) printf '过  %s  %s 题（官秋依草，答草异字待校）\n' "$src" "$count" ;;
+            验/户税移割术.dao) printf '过  %s  %s 题（三户合答，题字待校）\n' "$src" "$count" ;;
+            验/复邑修赋术.dao) printf '过  %s  %s 题（九等一百六十笔合，两笔待校）\n' "$src" "$count" ;;
+            验/表望浮图术.dao) printf '过  %s  %s 题（合草，按文补小股较）\n' "$src" "$count" ;;
+            验/望知敌众术.dao) printf '过  %s  %s 题（合草，术文与按文另算）\n' "$src" "$count" ;;
+            验/望敌圆营术.dao) printf '过  %s  %s 题（合草，按语还股有余）\n' "$src" "$count" ;;
+            验/表望方城术.dao) printf '过  %s  %s 题（合草，四库按远待校）\n' "$src" "$count" ;;
+            验/望山高远术.dao) printf '过  %s  %s 题（草远合答，按远另验，全问待校）\n' "$src" "$count" ;;
+            验/临台测水术.dao) printf '过  %s  %s 题（依图合草，国图答斜母待校）\n' "$src" "$count" ;;
+            验/均分梯田术.dao) printf '过  %s  %s 题（共积与各人应分积合，长广待校）\n' "$src" "$count" ;;
+            验/计地容民术.dao) printf '过  %s  %s 题（书面与重开分验，另列待校）\n' "$src" "$count" ;;
+            验/漂田堆积术.dao) printf '过  %s  %s 题（残积与两大斜合辞，原问待校）\n' "$src" "$count" ;;
             验/缀术推星术.dao) printf '过  %s  %s 题（依草，原答有异）\n' "$src" "$count" ;;
-            验用/缉古待校.dao|验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao|验用/纳分互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
+            验用/沙洲开方.dao|验用/缉古待校.dao|验用/七库*|验用/商余互核.dao|验用/演纪*|验用/推星*|验用/重差*|验用/陟岸测水.dao|验用/望敌远近.dao|验用/复邑六乡.dao|验用/围田租亩.dao|验用/均科绵税.dao|验用/均定劝分.dao|验用/均定合解.dao|验用/户税均宽.dao|验用/米谷粒分.dao|验用/堂隍程筑.dao|验用/砌砖计积.dao|验用/楼橹功料.dao|验用/计造石坝.dao|验用/筑埂均功.dao|验用/计浚河渠.dao|验用/计立方营.dao|验用/圆营九重.dao|验用/军器功程.dao|验用/军衣三色.dao|验用/移运均劳.dao|验用/军程与差役.dao|验用/积木与寄仓.dao|验用/方圆造斛.dao|验用/囤米三读.dao|验用/推求典本.dao|验用/算回运费.dao|验用/雁翅交易.dao|验用/僦直推原.dao|验用/景差*|验用/重矩*|验用/清渊*|验用/登望*|验用/孙子递乘.dao|验用/孙子粮率.dao|验用/筹留因互核.dao|验用/粮率*|验用/粟米通率.dao|验用/筹算*|验用/十四减.dao|验用/九年仓耗.dao|验用/损益过关.dao|验用/十二管.dao|验用/脚价逐位.dao|验用/脚价异数.dao|验用/脚价合筹.dao|验用/进退长筹.dao|验用/身外加减.dao|验用/仓曹.dao|验用/并积互核.dao|验用/端匹对读.dao|验用/满余互核.dao|验用/集曹另问.dao|验用/金曹互读.dao|验用/逐等互核.dao|验用/纳分互核.dao) printf '过  %s  %s 行\n' "$src" "$count" ;;
             *) printf '过  %s  %s 题\n' "$src" "$count" ;;
         esac
         passed=$((passed + 1))
@@ -910,6 +1052,14 @@ if [ "${1:-}" = --初读 ]; then
         [ "$failed" -eq 0 ] || exit 1
         sed '$d' "$work/实得"
     done
+    exit 0
+fi
+if [ "${1:-}" = --沙洲 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --沙洲。'
+    bash ../验例/沙洲对读.sh
+    check 验用 沙洲开方
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
     exit 0
 fi
 if [ "${1:-}" = --七库 ]; then
@@ -1377,6 +1527,204 @@ if [ "${1:-}" = --缉古 ]; then
     sed '$d' "$work/实得"
     exit 0
 fi
+if [ "${1:-}" = --堂隍程筑 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --堂隍程筑。'
+    check 验用 堂隍程筑
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --楼橹功料 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --楼橹功料。'
+    check 验用 楼橹功料
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --筑埂均功 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --筑埂均功。'
+    check 验用 筑埂均功
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --计浚河渠 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --计浚河渠。'
+    check 验用 计浚河渠
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --圆营九重 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --圆营九重。'
+    check 验用 圆营九重
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --军器功程 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --军器功程。'
+    check 验用 军器功程
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --军衣三色 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --军衣三色。'
+    check 验用 军衣三色
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --移运均劳 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --移运均劳。'
+    check 验用 移运均劳
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --军程与差役 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --军程与差役。'
+    check 验用 军程与差役
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --积木与寄仓 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --积木与寄仓。'
+    check 验用 积木与寄仓
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --方圆造斛 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --方圆造斛。'
+    check 验用 方圆造斛
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --囤米三读 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --囤米三读。'
+    check 验用 囤米三读
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --推求典本 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --推求典本。'
+    check 验用 推求典本
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --计立方营 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --计立方营。'
+    check 验用 计立方营
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --计造石坝 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --计造石坝。'
+    check 验用 计造石坝
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --砌砖计积 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --砌砖计积。'
+    check 验用 砌砖计积
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --算回运费 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --算回运费。'
+    check 验用 算回运费
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --雁翅交易 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --雁翅交易。'
+    check 验用 雁翅交易
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --僦直推原 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --僦直推原。'
+    check 验用 僦直推原
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --米谷粒分 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --米谷粒分。'
+    check 验用 米谷粒分
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --户税均宽 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --户税均宽。'
+    check 验用 户税均宽
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --均定合解 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --均定合解。'
+    check 验用 均定合解
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --均定劝分 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --均定劝分。'
+    check 验用 均定劝分
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --均科绵税 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --均科绵税。'
+    check 验用 均科绵税
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --围田租亩 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --围田租亩。'
+    check 验用 围田租亩
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    exit 0
+fi
+if [ "${1:-}" = --复邑六乡 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --复邑六乡。'
+    check 验用 复邑六乡
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '县分六乡，按甲、乙丙各乡、丁戊己各乡列。九等每亩另核。\n'
+    exit 0
+fi
+if [ "${1:-}" = --秦氏测望 ]; then
+    [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --秦氏测望。'
+    # 《数书》卷四依原书次序。第三、第八问借旧术旁验。第一问的旧旁验仍随重差另跑。
+    for item in 望山高远术 临台测水术 陟岸测水 表望方城术 遥度圆城术 望敌圆营术 望知敌众术 望敌远近 表望浮图术; do
+        case "$item" in
+            陟岸测水|望敌远近) check 验用 "$item" ;;
+            *) check 验 "$item" ;;
+        esac
+        [ "$failed" -eq 0 ] || exit 1
+        sed '$d' "$work/实得"
+    done
+    [ "$passed" -eq 9 ] || die '秦氏测望九问未齐。'
+    printf '秦氏测望九问，七篇验卷、两卷旁验各合所录。书答、算草与按文分读。\n'
+    exit 0
+fi
 if [ "${1:-}" = --海岛 ]; then
     [ "$#" -eq 1 ] || die '请单独运行 bash 道码/跑.sh --海岛。'
     bash ../验例/对读.sh --海岛
@@ -1551,6 +1899,18 @@ if [ "${1:-}" = --重差 ]; then
     check 验用 重差还望
     [ "$failed" -eq 0 ] || exit 1
     sed '$d' "$work/实得"
+    printf '验  秦氏望山，以步法五尺核书法与按语\n'
+    check 验用 重差望山
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '验  陟岸测水，分别从矩下、眼前起算\n'
+    check 验用 陟岸测水
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
+    printf '验  望敌远近，分清去表、去人与两种步法\n'
+    check 验用 望敌远近
+    [ "$failed" -eq 0 ] || exit 1
+    sed '$d' "$work/实得"
     printf '验  先定高与远，再按视线寻目，反求原景\n'
     check 验用 重差造景
     [ "$failed" -eq 0 ] || exit 1
@@ -1710,6 +2070,27 @@ for name in "$@"; do
         check 验 今有术·卷三 "$name"
         check 验 今有术·卷五 "$name"
     fi
+    if [ "$name" = 月后天术 ]; then check 验 月后天术·经月 "$name"; fi
+    if [ "$name" = 其率术 ]; then check 验 其率术·晷长 "$name"; fi
+    if [ "$name" = 圆束环积术 ]; then check 验 圆束环积术·卷九 "$name"; fi
+    if [ "$name" = 校斛术 ]; then check 验 校斛术·圆斛 "$name"; fi
+    if [ "$name" = 衡度术 ]; then
+        check 验 衡度术·日道 "$name"
+        check 验 衡度术·东西 "$name"
+        check 验 衡度术·南北游 "$name"
+    fi
+    if [ "$name" = 圆堢壔术 ]; then check 验 圆堢壔术·壤土 "$name"; fi
+    if [ "$name" = 计定城筑术 ]; then check 验 计定城筑术·单垒 "$name"; fi
+    if [ "$name" = 追及术 ]; then check 验 追及术·迟疾 "$name"; fi
+    if [ "$name" = 衰分术 ]; then check 验 衰分术·转迟 "$name"; fi
+    if [ "$name" = 两物术 ]; then check 验 两物术·满粟 "$name"; fi
+    if [ "$name" = 金银术 ]; then check 验 金银术·半轻 "$name"; fi
+    if [ "$name" = 损益术 ]; then check 验 损益术·入炉 "$name"; fi
+    if [ "$name" = 宛田术 ]; then check 验 宛田术·见幂 "$name"; fi
+    if [ "$name" = 方亭术 ]; then check 验 方亭术·三品棋 "$name"; fi
+    if [ "$name" = 鼈臑术 ]; then check 验 鼈臑术·赤黑棋 "$name"; fi
+    if [ "$name" = 刍甍术 ]; then check 验 刍甍术·分棋 "$name"; fi
+    if [ "$name" = 刍童术 ]; then check 验 刍童术·分棋 "$name"; fi
     if [ -e "自验/$name.dao" ] || [ -e "自验/$name.应" ]; then check 自验 "$name"; fi
 done
 printf '共 %s 卷，过 %s，异 %s\n' "$((passed + failed))" "$passed" "$failed"

@@ -172,6 +172,12 @@ module Suan
       ['寻针',%w[5 -12 5 5],'base','[4, 24, 24, 160, 5]'],
       ['守维',%w[9],'base','[1, 2112, 90, 5]'],
       ['叠积',%w[3],'base','[8, 21, 14167, 15120, 14167, 30240]'],
+      ['逐枝',['3','0 0 2 0 1'],'base','[3, [2, 2, 3], 9, 12, 3]'],
+      ['借中',['1','2 0 1 0 0 0 3 0 2 0 1 0'],'base','[1, 1, 1, 1, 1, 16, 15]'],
+      ['消速',['0 1 3 2','4 2 1 0','2 3','15'],'base','[[12, 10], 2, -6, 8, 4, 0]'],
+      ['换尺',['-3 -1 2 0 7 5','2','3','2','4'],'base','[2, 2, 3, 9, 2, 17, 5, 18, 1360, 1342]'],
+      ['聚刻',['2','1 -3 1 -3 1 -3 8 -1 9 -2'],'base','[3, 2, -1, 2, [8, 9], 2]'],
+      ['守向',['0','7 0 8 7 2 -3 7 1 -3 9 0 8'],'base','[4, 3, 1, [[7, -3, -3, 2], [9, 8, 8, 1]]]'],
       ['约分',%w[1800 3],'both',"[600, 1]\n[600, 1]"],
       ['约分',%w[3 -1800],'alt','[-1, 600]'],
       ['约分',%w[18 27],'base','[2, 3]'],
@@ -211,6 +217,68 @@ module Suan
     check_zhe(lu)
     check_huan(lu)
     check_cang(lu)
+    check_liuhui(lu)
+    check_hengdu(lu)
+    check_yuehoutian(lu)
+    check_wanzhong(lu)
+    check_fangzhou(lu)
+    check_fangting(lu)
+    check_chihei(lu)
+    check_chumeng(lu)
+    check_chutong(lu)
+    check_yuntu(lu)
+    check_weisu(lu)
+    check_qiliang(lu)
+    check_limi(lu)
+    check_yiyu(lu)
+    check_zhifei(lu)
+    check_fanshuai(lu)
+    check_fulong(lu)
+    check_sanlv(lu)
+    check_zhui(lu)
+    check_liecha(lu)
+    check_lingtong(lu)
+    check_guanmai(lu)
+    check_jialing(lu)
+    check_mori(lu)
+    check_gewei(lu)
+    check_jinshu(lu)
+    check_chengshi(lu)
+    check_jiaoyi(lu)
+    check_jiejing(lu)
+    check_ge(lu)
+    check_jubing(lu)
+    check_fanglian(lu)
+    check_jiantian(lu)
+    check_xietian(lu)
+    check_jiaotian(lu)
+    check_piaotian(lu)
+    check_huantian(lu)
+    check_junfen_titian(lu)
+    check_lintaiceshui(lu)
+    check_biaowang(lu)
+    check_yaodu(lu)
+    check_ying(lu)
+    check_zhizhong(lu)
+    check_futu(lu)
+    check_fuyi(lu)
+    check_hushui(lu)
+    check_mianshui(lu)
+    check_quanfen(lu)
+    check_tunzu(lu)
+    check_kedi(lu)
+    check_qingji(lu)
+    check_benxi(lu)
+    check_yiqu(lu)
+    check_sanjia(lu)
+    check_qingtai(lu)
+    check_chengzhu(lu)
+    check_weitian(lu)
+    check_ruizhen(lu)
+    check_huanji(lu)
+    check_shiyi(lu)
+    check_ronglie(lu)
+    check_huguang(lu)
     check_shuang(lu)
     check_qiucha(lu)
     check_junpei(lu)
@@ -284,7 +352,6 @@ module Suan
     check_triple(lu)
     check_meeting(lu)
   end
-
   def self.check_qitong(lu)
     require_relative '机读'
     machine = Machine.new(lu)
@@ -554,6 +621,1644 @@ module Suan
     r = machine.answer('fn'=>fn,'values'=>large,'mode'=>'alt')
     abort "双据先约有异 #{r[:output]}" unless r[:ok] && r[:result]['alt']==%w[2 1]
     puts '过  双据四笔互核、四草、黍酒原列、五停及先约避大积'
+  end
+
+  # 换一把每里十二步的尺。径只八步，周恰二里。须接上一笔实得，步下的三分也要带走。
+  def self.check_hengdu(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 里步交接有异 #{values} #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    travel = both.call('两至分游',[2,1,1,6,2,1,2,12],%w[1 1 0 2 0 6 0 4 4 5])
+    abort '衡间不是整步。' unless travel[4]=='0'
+    ring = both.call('倍间增径',[0,4,travel[2],travel[3],12],%w[0 8 2 0])
+    degree = both.call('衡分一度',[ring[2],5,2,12],%w[0 9 3 5])
+    both.call('去极',[3,-2,degree,12],%w[1 0 2 2 5])
+    r = machine.answer('fn'=>'去极','values'=>[3,-2,degree,300],'mode'=>'base')
+    abort "去极混用里步率未停在还里分 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('一度步分不能整还里分')
+    both.call('里步分程',[10,6,5,2,12],%w[4 2 2 5])
+    puts '过  两至分游接增径、分度、去极，另验带步分程与步分不能整还里分'
+  end
+
+  # 换章月与周天母。积度保留原乘母十，去周才齐为三十。
+  def self.check_yuehoutian(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    take = lambda do |fn,values,mode,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      good = r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+      abort "#{fn} 行度、积度或周余有异 #{r[:output]}" unless good
+      r[:result]['base']
+    end
+    speed = check_jingyue(machine,take)
+    total = take.call('积后天',[1,1,2,speed],'both',%w[5 1 10])
+    rest = take.call('去周取余',[total,7,3],'both',%w[2 0 13 30])
+    take.call('不及故舍',[1,1,2,12,5,1,7,3],'both',total+rest)
+    r = machine.answer('fn'=>'不及故舍','values'=>[1,1,2,12,5,1,7,0],'mode'=>'alt')
+    abort "去周零母停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('月后天术：周天母须正')
+    puts '过  积岁、积周与经月，月后天递交行度与积度，去周另齐母，合算同答与停因'
+  end
+
+  # 棱长十分之六，丸径平方为二十五分之二十七。交全余积才会还回原棱。
+  def self.check_wanzhong(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 两幂、余积或积母有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    both.call('立方两幂',[6,10],%w[18 27 25])
+    diameter = both.call('立方求丸径',[6,10],%w[5 5 2])
+    edge = both.call('丸中立方',diameter,%w[3 5 0])
+    both.call('二质相率',edge.take(2)+[81],%w[243 9 125])
+    r = machine.answer('fn'=>'二质相率','values'=>[6,10,2],'mode'=>'alt')
+    abort "同约数未尽停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('丸中立方术：同约数不能除尽两积幂子')
+    puts '过  两幂同母、丸径还棱、二质相率与不能同约'
+  end
+
+  # 一尺的两率分开核。五尺内棱交径至周，拆开求积与合算互验。
+  def self.check_fangzhou(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 方周、圆周或面积有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    both.call('方周率',[1,1,0,8,5],%w[16 1 10 1])
+    both.call('方周率',[1,1,0,8,6],%w[16 1 12 1])
+    d = both.call('立方求丸径',[5,1],%w[8 1 11])
+    squares = both.call('方周率',d+[8,5],%w[1200 1 750 1])
+    area = both.call('周知圆幂',squares.last(2)+[75,1],%w[474 8 324])
+    both.call('方周求圆',d+[8,5],%w[27 1 21]+area)
+    r = machine.answer('fn'=>'方周求圆','values'=>[2,1,0,0,5],'mode'=>'base')
+    abort "零方率幂停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('方周率术：方率幂须正')
+    puts '过  一尺两率分读、丸径接方周、半周半径所积与零方率幂'
+    check_hegai(lu)
+  end
+  def self.check_fangting(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    # 异母、换头、分高。逐件清母反验在道码自验中。
+    values = [2,3,4,9,3,5]
+    {'三品棋'=>%w[16 135 2 135 1 405],'方差求亭'=>%w[8 45 4 405 76 405]}.each do |fn,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 分棋或合亭有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    r = machine.answer('fn'=>'方差求亭','values'=>[1,1,2,1,3952873730080618206,1],'mode'=>'base')
+    abort "合亭并子停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('正负术：相并越界')
+    puts '过  方亭三品、异母合亭与并子越界'
+  end
+
+  def self.check_chihei(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['赤黑分棋',[0],%w[0 0 1 1]],
+      ['赤黑分棋',[2],%w[10 5 1 16]],
+      ['赤黑分积',[1,2,2,3,3,5,2],%w[1 16 1 32 1 160]]
+    ].each do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 两色或未分余数有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    r = machine.answer('fn'=>'赤黑分棋','values'=>[32],'mode'=>'base')
+    abort "分棋停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('鼈臑术：分棋总份越界')
+    puts '过  赤黑棋初置、再分、分尺折积与份数越界'
+  end
+
+  def self.check_chumeng(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 所斩甍广、分棋或合积有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    cut = both.call('斩亭合甍',[7,2,3,5,4],%w[5 3 5 4 50 27 335 108])
+    roof = cut.first(2)+[7,2,3,5,4]
+    both.call('甍分棋',roof,%w[25 72 125 432])
+    both.call('袤差求甍',roof,%w[25 36 125 108]+cut[4,2])
+    both.call('刍甍',[1,1,2,3,1,1,1],%w[7 6])
+    r = machine.answer('fn'=>'甍分棋','values'=>[1,1,2,3,1,1,1],'mode'=>'base')
+    abort "分棋未辨上下袤 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('刍甍术：分棋上袤长于下袤')
+    puts '过  斩亭还广、分棋合甍、互袤通算及分棋越形'
+  end
+
+  def self.check_chutong(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 周袤、两幂或分积有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    both.call('并周求袤',[2,5,2],%w[7 4])
+    pool = both.call('曲池',[2,5,1,3,2,5,2,3,7,5],%w[7 4 4 7 3])
+    solid = [5,2,3]+pool.first(3)+[7,5]
+    both.call('广袤差求童',solid,%w[7 20 119 60]+pool.last(2))
+    both.call('互乘求童',solid,%w[17 12 43 12]+pool.last(2))
+    both.call('广袤差求童',[1,4,3,13,2,5,3,7],%w[-11 35 27 35 16 35])
+    r = machine.answer('fn'=>'曲池','values'=>[2,5,4,3,2,5,2,3,7,5],'mode'=>'alt')
+    abort "曲池下周倒置未停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('刍童术：曲池中周不可大于外周')
+    puts '过  曲池分周还袤、两又法接积、两差异向与下周倒置'
+  end
+
+  def self.check_yuntu(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    step = machine.answer('fn'=>'负土一返','values'=>[1,1,0],'mode'=>'base')
+    abort "棚除一步折返有异 #{step[:output]}" unless step[:ok] && step[:result]['base']==%w[11 4]
+    [
+      ['程行求返',[10]+step[:result]['base'],%w[3 7 4 40 11]],
+      ['负土计返',[10,11,8,1,1,0],%w[11 4 3 7 4 40 11 11 8 5 1]],
+      ['载土计返',[13,15,2,2,3,3],%w[5 1 2 3 1 13 5 5 2 13 2]]
+    ].each do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 余步、返数或每人所到有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    r = machine.answer('fn'=>'程行求返','values'=>[10,0,1],'mode'=>'alt')
+    abort "零返步未停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('负土术：一返须正')
+    puts '过  棚除折步、余步与分返、六数计返及零返步'
+  end
+
+  def self.check_zhui(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['追及率',[100,250,30,'不及'],'base',%w[30 70 7 25]],
+      ['相遇日分',[3,9,6,8],'base',%w[30 78 144]],
+      ['追客所行',[300,1,3,3,4],'both',%w[325 2 780 1]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 率、时刻或所行有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+    end
+    r = machine.answer('fn'=>'追及率','values'=>[0,80,80,'同行'],'mode'=>'base')
+    abort "未追近仍取率 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('追及术：取率须有追近')
+    puts '过  犬追兔两率、倍母、相遇里与主人日里，另核无正率'
+  end
+
+  def self.check_liecha(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    check = lambda do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 取位、衰或共母有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    check.call('末衰求重',[5,4,2,2],'both',%w[5 2])
+    check.call('锥行衰',[2,5],'base',%w[13 15 19 3 1 70 7])
+    check.call('衰相去',[9,3,4,4,3],'both',%w[4 3 3 4 7 12 11 2 7 66])
+    series = check.call('依竹节分钱',[5,2,3],'both',%w[8 1 6 5])
+    check.call('逐项',[series,4],'base',%w[5 6])
+    r = machine.answer('fn'=>'依竹节分钱','values'=>[4,1,3],'mode'=>'alt')
+    abort "末项非正仍分钱 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('金箠术：末项须正')
+    puts '过  金箠末起、锥行均减、竹节逐差、丁所得钱与末项非正'
+  end
+
+  def self.check_lingtong(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    big = [4000000000,[4000000000]*4]
+    [
+      ['同日共至',[5,7,2],'base',%w[35 7 5 12 10 25 25 12]],
+      ['依数令同',[50,[1,50,1,30,1,15]],'both',[%w[1 1 5 3 10 3],'6','1']],
+      ['各渠日满',[[1,3,1,1,5,2,3,1,5,1]],'both',[%w[3 1 1 1 2 5 1 3 1 5],'74','15','15','74']],
+      ['依数令同',big,'alt',[%w[4000000000 1 4000000000 1],'8000000000','1']]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      k = mode=='both' ? 'base' : mode
+      abort "#{name} 取同或并齐有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][k]==expected
+    end
+    [
+      ['依数令同',big,'base','整数乘溢出'],
+      ['各渠日满',[[1,3,0,1]],'alt','同齐术：率的子母须正']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  齐至、三程用徒、日满与满日，另核先约免大乘及零日'
+  end
+
+  def self.check_guanmai(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    rice = [3,1,5,1,7,1]
+    gold = [2,1,3,1,4,1,5,1,6,1]
+    bull = [270,9,30,190,7,330]
+    large = [4000000000,2000000000]*2
+    [
+      ['递损通率草',[gold],'base',%w[720 120 600]],
+      ['递损通率',[rice],'both',%w[35 16 19]],
+      ['逐次取余',[175,16,rice],'both',%w[175 48 175 24 35 24 35 6 5 6 5 1]],
+      ['递损通率',[large],'alt',%w[4 1 3]],
+      ['齐其假令',bull,'base',%w[1890 1710 63 623700 51300 9900]],
+      ['维乘',bull,'base',%w[675000 22680 180]],
+      ['盈朒正率',bull,'both',%w[625 21]],
+      ['两差草',[9,1,10,8,1,3,1],'base',%w[53 7 1]],
+      ['盈朒正率',[9,1,3,7,1,4],'both',%w[57 7]]
+    ].each do |name,values,mode,expected|
+      item = catalog.find { |i| i[:fn]==name }
+      abort "#{name} 所据书有异" unless item && item[:book].include?('九章算术')
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      k = mode=='both' ? 'base' : mode
+      abort "#{name} 出率或次序有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][k]==expected
+    end
+    [
+      ['递损通率草',[large],'方堢壔术：逐因相乘越界'],
+      ['盈不足',[9,1,3,7,1,4],'盈不足术：户数不尽'],
+      ['两差草',[9,1,10,8,1,3,2],'两盈两不足术：同盈限一或零']
+    ].each do |name,values,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>'base')
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  诸关本余取、逐关米、两维、正率与两盈，另核原母越界、分户及同盈标记'
+  end
+
+  def self.check_jialing(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['假令实法',[2,2,3,2],'base',%w[10 4]],
+      ['假令实法',[20,2,30,2],'base',%w[100 4]],
+      ['两物',[10,7,1,1,30,50,2,3],'both',%w[5 2 15 2]],
+      ['假令实法',[5,5,6,12],'base',%w[90 17]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 故米斗升或瓜瓠日分有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+    end
+    puts '过  两次假令随斗升取实、两物验添粟、瓜瓠试日'
+  end
+
+  def self.check_mori(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['两长日积',[10,30,2],%w[30 1 45 1 40 1 15 2]],
+      ['末日取分',[2,30,35],%w[32 13 6 13]],
+      ['末日取分',[2,5,0],%w[3 1 1 1]],
+      ['日分添长',[90,15,6,13,2],%w[630 13]],
+      ['日分添长',[2805,179,135,191,2],%w[279960 191]],
+      ['破半入残草',[2805,179,135,191],%w[1402 1 63 99 191 0 1465 290 382]],
+      ['破半入残草',[3,3,1,2],%w[1 1 0 3 2 1 2 1 4]],
+      ['还迎',[6000,386,26,194,1,15,2],%w[3000 191 866040 191 279960 191]]
+    ].each do |name,values,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 日分或半里余分有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['末日取分',[1,0,1],'base','前试须仍不足'],
+      ['日分添长',[1,1,1,2,0],'alt','每单位格数须正'],
+      ['破半入残草',[3,3,3,2],'base','末日分过一日'],
+      ['破半入残草',[1,1,1,4611686018427387904],'alt','逐因相乘越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  两长日积、末日取分与日分添长，另验半里入残、进位及原法越界'
+    check_huanying(lu)
+  end
+  def self.check_gewei(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['各维两实',[5,15,10,2,18,2],'base',%w[30 210 12]],
+      ['各维两实',[50,50,10,55,25,2],'base',%w[650 350 12]],
+      ['器容试草',[5,300,200,55],'base',%w[275 25 125 180 0 20]],
+      ['器容',[5,300,200,50,55],'both',%w[325 6 175 6]],
+      ['漆油两转',[45,4,3,4,4,5],'both',%w[15 1 75 4]],
+      ['试漆草',[30,9,3,4,4,5],'both',%w[21 12 1 15 1 0 6 1]],
+      ['试漆草',[10,1,3,2,4,5],'both',%w[9 2 3 5 6 0 49 6]],
+      ['易油',[17,1,3,2,5,1,3],'both',%w[2 1 6 1 15 1]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 两实、容数或漆油有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['各维两实',[5,15,0,2,18,0],'base','两差俱零'],
+      ['器容试草',[5,300,200,61],'base','试大器超过首组容量'],
+      ['漆油两转',[1,0,3,4,4,5],'alt','母须正'],
+      ['试漆草',[30,31,3,4,4,5],'base','出漆超过所有']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  各维两实、单试大小器、漆换油与油和漆，另核差母与入量'
+  end
+
+  def self.check_jinshu(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['交易一枚草',[9,11,48],'base',%w[528 432 4752 4656 4848 96 192 11]],
+      ['一枚盘差',[9,11,143,4],'both',%w[13 2 13 1]],
+      ['一枚盘差',[12,15,115,4],'both',%w[23 4 23 2]],
+      ['金银算草',[9,11,13,48,32],'base',%w[49 15 2288 64 20592 704]],
+      ['逐返草',[1,2,[2,4],3,2],'both',%w[3 1 1 1 2 1 -2 1]],
+      ['倒还草',[2,3,[1,2]],'both',%w[2 1 4 3 7 3 14 9]],
+      ['倒还',[10,13,[14000,13000,12000,11000,10000]],'base',%w[11312640000 371293]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 盘差或归钱有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['交易一枚草',[9,9,48],'base','银枚须多于金枚'],
+      ['一枚盘差',[9,11,143,0],'alt','枚数与重量须正'],
+      ['逐返草',[1,2,[2,4],3,0],'base','本母须正'],
+      ['逐返草',[1,2,[2,4],1,2],'alt','末返之前已欠'],
+      ['倒还',[3,2,[1,2]],'base','成率低于本率']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  金银两次试盘、单边与盘差、蜀贾逐返与倒还，另验枚数、分母和早欠'
+  end
+
+  def self.check_huguang(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['并差求弦',[124,68],'both',%w[100 1 0]],
+      ['并差求弦',[10,0],'both',%w[7 1 1]],
+      ['并差求弦',[4,1],'both',%w[5 2 9]],
+      ['并差求弦',[7000000000,1000000000],'alt',%w[5000000000 1 0]],
+      ['弦差求并',[10,0],'both',%w[14 1 4]],
+      ['弦差求并',[100,68],'both',%w[124 1 0]],
+      ['弦差求并',[3000000000,2999999999],'alt',%w[3000000000 1 5999999999]],
+      ['合弦求差',[124,100],'both',%w[68 1 0]],
+      ['合弦求差',[7,5],'both',%w[1 1 0]],
+      ['合弦求差',[6,5],'both',%w[3 1 5]],
+      ['合弦求差',[3000000001,2200000000],'alt',%w[824621121 1 800703358]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "#{name} 面、母、余积有异 #{r[:output]}"
+      end
+    end
+    [
+      ['并差求弦',[7,-1],'alt','户广术：句股差须非负'],
+      ['并差求弦',[5,5],'base','户广术：所给并或弦须过句股差'],
+      ['弦差求并',[5,5],'alt','户广术：所给并或弦须过句股差'],
+      ['合弦求差',[5,5],'base','户广术：句股并须过弦'],
+      ['合弦求差',[8,5],'base','户广术：两弦幂不及句股并幂'],
+      ['合弦求差',[16,10],'alt','户广术：两弦幂不及句股并幂'],
+      ['并差求弦',[4000000000,0],'base','正负术：相乘越界'],
+      ['并差求弦',[2200000000,1],'base','开方术：母乘定实越过本篇整数界'],
+      ['弦差求并',[7000000000000000000,1400000000000000000],'alt','正负术：相乘越界'],
+      ['合弦求差',[3000000001,2200000000],'base','正负术：相乘越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  户广并差弦互求、无差与异奇偶，另验十次停因'
+  end
+
+  def self.check_xietian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['积里成亩',[354,1,360],'both',%w[191160 1]],
+      ['三斜积实',[1,3,1],'base',%w[-1 2 3 16]],
+      ['三斜幂积',[49,49,49],'both',%w[84 4 147]],
+      ['三斜求积',[13,14,15,300],'both',%w[84 1 31500 1]],
+      ['三斜求积',[300000,400000,500000,300],'alt',%w[60000000000 1 22500000000000 1]],
+      ['斜荡内率',[8,4,5],'both',%w[16 1 3 5 41]],
+      ['斜荡求积',[8,4,5,4,5,300],'both',%w[10 1 26 1 9750 1]],
+      ['斜荡求积',[17,24,20,15,26,360],'both',%w[150 1 354 1 191160 1]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 田积、余积或亩数有异 #{r[:output]}"
+      end
+    end
+    [
+      ['积里成亩',[1,1,0],'alt','里田术：里法须正'],
+      ['三斜积实',[1,4,1],'base','三幂不成田'],
+      ['三斜求积',[1,1,1,300],'alt','田积未开尽'],
+      ['三斜求积',[300000,400000,500000,300],'base','正负术：相乘越界'],
+      ['斜荡内率',[17,24,27],'base','西股未开尽'],
+      ['斜荡求积',[10,24,20,15,26,360],'alt','西股须短于北阔']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  两种里法、三斜与斜荡，另验六次停因'
+  end
+
+  def self.check_jiaotian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['从方命分',[1,1,15,4],'both',%w[0 4 19 4]],
+      ['从方命分',[1,1,1,2],'both',%w[0 2 3 2]],
+      ['从方命分',[4000000000000000000,1,1,4],'alt',%w[1999999999 13999999997 15999999997 4]],
+      ['蕉田立式',[973410,1],'both',%w[9223351270068255310 947527028099 4]],
+      ['蕉田开草',[576,34],'both',%w[2269810000 82655 1 21742 10426 126140 1]],
+      ['蕉田开草',[707,293],'both',%w[10000000000 103500 1 60846 203284 225193 1]],
+      ['蕉田依草',[576,34],'both',%w[685639183 63070]],
+      ['蕉田依草',[4,1],'both',%w[9637 566]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 从方、命分或三半有异 #{r[:output]}"
+      end
+    end
+    [
+      ['从方命分',[1,1,0,0],'alt','分实从方：从母须正'],
+      ['从方命分',[4000000000000000000,1,1,4],'base','正负术：相乘越界'],
+      ['蕉田立式',[973411,1],'alt','正负术：相乘越界'],
+      ['蕉田开草',[1,2],'base','蕉田求积术：中长短于中广'],
+      ['蕉田依草',[1,0],'alt','句股术：边与母须正']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  从方命分与蕉田三半，另验五次停因'
+  end
+
+  def self.check_piaotian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['漂田小斜式',[16,5,12],'both',%w[43264 121]],
+      ['漂田小斜式',[16000,5000,12000],'alt',%w[43264000000 121]],
+      ['漂田四斜',[16,5,13,20,12],'both',%w[320 11 208 11 100 11 65 11]],
+      ['漂田四斜',[16000,5000,13000,20000,12000],'alt',%w[320000 11 208000 11 100000 11 65000 11]],
+      ['漂田依术',[16,5,13,20,12],'both',%w[325 22 126 1 3097 22]],
+      ['漂田依术',[15,6,10,17,8],'both',%w[20 1 84 1 104 1]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 实隅、四斜或依术的水积有异 #{r[:output]}"
+      end
+    end
+    [
+      ['漂田小斜式',[2,2,1],'alt','中斜须长于水直'],
+      ['漂田四斜',[16,5,12,20,12],'base','残小斜不合水直与径'],
+      ['漂田依术',[16,5,13,21,12],'alt','残大斜不合中斜与径'],
+      ['漂田依术',[16000,5000,13000,20000,12000],'base','正负术：相乘越界']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  漂田实隅、四斜与依术三数，另验四次停因'
+  end
+
+  def self.check_huantian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['周径进退',['周',30],'both',%w[180 19 10125 2 20349 286]],
+      ['周径进退',['径',10],'both',%w[664 21 6250 1 4190 53]],
+      ['环田两率',[160000,50000],'alt',%w[4096000000000000000 1 3906250000000000000 1]],
+      ['两率较草',[10125,2,2560,1],'base',%w[20 1298025 2362256 4 10 2 -1298025 11876000 5938000 -80000 -40000 1 0 -1298025 2311200 51380 -320 -4]],
+      ['两率较面',[9,25,4,25],'both',%w[0 25 25 625]],
+      ['两率较面',[25,4,1,4],'both',%w[2 0 0 16]],
+      ['两率较积',[25,4,1,4],'both',%w[2 1]],
+      ['环田三积',[30,8,10,30],'both',%w[48543145 2362256 180 19 28 19 430 17 4190 53 664 21 20349 286 180 19]],
+      ['环田三积',[30,8,3,19],'both',%w[48543145 2362256 180 19 28 19 430 17 853 120 180 19 86747 3040 781 130]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 环田进退、选根或命分有异 #{r[:output]}"
+      end
+    end
+    [
+      ['环田两率',[160000,50000],'base','正负术：相乘越界'],
+      ['两率较面',[2,4,1,2],'alt','大率须过小率'],
+      ['两率较积',[9,25,4,25],'base','再进已至和根或过之，不能命分'],
+      ['两率较积',[1,4,1,16],'alt','再进已至和根或过之，不能命分'],
+      ['环田三积',[25,8,10,30],'base','外周幂须过内周幂']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  环田周径、开较、同周与异周，另验五次停因'
+  end
+
+
+  def self.check_junfen_titian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['带隅命分',[322500,5100,9],'both',%w[57 2559 6135]],
+      ['带隅命分',[4000000000000000000,0,4],'alt',%w[1000000000 0 8000000004]],
+      ['梯田通率',[2,5,11,2],'both',%w[77 2 77 4 847 4 3 2]],
+      ['梯田一截',[34,52,150,3,2400644,58709],'both',%w[18933652500 360096600 528381 58709 49 20276319 412406319 6742728650 137468773 6308035210 134854573]],
+      ['梯田三分',[34,52,150],'both',%w[6450 1 2150 1 117418 2045 2400644 58709 6742728650 137468773 6308035210 134854573 12238357640386 281123640785]],
+      ['梯田三分',[1,2,3],'both',%w[9 2 3 2 11 9 16 11 99 107 59 33 821 963]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 原余、进一所增、截长或接广有异 #{r[:output]}"
+      end
+    end
+    [
+      ['带隅命分',[4000000000000000000,0,4],'base','正负术：相乘越界'],
+      ['梯田一截',[34,52,150,3,50,1],'alt','末广已过北广'],
+      ['梯田三分',[1,2,1],'base','末广已至北广，不能再截']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  梯田通率、带隅命分、前广接后广，另验三次停因'
+  end
+
+
+  def self.check_lintaiceshui(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['临台三率',[30,12,5,5,415,100],'both',%w[996 415 40]],
+      ['涸岸实隅',[30,996,415,40],'both',%w[41912676 24649]],
+      ['立深实隅',[12,5,41912676,24649],'both',%w[6200100 24649]],
+      ['临台测水',[30,12,5,5,83,20],'both',%w[6474 157 0 2490 157]],
+      ['临台测水',[1,2,1,3,1,1],'both',%w[2 5 1 1 5]],
+      ['临台测水',[3000,1200,500,500,415,1],'alt',%w[647400 157 0 249000 157]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 三率、实隅、斜长或立深有异 #{r[:output]}"
+      end
+    end
+    [
+      ['临台测水',[3000,1200,500,500,415,1],'base','正负术：相乘越界'],
+      ['临台测水',[1,1,1,1,1,1],'alt','视线与岸线向外不交'],
+      ['涸岸实隅',[1,2,3,2],'base','视线与岸线向外不交']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  临台三率接斜深两开、尺分换制，另验三次停因'
+  end
+
+
+  def self.check_biaowang(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['方城依草',[640,40,60,195],'both',%w[18560 1 14240 1]],
+      ['表望方城',[640,40,60,195],'both',%w[518400 31 56960 31]],
+      ['方城依草',[20,2,5,9],'both',%w[100 1 220 3]],
+      ['表望方城',[4,1,2,3],'both',%w[6 1 2 1]],
+      ['表望方城',[6400000000,400000000,600000000,1950000000],'alt',%w[5184000000000 31 569600000000 31]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 两隅、城广或去木有异 #{r[:output]}"
+      end
+    end
+    [
+      ['表望方城',[6400000000,400000000,600000000,1950000000],'base','正负术：相乘越界'],
+      ['方城依草',[4,2,2,3],'alt','西行须短于北入'],
+      ['表望方城',[4,1,2,2],'base','北入须短于南入'],
+      ['表望方城',[4,1,2,4],'alt','南入须短于表间']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  表望方城原草及按图两法，另验四次停因'
+  end
+
+
+  def self.check_yaodu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['玲珑生商',[3,[-34992,0,-11664,0,-864,0,72,0,15,0,1]],'both',%w[1 3 24 72 288 864 1728 5184 3888 11664 0]],
+      ['玲珑定商',[[-12,-12,0,6,6]],'both',%w[1 -12]],
+      ['遥度立式',[3,9],'both',%w[-34992 0 -11664 0 -864 0 72 0 15 0 1]],
+      ['圆城径式',[3,9],'both',%w[-2916 -972 9 6 1]],
+      ['遥度圆城',[3,9],'both',%w[9 27]],
+      ['遥度圆城',[6,18],'both',%w[18 54]],
+      ['遥度圆城',[300000000000000000,900000000000000000],'alt',%w[900000000000000000 2700000000000000000]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 逐位生商、末实、径周或两式有异 #{r[:output]}"
+      end
+    end
+    [
+      ['玲珑生商',[3,[-1,2,0]],'base','隅不可为零'],
+      ['玲珑定商',[[-1,2,-3,1]],'alt','定商只收一次变号的列'],
+      ['遥度圆城',[1,1],'base','径未整开'],
+      ['遥度圆城',[30000,90000],'base','正负术：相乘越界'],
+      ['遥度圆城',[1200000000000000000,3600000000000000000],'alt','三因径越界']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  遥度圆城两式、虚位、生商与径周，另验五次停因'
+  end
+
+
+  def self.check_ying(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['圆营立式',[2520,2,12],'both',%w[-526727577600 0 1534464 0 -1]],
+      ['圆营翻草',[2520,2,12],'base',%w[720 0 100 7 -14940217600 73112480000 10444640000 -700000000 -100000000 10 2 0 7470108800 -146193600 -2820000 -10000]],
+      ['圆营两径',[2520,2,12],'both',%w[720 1 1008 1]],
+      ['圆营依草',[2520,2,12],'both',%w[720 1 15840 7]],
+      ['圆营命分',[2520,2,12],'both',%w[711 999 1703 1 703296 2900209]],
+      ['望敌圆营',[2520,2,12],'both',%w[1211832 1703 26660304 11921]],
+      ['望敌圆营',[2532,2,12],'both',%w[3668538 5131 80707836 35917]],
+      ['圆营复股',[2520,2,1211832,1703],'both',%w[40792708320 283282561]]
+    ].each do |fn,values,mode,answer|
+      r=m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 两径、命分或还股有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==answer
+    end
+    [
+      ['圆营两径',[7,2,2],'base','依草退步须过表间'],
+      ['圆营依草',[13,2,5],'alt','小径未整开'],
+      ['圆营复股',[7,2,14,2],'base','还股须径短于相去'],
+      ['圆营立式',[252000,2,12],'base','正负术：相乘越界']
+    ].each do |fn,values,mode,why|
+      r=m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  望敌圆营两径、翻草、命分、还股及四次停因'
+  end
+
+  def self.check_zhizhong(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['营周列人',[5000,2,80],'both',%w[98 240 1120 99]],
+      ['副置加六',[98],'both',%w[849 4 12 850]],
+      ['副置加六',[10520478334],'alt',%w[9223372036607190463 4 12 9223372036607190464]],
+      ['逐层并径',[4240,3,80],'both',%w[8 400 9 400 3 6960 1]],
+      ['两陵望径',[800,1500,80,48],'both',%w[26500 1 75260 3 4240 3]],
+      ['知众依草',[1500,80,48,80],'both',%w[2500 1 98 120 560 849 4 12]],
+      ['知众依术',[1500,80,48,80],'both',%w[2500 1 99 120 560 867 3 12]],
+      ['望知敌众',[800,1500,80,48,80],'both',%w[4240 3 9 400 3 6960 1 273 240 560]],
+      ['望知敌众',[800,1500,80,48,81],'both',%w[4240 3 9 352 3 6888 1 267 147 567]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 外周、收弃或层径有异 #{r[:output]}"
+      end
+    end
+    [
+      ['副置加六',[-1],'base','外周人数不可负'],
+      ['副置加六',[4000000000],'base','正负术：相乘越界'],
+      ['知众依术',[80,80,48,80],'alt','入表须短于退表'],
+      ['望知敌众',[1,2,1,1,1],'base','南陵须在表外']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  望知敌众两陵、外周、两次收弃、逐层并径及四次停因'
+  end
+
+  def self.check_futu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['列锔定表',[92,14,5,25,7],'both',%w[422 150 272]],
+      ['入锔求轮',[150,600,300],'both',%w[300 1 450 1]],
+      ['入锔求轮',[4000000000,4000000000,4000000000],'alt',%w[4000000000 1 8000000000 1]],
+      ['浮图依草',[92,14,5,25,7,48,300,600,30],'both',%w[422 150 1170 1 300 1 870 1 900 1]],
+      ['表望浮图',[92,14,5,25,7,48,300,600,30],'both',%w[422 150 1170 1 450 1 720 1 750 1]],
+      ['表望浮图',[2,3,1,5,3,2,3,2,4],'both',%w[13 10 61 3 50 3 11 3 23 3]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 竿、轮或塔心木有异 #{r[:output]}"
+      end
+    end
+    [
+      ['列锔定表',[92,14,5,25,15],'alt','金箠术：所取过末项'],
+      ['入锔求轮',[4000000000,4000000000,4000000000],'base','正负术：相乘越界'],
+      ['浮图依草',[92,14,5,25,1,48,300,600,30],'base','两望须分开'],
+      ['表望浮图',[92,14,5,25,7,272,300,600,30],'alt','入处须高于目']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  表望浮图列锔、大小股较、上下两望、放长及四次停因'
+  end
+
+  def self.check_fuyi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    t = [13628280,11741100,15890940,19740240,24084060,39672000,50616240,76944030,84148230]
+    w = [10,9,8,7,6,5,4,3,2]
+    [
+      ['半上收',[337,2],'both',%w[168 1 2 169]],
+      ['复邑乡法',[t,w],'both',%w[336465120 1451719770]],
+      ['复邑一分',[195502483,2400,1451719770,1],'both',%w[323206 1419217380 1451719770 323207]],
+      ['复邑一分',[10000000000000000,1,10000000000000000,1],'alt',%w[1000 0 10000000000000000 1000]],
+      ['九等定则',[323207,w,1,1000],'both',%w[3232 2909 2586 2262 1939 1616 1293 970 646]],
+      ['复邑修赋',[101922656,2400,t,10000],'both',%w[336465120 1451719770 168499 1044874770 168500 169 152 135 118 101 84 67 51 34]],
+      ['复邑九折',[10,1,[1]*9,1000],'both',%w[9 612579511 163 149539707 163 2 1 1 1 1 1 1 1 1]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 乡法、一分或九等有异 #{r[:output]}"
+      end
+    end
+    [
+      ['半上收',[1,0],'alt','法与母须正'],
+      ['复邑乡法',[[0]*9,w],'base','九等无田'],
+      ['复邑一分',[10000000000000000,1,10000000000000000,1],'base','逐因相乘越界'],
+      ['九等定则',[1,w,0,1],'alt','法与母须正'],
+      ['复邑修赋',[1,1,[1]*8,1000],'base','须列九等'],
+      ['复邑九折',[1,2400,t,0],'alt','法与母须正']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  复邑九等、乡法、一分、两次取位、递折及六次停因'
+  end
+
+  def self.check_hushui(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    old = [35700,82893900,35973900]
+    move = [407,516,375,463]
+    rates = [35,115000,134000,1200,900,32000,4000000]
+    large = [4000000000000000000,1,1,1,3,7]
+    [
+      ['原户田地',old+rates.take(3),'both',%w[1020 1 117 10 117300000 1 1567800 1]],
+      ['割田归户',[1020,1]+move,'both',%w[97 1 782 1 979 1]],
+      ['物力和买',[126930,1,32000,4000000,3,7],'both',%w[12693 3200 4759875 1 11106375 1]],
+      ['物力和买',large,'alt',%w[4000000000000000000 1 1200000000000000000 1 2800000000000000000 1]],
+      ['田地起税',[97,1,117,10,rates],'both',%w[3395 1 116400 1 10530 1 126930 1 7808500 1 3346500 1 783900 1 783900 1 4759875 1 11106375 1]],
+      ['户税移割',[old,move,rates,2],'both',%w[782 1 0 1 27370 1 938400 1 0 1 938400 1 62951000 1 26979000 1 0 1 0 1 35190000 1 82110000 1]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 田地、物力或本折有异 #{r[:output]}"
+      end
+    end
+    [
+      ['原户田地',[1,0,0,2,1,1],'alt','田绢过原税'],
+      ['割田归户',[5,2,2,1,0,0],'base','所出过原田'],
+      ['物力和买',large,'base','逐因相乘越界'],
+      ['田地起税',[1,1,0,0,rates],'alt','母与率须正'],
+      ['户税移割',[old,move,rates,4],'base','户次一至三']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  户税移割分田地、物力和买、三色本折及五次停因'
+  end
+
+  def self.check_mianshui(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    law, pay = %w[累折户法 按户配折]
+    [law,pay].each do |name|
+      item = catalog.find { |i| i[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    h = [12,87,464,2035,8435]
+    large = [6*10**18,[1,1],[1,2]]
+    [
+      [law,[h,[5,10,5,10,4,10,4,10]],'both',%w[8435 1 5409 1 13138 5 7004 5 3562 5]],
+      [law,[h,[1,2,1,2,4,6,4,6]],'both',%w[8435 1 22975 3 50126 9 25846 9 13031 9]],
+      [pay,[10,[1,1,1],[1,2,1,3]],'both',%w[6 1 6 1 3 1 3 1 1 1 1 1]],
+      [pay,large,'alt',%w[4000000000000000000 1 4000000000000000000 1 2000000000000000000 1 2000000000000000000 1]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      key = mode=='alt' ? 'alt' : 'base'
+      abort "#{name} 出数有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][key]==expected
+    end
+    [
+      [law,[[1,1,1],[1,2]],'base','相邻两等须一对折数'],
+      [pay,[10,[1,1],[3,2]],'alt','下等每户不可多于上等'],
+      [pay,large,'base','逐因相乘越界']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  先折户后折绵、两读总法、避大积及三停'
+  end
+
+  def self.check_quanfen(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    name = '均定劝分'
+    item = catalog.find { |i| i[:fn]==name }
+    abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    large = [4000000000000000000,2,[1,1,1]]
+    [
+      [[4,1,[2,3,4]],'both',%w[3 2 39 2 4 1 8 1 5 2 15 2 1 1 4 1]],
+      [large,'alt',%w[1999999999999999999 1 6000000000000000003 1 4000000000000000000 1 4000000000000000000 1 2000000000000000001 1 2000000000000000001 1 2 1 2 1]]
+    ].each do |values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      key = mode=='alt' ? 'alt' : 'base'
+      abort "#{name} 得数有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][key]==expected
+    end
+    [
+      [[3,1,[1]],'alt','至少两项'],
+      [large,'base','相并越界']
+    ].each do |values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  均定劝分、差不尽、先约通母与两停'
+  end
+
+  def self.check_tunzu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    seed, cut, wheat, rent = %w[分种定租 减租分色 夏折二麦 宽减屯租]
+    [seed,cut,wheat,rent].each do |name|
+      item = catalog.find { |i| i[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    rates = [3,2,20,35]
+    small = [10,34,[4,2],[1,4,1,3],[1,2],[2,1],[5,3,3,4]]
+    [
+      [rent,small,%w[7 1 28 1 7 1 21 1 21 2 21 2 7 1 7 2 35 4 21 8 3 1 6 1 2 1 4 1 2 1 2 1 4 3 2 3 5 3 1 2 9 1 25 1 25 2 25 2 125 12 25 8]],
+      [seed,[9782,39586,5,3],%w[5120 1 4662 1 25600 1 13986 1]],
+      [cut,[25600,1,2,10,1,3],%w[5120 1 20480 1 20480 3 40960 3]],
+      [wheat,[7,1,1,1,rates],%w[7 2 7 2 3 1 2 1]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 两路有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      [seed,[2,5,3,3],'base','多率须大于少率'],
+      [cut,[1,1,2,1,0,1],'alt','减分或夏分过一'],
+      [wheat,[7,1,1,1,[3,2,35]],'base','减分与麦率各四数']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  宽减屯租、官私种、先减后分、二麦异量与三停'
+  end
+
+  def self.check_kedi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    price, rank = %w[官斛石钱 课籴]
+    [price,rank].each do |name|
+      item = catalog.find { |i| i[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    [
+      [price,[35000,900,135,83],'both',%w[22071 115 135 23 27]],
+      [rank,[[35000,29500,28100,25850,27300],[900,1200,1700,2900,2100],[135,110,115,120,118],83],
+       'both',%w[2 23164 6 11 1 22071 23 27 3 21507 19 23 5 20679 39 59 4 19885 5 12]],
+      [rank,[[1,3,2],[0,0,0],[2,5,4],1],'both',%w[2 0 3 5 1 0 1 2 3 0 1 2]],
+      [price,[9223372036854775807,1,2,1],'alt',%w[4611686018427387904 0 2 0 1]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      key = mode=='alt' ? 'alt' : 'base'
+      abort "#{name} 石钱有异 #{r[:output]}" unless r[:ok] && (mode=='alt' || r[:same]) && r[:result][key]==expected
+    end
+    [[price,[7,0,0,1],'base','官斗与州斗合数须正'],
+     [rank,[[1,2],[0],[1,2],1],'alt','石价、水脚与州斗须同州数']].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  课籴五路、官斛石钱、同价留次、先约合余及两停'
+  end
+
+  def self.check_qingji(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[分限归末 银绢合解 本色原佣 足担原佣 折解实佣 折解轻赍]
+    names.each_with_index do |name,i|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && (i.zero? || item[:alt])
+    end
+    a = [[3200,64000],[2200,2000],[54,1000,5],3,[1000,6,1],[500,60,5000000],[270,1000]]
+    b = [[2700,49200],[2300,2420],[59,1000,5],3,[980,42,10],[500,60,5000000],[295,1000]]
+    fee = [a[0],a[4],a[5].first(2),a[6]]
+    [
+      [0,[398126000,3],'base',%w[132708666 2 132708668]],
+      [1,b.first(4),'both',%w[125274000 2123288135 35 59 424657627 0 5 141552542 1 141552543]],
+      [2,fee,'both',%w[38400 1 6400000 1 6438400 1 643840000 27]],
+      [3,fee,'both',%w[42000 1 6402000 1 6444000 1 71600000 3]],
+      [4,[424657627,b[4],5000000,b[6]],'both',%w[349578 198183 1250000 69915600 59]],
+      [5,a,'both',%w[135040000 2500740740 40 54 500148148 0 5 166716049 1 166716050 38400 1 6400000 1 6438400 1 643840000 27 600177 486 625 20005900 9 583822300 27]]
+    ].each do |i,values,mode,expected|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 答异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [[0,[5,0],'base','限数、母与折率、担率须正'],
+     [5,[[1,1],[1,2],[1,1,1],2,[1,1,1],[1,1,1],[1,1]],'alt','实用佣钱过原理']].each do |i,values,mode,why|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  轻赍分限、展钱、两种原佣、实用、整题及两停'
+  end
+
+  def self.check_benxi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[三差乘率 一库本息 推求本息]
+    names.each_with_index do |name,i|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && (i.zero? || item[:alt])
+    end
+    banks = [[493800,1,370300,1,246800,1],[3,2,1,1,4,9,1,3,6],[1,100,25,1000,3,100]]
+    limit = 9223372036854775807
+    [
+      [0,[3,2],'base',%w[2 4 3]],
+      [1,[1,1,[1,1],[1,3,2,5]],'both',%w[1 2 1 6 1 2 1 5 11 30]],
+      [1,[1,1,[limit,limit],[1,1,1,1]],'alt',%w[1 2 1 2 1 2 1 2 1 1]],
+      [2,banks,'both',%w[246900 1 2469 1 164600 1 4115 1 82300 1 2469 1 9053 1 26450 1 529 2 105800 1 2645 1 238050 1 14283 2 10051 1 24680 1 1234 5 74040 1 1851 1 148080 1 22212 5 32701 5 128221 5]]
+    ].each do |i,values,mode,expected|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 答异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+    end
+    [[1,[1,1,[1],[1,0]],'base','本与息率的母须正'],
+     [2,[[1,1,2,1],[1],[1,1]],'alt','每库每等须有一差']].each do |i,values,mode,why|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  三差、一库零分、同约大差、三库九本及两停'
+  end
+
+  def self.check_yiqu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[进退对乘 对乘通率 首尾分物 计米易曲]
+    names.each_with_index do |name,i|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && (i.zero? || item[:alt])
+    end
+    pairs = [7,3,10,17,20,9,330,910]
+    limit = 9223372036854775807
+    [
+      [0,[pairs],'base',%w[462000 198000 336600 151470 417690]],
+      [1,[pairs],'both',%w[15400 6600 11220 5049 13923 29323]],
+      [1,[[1,limit,limit,1]],'alt',['1',limit.to_s,'1','2']],
+      [2,[3,2,[2,6,5,10]],'both',%w[3 14 9 14 9 7]],
+      [3,[175938,1,[7,3,10,17,20,9,110,130]],'both',%w[92400 1 39600 1 67320 1 30294 1 83538 1 35802 1]]
+    ].each do |i,values,mode,expected|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 答异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+    end
+    [[2,[1,0,[1,1]],'base','总量母须正'],
+     [3,[1,1,[1,1,1,1,1,1]],'alt','须列谷米、米麦、麦曲、曲米四对']].each do |i,values,mode,why|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  进退对乘、并端、先约、首尾分物、计米易曲及两停'
+  end
+
+  def self.check_sanjia(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[扣耗均率 三合均价]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    limit = 9223372036854775807
+    [
+      [0,[[3,5],[2,4],1,2],'both',%w[6 0 7 0 1]],
+      [0,[[limit],[limit],0,0],'alt',[limit.to_s,'0',limit.to_s,'0','1']],
+      [1,[[12500,16000,21500],[80,75,85],[400000,375000,425000],9725,3000,100],'both',%w[100 0 40275 0 1 503724 15900 40275 212 537 1]],
+      [1,[[1,2],[1,2],[1,2],1,3,3],'both',%w[2 1 2 1 2 7 0 2 0 1 0]]
+    ].each do |i,values,mode,expected|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 答异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+    end
+    [[0,[[1],[2],1,0],'base','扣耗须有余量'],
+     [1,[[1,2],[3,2],[1,1],1,0,3],'alt','色过足色']].each do |i,values,mode,why|
+      r = m.answer('fn'=>names[i],'values'=>values,'mode'=>mode)
+      abort "#{names[i]} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  扣耗均率、三合均价、足色与未足及两停'
+  end
+
+  def self.check_qingtai(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[棚道分段 棚道定率 棚道定率草 棚道一返 均科起夫 计作清台 分停踏踪]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    h = [1,3,1,2,2,3,1,1]
+    r = [1,1,5,3,7,3,5,2]
+    [
+      [0,[h],%w[1 3 1 6 1 6 1 3]],
+      [1,[h,r],%w[11 6]],
+      [2,[h,r],%w[79 72]],
+      [3,[1,1,0,1,3],%w[11 30]],
+      [4,[1,2,[1,1],[1,1]],%w[4 2 1 0 1 1 1 0 1 1]],
+      [6,[820,1820,6,[480,420,300],'术'],%w[80 200 1 1620 1 81 4 70 175 1 1245 1 249 14 50 125 1 945 1 189 10]],
+      [6,[3,9,2,[2,4],'草'],%w[1 1 2 17 2 17 2 2 2 1 6 1 3 1]],
+      [5,[7700000,3,[154000,9,30800,3],21600,13,10,698,3,[133866,237984,312354],[1,2,3]],
+       %w[42120 349 67182500 3159 153668900 3159 75816 48646 9 18241 60444 18242 8 16214 70576 16215 7 14188 4892 14189]]
+    ].each do |i,values,expected|
+      ans = m.answer('fn'=>names[i],'values'=>values,'mode'=>'both')
+      abort "#{names[i]} 答异 #{ans[:output]}" unless ans[:ok] && ans[:same] && ans[:result]['base']==expected
+    end
+    ans = m.answer('fn'=>names[0],'values'=>[[1,2,2,4,1,1]],'mode'=>'alt')
+    abort "至高停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('至高须逐层递增')
+    ans = m.answer('fn'=>names[6],'values'=>[820,1820,6,[479,421,300],'术'],'mode'=>'base')
+    abort "履高停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('各停须足整级')
+    puts '过  清台分段、草按折率、一返、各县起夫、土功、两读踏踪与两停'
+  end
+
+  def self.check_chengzhu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[计幅求砖 女头除虚 合工加管 计定城筑 城筑用料]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    h = [1000,540,50,1000,360,225,840,360,125,660,360,150]
+    [
+      [0,[1000,[1000,1000,1000],[9,7,5],150,120,25],%w[6550 1]],
+      [0,[3000,[400],[1],0,60,25],%w[800 1]],
+      [1,[h,[75,60,360],3,[120,60,25]],%w[981 1]],
+      [2,[[11200,1,80640,1,100800,11],60,120],%w[1111040 11 55552 33 27776 33 1138816 11]],
+      [4,[1000,[1000,1000,1000],[9,7,5],[150,150],[3,2],h,[75,60,360],3,[120,60,25],[500,200,50,3]],%w[6550 1 981 1 500 1 8031 1 81 5]],
+      [3,[1272,1,8031,1,81,5,[1,10],[700,10,2,1000],[60,120]],
+       %w[8193 1 8031 700 81 25 8193 1000 9064341 7000 3021447 140000 3021447 280000 371637981 280000]]
+    ].each do |i,values,expected|
+      ans = m.answer('fn'=>names[i],'values'=>values,'mode'=>'both')
+      abort "#{names[i]} 答异 #{ans[:output]}" unless ans[:ok] && ans[:same] && ans[:result]['base']==expected
+    end
+    ans = m.answer('fn'=>names[0],'values'=>[3,[2],[1],3,1,1],'mode'=>'base')
+    abort "扣脚停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('扣高过首高')
+    ans = m.answer('fn'=>names[1],'values'=>[[1,1,1],[1,1,1],2,[1,1,1]],'mode'=>'alt')
+    abort "眼虚停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('眼虚过全积')
+    puts '过  城筑扣脚与三眼、楼橹护险、石坝加管、五料、丈率与两停'
+  end
+
+  def self.check_weitian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[带纵续方 港渠立式 围田先计 港渠草算 溪面泛高]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    ports = [2124000,54000,24,6,1,3,10,96552000000]
+    [
+      [0,[-268200,-95,78,7],%w[592505329 10000000 -864937202 90615894200]],
+      [1,ports,%w[-268200 -95 78]],
+      [2,ports+[7],%w[592505329 492505329 3555031974 3455031974 1185010658 10000000 -864937202 90615894200 -5189623212 86291208125 -1729874404 89750956959]],
+      [2,[2,3,2,3,2,3,1,100,4],%w[22147 12147 66441 56441 44294 10000 -2346 243424 -7038 238728 -4692 241075]],
+      [3,ports,%w[203 14040000 737640000 204 617 6 557 6 617 1 607 1 68 1]],
+      [4,[2867400000000,907269120000,96552000000,2430000,1300,8,360],%w[1863578880000 1725536 131625]]
+    ].each do |i,values,expected|
+      ans = m.answer('fn'=>names[i],'values'=>values,'mode'=>'both')
+      abort "#{names[i]} 答异 #{ans[:output]}" unless ans[:ok] && ans[:same] && ans[:result]['base']==expected
+    end
+    ans = m.answer('fn'=>names[2],'values'=>[1,1,1,2,1,2,2,7,2],'mode'=>'alt')
+    abort "港底停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('港底为负')
+    ans = m.answer('fn'=>names[4],'values'=>[6,3,4,1,1,8,360],'mode'=>'base')
+    abort "容水停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('容水过夏积')
+    puts '过  围田两港、续开七位、草余、泛高与两停'
+  end
+
+  def self.check_ruizhen(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[方变锐阵 束箭去间 截路求内]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    [
+      [0,[62500,8,1,2,50],%w[250 0 2000 3000 1 362 4 1 52 1 2 90 182 16471 46029 16653 45847]],
+      [0,[82,3,1,2,2],%w[9 1 27 81 2 12 1 2 9 4 0 3 6 15 67 21 61]],
+      [1,[375,182,13],%w[70500 16653 19110 51390 68043]],
+      [2,[375,62500,20],%w[179 40 20 78 70500 820 7180 16110 24090 46410 62520]],
+      [2,[9,28,2],%w[1 4 3 2 45 10 7 1 15 30 31]]
+    ].each do |i,values,expected|
+      ans = m.answer('fn'=>names[i],'values'=>values,'mode'=>'both')
+      abort "#{names[i]} 答异 #{ans[:output]}" unless ans[:ok] && ans[:same] && ans[:result]['base']==expected
+    end
+    ans = m.answer('fn'=>names[2],'values'=>[9,27,2],'mode'=>'alt')
+    abort "两外停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('两外不能平分整列')
+    puts '过  锐阵两余、术草分列、束箭去间、后法补队与一停'
+  end
+
+  def self.check_huanji(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    names = %w[圆束环积 圆束分周 内周求重 计布圆阵 圆营敷布 竹围计竿]
+    names.each do |name|
+      item = catalog.find { |v| v[:fn]==name }
+      abort "#{name} 出处或先约有异" unless item && item[:book].include?('数书九章') && item[:alt]
+    end
+    [
+      [5,[1151,36],%w[6 126 145026 146177]],
+      [5,[1223,42],%w[7 168 205464 206687]],
+      [5,[1,6],%w[1 6 6 7]],
+      [0,[240,9,12],%w[336 432 2592]],
+      [1,[12500,9,12],%w[1340 1436 432 12068 8]],
+      [2,[2600,240,12],%w[9 336 2592 8 340]],
+      [3,[2600,720,9,2],%w[9 2160 240 1008 3024 336 2592 8 340]],
+      [4,[12500,9,12,600,1,4],%w[432 1340 1436 8 804000 861600 3125 9375 1089 6 791 201 67 363 1016 344 1016 56800 363]],
+      [1,[24,4,3],%w[1 10 18 6 2]],
+      [2,[4,1,3],%w[1 1 1 3 1]],
+      [4,[32,3,2,5,1,2],%w[6 8 12 2 40 60 16 16 7 1 8 4 4 7 5 0 4 40 7]]
+    ].each do |i,values,expected|
+      ans = m.answer('fn'=>names[i],'values'=>values,'mode'=>'both')
+      abort "#{names[i]} 答异 #{ans[:output]}" unless ans[:ok] && ans[:same] && ans[:result]['base']==expected
+    end
+    ans = m.answer('fn'=>names[3],'values'=>[2600,721,9,2],'mode'=>'alt')
+    abort "内周停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('内周不容整人')
+    ans = m.answer('fn'=>names[5],'values'=>[1,7],'mode'=>'base')
+    abort "竹围停因有异 #{ans[:output]}" unless ans[:status]=='stopped' && ans[:output].include?('竹围不成整重')
+    ans = m.answer('fn'=>names[5],'values'=>[1317624576693539401,6],'mode'=>'alt')
+    abort "添心到界有异 #{ans[:output]}" unless ans[:ok] && ans[:result]['alt']==%w[1 6 7905747460161236406 9223372036854775807]
+    puts '过  环积、分周借余、求重、计布、敷布两宽、竹围添心与两停'
+  end
+
+  def self.check_jiantian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['尖田两率',[30,25,39],'base',%w[1 15 225 400 1296 90000 291600]],
+      ['尖田立式',[30,25,39],'base',%w[1 -40642560000 0 763200 0 -1]],
+      ['尖田翻草',[30,25,39],'base',%w[1 840 0 100 8 38205440000 9856000000 1232000000 -800000000 -100000000 10 4 0 -9551360000 -320640000 -3240000 -10000]],
+      ['尖田翻草',[5,3,4],'base',%w[2 47 152819 10 4 950000 360000 90000 -40000 -10000 1 7 152819 -113883 -8269 -167 -1]],
+      ['尖田求积',[30,25,39],'both',%w[840 1]],
+      ['尖田求积',[24,13,15],'both',%w[168 1]],
+      ['尖田求积',[42,29,35],'both',%w[1008 1]],
+      ['尖田求积',[330,275,429],'alt',%w[101640 1]]
+    ].each do |fn,values,mode,answer|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==answer
+        abort "#{fn} 两率、进退位或合积有异 #{r[:output]}"
+      end
+    end
+    [
+      ['尖田两率',[30,15,39],'base','小斜须过半广'],
+      ['尖田立式',[30,25,25],'base','大斜须长于小斜'],
+      ['尖田求积',[5,3,4],'base','合积未开尽，余实见翻草'],
+      ['尖田求积',[5,3,4],'alt','分积未开尽'],
+      ['尖田翻草',[330,275,429],'base','正负术：相乘越界']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  尖田两率、翻草、合积与两开，另验五次停因'
+  end
+
+  def self.check_fanglian(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      [[5,12],'both',%w[17 25 17 60 17 60 17 144 17]],
+      [[12,5],'both',%w[17 144 17 60 17 60 17 25 17]],
+      [[6,12],'both',%w[18 2 1 4 1 4 1 8 1]],
+      [[1,2],'both',%w[3 1 3 2 3 2 3 4 3]],
+      [[10,24],'both',%w[34 50 17 120 17 120 17 288 17]],
+      [[3037000499,1],'both',%w[3037000500 9223372030926249001 3037000500 3037000499 3037000500 3037000499 3037000500 1 3037000500]],
+      [[3037000499,3037000498],'both',%w[6074000997 9223372030926249001 6074000997 9223372027889248502 6074000997 9223372027889248502 6074000997 9223372024852248004 6074000997]],
+      [[6000000000,6000000000],'alt',%w[12000000000 3000000000 1 3000000000 1 3000000000 1 3000000000 1]],
+      [[3000000000,4000000000],'alt',%w[7000000000 9000000000 7 12000000000 7 12000000000 7 16000000000 7]],
+      [[4611686018427387903,4611686018427387903],'alt',%w[9223372036854775806 4611686018427387903 2 4611686018427387903 2 4611686018427387903 2 4611686018427387903 2]]
+    ].each do |values,mode,expected|
+      r = machine.answer('fn'=>'容方两廉','values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "容方两廉的原法或两面诸分有异 #{r[:output]}"
+      end
+    end
+    [
+      [[0,12],'base','句股术：边与母须正'],
+      [[12,0],'alt','句股术：边与母须正'],
+      [[1,3037000500],'base','正负术：相乘越界'],
+      [[6000000000,6000000000],'base','正负术：相乘越界'],
+      [[4611686018427387904,4611686018427387904],'alt','正负术：相并越界'],
+      [[6000000000,5999999999],'alt','正负术：相乘越界'],
+      [[1,3037000500],'alt','方堢壔术：逐因相乘越界'],
+      [[3037000499,3037000500],'alt','均输术：相并越界']
+    ].each do |values,mode,why|
+      r = machine.answer('fn'=>'容方两廉','values'=>values,'mode'=>mode)
+      abort "容方两廉停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  容方两廉原法、方边与两面余段，另验八次停因'
+  end
+
+  def self.check_ronglie(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      [[8,15],'both',%w[17 40 8 5 3 1 17 5 3 1 45 8 51 8 6 1]],
+      [[15,8],'both',%w[17 40 45 8 3 1 51 8 3 1 8 5 17 5 6 1]],
+      [[7,24],'both',%w[25 56 7 8 3 1 25 8 3 1 72 7 75 7 6 1]],
+      [[20,21],'both',%w[29 70 40 7 6 1 58 7 6 1 63 10 87 10 12 1]],
+      [[6,8],'both',%w[10 24 3 2 2 1 5 2 2 1 8 3 10 3 4 1]],
+      [[3000000000,4000000000],'alt',%w[5000000000 12000000000 750000000 1 1000000000 1 1250000000 1 1000000000 1 4000000000 3 5000000000 3 2000000000 1]],
+      [[2305843009213693950,3074457345618258600],'alt',%w[3843071682022823250 9223372036854775800 1152921504606846975 2 768614336404564650 1 1921535841011411625 2 768614336404564650 1 1024819115206086200 1 1281023894007607750 1 1537228672809129300 1]],
+      [[1600000000000000000,3000000000000000000],'alt',%w[3400000000000000000 8000000000000000000 320000000000000000 1 600000000000000000 1 680000000000000000 1 600000000000000000 1 1125000000000000000 1 1275000000000000000 1 1200000000000000000 1]]
+    ].each do |values,mode,expected|
+      r = machine.answer('fn'=>'容圆列衰','values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "容圆列衰的原法、两列或直径有异 #{r[:output]}"
+      end
+    end
+    [
+      [[0,4],'base','句股术：边与母须正'],
+      [[3,-1],'alt','句股术：边与母须正'],
+      [[5,5],'base','容圆术：弦开不尽，不能作分数直径'],
+      [[6,6],'alt','容圆术：弦开不尽，不能作分数直径'],
+      [[3000000000,4000000000],'base','正负术：相乘越界'],
+      [[2400000000,2400000000],'base','正负术：相并越界'],
+      [[2305843009213693953,3074457345618258604],'alt','正负术：相并越界'],
+      [[1600000000000000008,3000000000000000015],'alt','正负术：相乘越界']
+    ].each do |values,mode,why|
+      r = machine.answer('fn'=>'容圆列衰','values'=>values,'mode'=>mode)
+      abort "容圆列衰停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  容圆列衰的六份、两半合径与原法，另验八次停因'
+  end
+
+  def self.check_jubing(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['矩幂草',['求并',8,3],'base',%w[64 3 21 1]],
+      ['矩幂草',['先见葭长',5,1],'base',%w[26 2 13 0]],
+      ['矩幂草',['求差',3,10],'base',%w[9 10 0 9]],
+      ['矩幂草',['折竹又术',3,10],'base',%w[91 20 4 11]],
+      ['句并求股弦',[3,10],'both',%w[91 20 109 20]],
+      ['句并求股弦',[20,50],'both',%w[21 1 29 1]],
+      ['句并求股弦',[21,49],'both',%w[20 1 29 1]],
+      ['句并求股弦',[1,2200000000],'alt',%w[4839999999999999999 4400000000 4840000000000000001 4400000000]],
+      ['句并求股弦',[2,3037000499],'alt',%w[9223372030926248997 6074000998 9223372030926249005 6074000998]],
+      ['句并求股弦',[6000000000,20000000000],'alt',%w[9100000000 1 10900000000 1]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "#{name} 矩幂、法实或两段有异 #{r[:output]}"
+      end
+    end
+    [
+      ['矩幂草',['求并',3,4],'base','股弦术：所给两长不能成正股'],
+      ['矩幂草',['折竹又术',3000000000,10000000000],'base','正负术：相乘越界'],
+      ['矩幂草',['先见葭长',3000000000,2000000000],'base','正负术：相并越界'],
+      ['句并求股弦',[2,2],'alt','股弦术：所给两长不能成正股'],
+      ['句并求股弦',[1,2200000000],'base','正负术：相乘越界'],
+      ['句并求股弦',[1000000001,3000000000],'alt','正负术：相乘越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  矩幂草、先见葭长、折竹两段与借一补母，另验六次停因'
+  end
+
+  def self.check_ge(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['并合众句',[3,1,7],'both',%w[21 1]],
+      ['葛绕木',[20,1,3,1,7],'both',%w[29 1 0]],
+      ['每周句股弦',[20,1,3,1,7],'both',%w[3 1 20 7 29 7 0]],
+      ['葛绕木',[3,1,1,1,3],'both',%w[4 1 2]],
+      ['每周句股弦',[3,1,1,1,3],'both',%w[1 1 1 1 1 1 1]],
+      ['葛绕木',[1,2,1,6,2],'both',%w[3 6 4]],
+      ['每周句股弦',[1,2,1,6,2],'both',%w[1 6 1 4 3 12 4]],
+      ['葛绕木',[2,1,3,10,7],'both',%w[29 10 0]],
+      ['并合众句',[4611686018427387903,1,2],'both',%w[9223372036854775806 1]],
+      ['并合众句',[4611686018427387904,2,2],'alt',%w[4611686018427387904 1]],
+      ['每周句股弦',[4611686018427387904,4611686018427387904,3,16,4],'alt',%w[3 16 1 4 5 16 0]],
+      ['葛绕木',[4,1,3458764513820540928,4611686018427387904,4],'alt',%w[5 1 0]],
+      ['葛绕木',[3000000000,1,1000000000,1,4],'alt',%w[5000000000 1 0]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "#{name} 合围、每周三边或葛长有异 #{r[:output]}"
+      end
+    end
+    [
+      ['并合众句',[1,1,0],'base','句股术：周数须正'],
+      ['葛绕木',[20,1,3,0,7],'alt','句股术：边与母须正'],
+      ['每周句股弦',[20,1,1,1,-2],'base','句股术：周数须正'],
+      ['并合众句',[4611686018427387904,2,2],'base','正负术：相乘越界'],
+      ['并合众句',[4611686018427387904,1,2],'alt','正负术：相乘越界'],
+      ['每周句股弦',[4611686018427387904,4611686018427387904,3,16,4],'base','正负术：相乘越界'],
+      ['葛绕木',[3000000000,1,1000000000,1,4],'base','正负术：相乘越界'],
+      ['葛绕木',[3000000000,1,1000000000,1,3],'alt','正负术：相乘越界'],
+      ['葛绕木',[3000000000,1,1000000000,1,1],'base','正负术：相并越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  葛绕木合围与每周句股弦，另验九次停因'
+  end
+
+  def self.check_jiejing(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['各置所借',[[2,3,4,5],[1,1],1],'base',[%w[2 1 1 0 1],%w[0 3 1 1 1],%w[1 0 4 1 1],%w[1 1 0 5 1]]],
+      ['各置所借',[[1,1],[1],1],'base',[%w[1 1 1],%w[1 1 1]]],
+      ['借物求实',[[1,2,3],[1],40],'both',%w[160 7 120 7 40 7]],
+      ['借物求实',[[2,3,4],[-1],1],'both',%w[17 23 11 23 10 23]],
+      ['借物求实',[[2,3,4,5],[1,1],1],'both',%w[11 37 28 111 17 111 10 111]],
+      ['借物求实',[[1,2,3],[1],2000000000000000000],'alt',%w[8000000000000000000 7 6000000000000000000 7 2000000000000000000 7]],
+      ['借物求实',[[1,2,3],[1],7000000000000000000],'both',%w[4000000000000000000 1 3000000000000000000 1 1000000000000000000 1]],
+      ['借物求实',[[1,2],[-1],3074457345618258602],'alt',%w[9223372036854775806 1 6148914691236517204 1]],
+      ['共井重求草',[[2,3,4,5,6]],'base',%w[721 721 76 721 54796 76 0]],
+      ['共井重求草',[[2,2,2]],'base',%w[3 9 3 9 9 1 0]],
+      ['共井',[[4000000,4000001]],'alt',%w[16000003999999 4000000 3999999]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "#{name} 所借、各物之实或井率重求有异 #{r[:output]}"
+      end
+    end
+    [
+      ['各置所借',[[2,3],[1,1],1],'base','所借绕回本物'],
+      ['借物求实',[[2,3,4],[1],0],'alt','所满须正'],
+      ['借物求实',[[1,1],[1],1],'base','此位无主'],
+      ['借物求实',[[1,3],[2],1],'alt','每物之实须正'],
+      ['借物求实',[[1,2,3],[1],2000000000000000000],'base','相乘越界'],
+      ['借物求实',[[1,2],[-1],3074457345618258603],'alt','逐因相乘越界'],
+      ['共井重求草',[[4000000,4000001]],'base','相乘越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  各置所借、借物求实、井率重求与三家等绳，另验七次停因'
+  end
+
+  def self.check_jiaoyi(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['交易两行',[5,6,1,16],'base',[%w[4 1 8],%w[1 5 8]]],
+      ['交易两行',[5,6,1,19],'base',[%w[8 2 19],%w[2 10 19]]],
+      ['交易重率',[5,6,1],'base',%w[4 3]],
+      ['交易质之',[5,6,1,16],'both',%w[32 19 24 19]],
+      ['交易质之',[5,6,1,19],'both',%w[2 1 3 2]],
+      ['交易质之',[3,2,2,1],'both',%w[1 4 1 8]],
+      ['交易质之',[5,6,1,7600000000000000019],'alt',%w[800000000000000002 1 1200000000000000003 2]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      match = r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+      abort "#{name} 两行、率或单重有异 #{r[:output]}" unless match
+    end
+    [
+      ['交易两行',[1,3,2,1],'base','雀不够易'],
+      ['交易重率',[2,2,1],'base','易后两行相同'],
+      ['交易质之',[5,4,1,16],'alt','原雀盘须重于燕盘'],
+      ['交易质之',[5,6,1,7600000000000000019],'base','相乘越界'],
+      ['交易质之',[5,6,1,4611686018427387905],'alt','逐因相乘越界']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  雀燕交易两行、重率与单重，另核易数、轻重及两路越界'
+    check_xiangdang(lu)
+  end
+
+  def self.check_chengshi(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    line = machine.answer('fn'=>'共井诸行','values'=>[[2,3,4]],'mode'=>'base')
+    want = [%w[2 1 0 1],%w[0 3 1 1],%w[1 0 4 1]]
+    abort "各置所取的物位或末实有异 #{line[:output]}" unless line[:ok] && line[:result]['base']==want
+    [[50,100,150],[48,96,144],[1,2,3],[3074457345618258602,6148914691236517204,9223372036854775806]].each do |total,a,b|
+      r = machine.answer('fn'=>'半与太半两行','values'=>[total],'mode'=>'base')
+      want = [['2','1',a.to_s],['2','3',b.to_s]]
+      abort "半与太半的母或所满有异 #{r[:output]}" unless r[:ok] && r[:result]['base']==want
+    end
+    rows = [[3,2,1,39],[2,3,1,34],[1,2,3,26]]
+    goods = [[5,4,3,2,1496],[4,2,6,3,1175],[3,1,7,5,958],[2,3,5,1,861]]
+    [
+      ['法乘扣实',[[0,5,1,24],1,[36,99]],'base',%w[36 864 765 5 153 0]],
+      ['法乘扣实',[[-3,1,-3],0,[2,1]],'base',%w[2 -6 -7 -3 2 -1]],
+      ['余如秉数',[[3,2,1,39],0,[36,153,99]],'base',%w[36 333 153 99]],
+      ['余如秉数',[[2,1,2],0,[1,1]],'base',%w[2 1 2]],
+      ['方程留法',[rows],'base',%w[36 333 153 99]],
+      ['列实直除草',[rows],'base',%w[19440 179820 180 765 36 99]],
+      ['列实直除',[rows],'both',%w[37 4 17 4 11 4]],
+      ['列实直除',[goods],'alt',%w[177 1 121 1 23 1 29 1]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      unless r[:ok] && (mode!='both' || r[:same]) && r[:result][mode=='alt' ? 'alt' : 'base']==expected
+        abort "#{name} 留法、余实或回消有异 #{r[:output]}"
+      end
+    end
+    [
+      ['法乘扣实',[[1,5,1,24],1,[36,99]],'前物未尽'],
+      ['法乘扣实',[[0,5,1,24],1,[0,99]],'已知之母须正'],
+      ['余如秉数',[[2,1,2],0,[1]],'已知须一母及后各物之子'],
+      ['方程留法',[[[2,2,3],[1,1,1]]],'此位无主'],
+      ['列实直除',[goods],'相乘越界'],
+      ['半与太半两行',[3074457345618258603],'相乘越界']
+    ].each do |name,values,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>'base')
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  法乘扣实、余如秉数、三禾留法与列实直除，另核四物价越界和先约'
+  end
+
+  def self.check_sanlv(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    run = ->(v,mode) { machine.answer('fn'=>'三率悉通','values'=>v,'mode'=>mode) }
+    big = [1,4000000000,8000000000,3]
+    r = run.call([16,12,384,396],'both')
+    abort "络练青三率有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==%w[128 96 99]
+    r = run.call(big,'alt')
+    abort "小母通率有异 #{r[:output]}" unless r[:ok] && r[:result]['alt']==%w[2 8000000000 3]
+    [[big,'base','重今有术：三率同母越界'],[[4611686018427387904,1,2,1],'base','前齐子越界'],
+     [[1,2,1,4611686018427387904],'base','后齐子越界'],[[16,12,0,396],'alt','重今有术：三率须正']].each do |values,mode,why|
+      r = run.call(values,mode)
+      abort "三率悉通停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  三率悉通、互乘过界与小母先约、零中率'
+  end
+
+  def self.check_fulong(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['注日里',[9,'三斗连减'],'base',%w[85 2]],
+      ['注负笼草',[9,128,'三斗连减'],'base',%w[85 2 12750 99 78 6375 64]],
+      ['注负笼',[6,100,'三斗从空'],'both',%w[150 1]],
+      ['注负笼',[3,100,'三斗从空'],'both',%w[180 1]],
+      ['注负笼',[3,100,'三斗连减'],'both',%w[345 2]]
+    ].each do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 里、步或返有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['注日里',[11,'三斗从空'],'base','负笼术：注例只到十斗'],
+      ['注负笼草',[9,0,'三斗连减'],'base','负笼术：斤步须正'],
+      ['注负笼',[-1,100,'三斗从空'],'alt','用徒术：子为负']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  负笼注日里、六斗、三斗两读与九斗余步，另核三停'
+  end
+
+  def self.check_fanshuai(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    solve = lambda do |name,values,mode,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      key = mode=='alt' ? 'alt' : 'base'
+      abort "#{name} 率、衰或物量有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][key]==expected
+      r[:result][key]
+    end
+    rates = [30,27,24]
+    solve.call('齐粟同米',[50,rates],'base',[%w[5 3 50 27 25 12],%w[1620 1800 2025],'972','5445'])
+    solve.call('径求等米',[7,1,50,rates],'both',%w[756 605])
+    big = [3,1,1,[4000000000,8000000000]]
+    solve.call('径求等米',big,'alt',%w[8000000000 1])
+    fee = solve.call('日佣列费',[[20,10],[0,3],[5,2],4,3,2,6,2,1],'both',%w[20 1 35 2])
+    _,_,_,w = solve.call('反费乘户',[[8,7],fee],'both',[%w[8 7],%w[8 7],%w[7 8],%w[1 1]])
+    solve.call('衰分',[30,1,w],'both',%w[15 1 15 1])
+    solve.call('依衰禀粟',[2,1,1,2],'both',[%w[3 4],%w[6 7 8 7],%w[18 35 36 35]])
+    [
+      ['齐粟同米',[0,rates],'base','衰分术：衰非正'],
+      ['径求等米',big,'base','整数乘溢出'],
+      ['径求等米',[7,0,50,rates],'alt','衰分术：母非正'],
+      ['反费乘户',[[8,7],[20,1,35]],'base','均赋术：每县须有一对费数'],
+      ['反费乘户',[[8,7],[20,1,35,0]],'alt','均输术：取衰之量须正'],
+      ['依衰禀粟',[2,1,0,2],'base','禀粟术：米份须正'],
+      ['依衰禀粟',[2,1,1,0],'alt','禀粟术：菽份须正']
+    ].each do |name,values,mode,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  反费乘户、齐粟同米、径求等米与依衰禀粟，另核七停'
+  end
+
+  def self.check_zhifei(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    solve = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 斛费或还粟有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    mileage, daily = %w[里僦列费 日佣列费]
+    solve.call(mileage,[[20,10,12,17,13],[0,200,150,250,150],1,25],%w[20 1 18 1 18 1 27 1 19 1])
+    solve.call(daily,[[20,18,16,14,12,10],[0,70,140,175,210,280],[1,10,5,5,5,5],25,6,50,70,1,1],
+               %w[20 1 714 25 604 25 118 5 576 25 598 25])
+    fee = solve.call(daily,[[20,10],[0,3],[5,2],4,3,2,6,2,1],%w[20 1 35 2])
+    solve.call('均赋',[30,1,[8,7],fee],%w[15 1 15 1])
+    [
+      [mileage,[[2],[0,1],1,25],'base','均赋术：粟价与里列异长'],
+      [mileage,[[1,2],[8*10**18,0],2,8*10**18],'base','方堢壔术：逐因相乘越界'],
+      [daily,[[1,2],[1,2],[1],4,3,2,6,2,1],'alt','均赋术：粟价与日佣列异长'],
+      [daily,[[1],[0],[1],4,3,2,6,-1,2],'base','均输术：所入为负'],
+      [daily,[[1],[3],[1],4,3,2,6,2,-1],'alt','均输术：所入为负'],
+      [daily,[[1],[3],[1],4,3,2,6,2**63-1,1],'alt','均输术：相并越界']
+    ].each do |fn,values,mode,why|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  均赋两种列费、载输分日与从费还粟，另核六停'
+  end
+
+  def self.check_yiyu(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    solve = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 齐衰、从次或进余有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    cart = [10000,[10000,9500,12350,12200],0,[8,10,13,20]]
+    _,m,_,remainders = solve.call('均输待配',cart,[%w[125 95 95 61],'47',%w[3324 2526 2526 1622],%w[22 28 28 16]])
+    route = [1,2,2,3,4,3]
+    solve.call('以少从多',[m,remainders,route],[%w[0 1 1 0],%w[1 0 1],%w[3 31 0]])
+    solve.call('均输配余',[1200,[1200,1550,1280,990,1750],30,[0,1,2,3,5],[4,5,5,2,3,2,2,1]],
+               ['7',%w[228 285 228 171 285],%w[4 5 4 3 5],%w[1 1 0 0 1],%w[1 0 1 1],%w[1 6 3 0],%w[229 286 228 171 286]])
+    solve.call('以少从多',[1,[0,0],[0]],[%w[0 0],[],[]])
+    solve.call('以少从多',[21,[12,15,9,6],route],[%w[0 1 1 0],%w[1 0 1],%w[6 15 0]])
+    r = machine.answer('fn'=>'以少从多','values'=>[m,remainders,[1,2,4,3]],'mode'=>'alt')
+    abort "进后续移停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('以少从多术：进后有余未接移')
+    puts '过  均输待配、以少从多、均输配余，逐进逐余与实出'
+  end
+
+  def self.check_limi(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    both = lambda do |fn,values,expected|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 立幂、斛法或周余积有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    cut = both.call('穿地互求',[576,1,'坚','穿'],%w[768 1])
+    mean = both.call('立幂除积',cut+[10,1,16,1],%w[24 5])
+    bottom = both.call('中平还广',mean+[6,1],%w[18 5])
+    both.call('穿地为垣',[576,1,10,1,16,1,6,1],bottom)
+    both.call('仓高依法',[25,2,38,1,3116,1,2500,1],%w[82 5])
+    rate = [40,3,314,25]
+    square = both.call('圆囷周方',[3240,1]+rate,%w[76302 25])
+    root = both.call('开方',square,%w[276 5 126])
+    both.call('周还囷积',root+rate,%w[3240 1])
+    puts '过  穿积、中平还广、仓高依法、圆囷周方带余积还原'
+  end
+
+  def self.check_qiliang(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    solve = lambda do |fn,values,expected,mode='base'|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 量制或余分有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    solve.call('齐量率',['律吕'],%w[10 5 4 4])
+    bins = solve.call('齐旧四量',['陈氏',1,9,4,4,3],%w[1999 19 9 9])
+    solve.call('升还齐量',['陈氏',bins.first],%w[1 9 4 4 3])
+    grain = solve.call('釜校斛',['九章','米',1000,1],%w[64 5000 81 184 81],'both')
+    solve.call('方容立法',[1000,1]+grain[1,2],%w[1620 1],'both')
+    solve.call('方容推圆',[1000,1,42,1,1576,1],%w[50000 21 8274 125],'both')
+    whole = solve.call('龠分还升',[10,0,4,1,3,5,2],%w[2512 25])
+    solve.call('升下还龠',whole+[2],%w[10 0 4 1 15 25])
+    puts '过  齐旧四量三读、米法试差、方容推圆与龠下原母'
+  end
+
+  def self.check_weisu(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    solve = lambda do |fn,values,expected,mode='both'|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 径分、分锥或程粟有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+      r[:result]['base']
+    end
+    heap = solve.call('补周求委',['依垣内角',8,1,5,1],%w[32 3 5120 27 1280 9 320 9])
+    solve.call('方锥求圆',heap.first(2)+[5,1],heap[2,4])
+    solve.call('程粟',['米'],'1620','base')
+    bins = solve.call('积折斛',['米']+heap.last(2),%w[16000 729],'base')
+    solve.call('委斛',['米','依垣内角',8,1,5,1,1,36],bins)
+    solve.call('斛折积',['米']+bins,heap.last(2),'base')
+    puts '过  依角补周、径有分、方锥求圆、委米折斛与还积'
+  end
+
+  def self.check_liuhui(lu)
+    require_relative '机读'
+    machine = Machine.new(lu)
+    [
+      ['望日',[1,1,2,3,4,3],%w[2 1 2 1 2 1 4 8 4 8]],
+      ['筩求日径',[3,1,4,1,10,1],%w[5 1 0 1 2 0]],
+      ['圆斛相校',[3,2,2,1,1,1,1,1],%w[2000 9]]
+    ].each do |name,values,expected|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 原巧有异 #{values} #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['望日','base',[8,8,12,12,80,1],'后退须多于前退'],
+      ['筩求日径','alt',[3,1,4,1,80,0],'边与母须正'],
+      ['筩求日径','base',[3000000000,1,4000000000,1,80,1],'相乘越界'],
+      ['望日','alt',[1,1,2,3,4000000001,4000000000],'相乘越界'],
+      ['圆斛相校','alt',[1,1,1,1,0,1,1,1],'校量三长须正'],
+      ['圆斛相校','base',[4000000000,1,1,1,4000000000,1,1,1],'逐因相乘越界']
+    ].each do |name,mode,values,why|
+      r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{values} #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  刘徽两表望日、筩求日径、圆斛相校，三次换数与六次停算'
   end
 
   def self.check_cang(lu)
@@ -3251,5 +4956,679 @@ module Suan
     back = machine.answer('fn'=>'逐等还实', 'values'=>[first.dig(:result,'base'),437,[10,10]])
     abort '逐等未能还实。' unless first.dig(:result,'base') == %w[82 3 4 42] && back.dig(:result,'base') == '35983'
     puts '过  机读逐行回单、长整数、坏题续算、同算与逐等还实'
+  end
+
+  def self.check_shiyi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    sample = [3000000000,30,800,4608]
+    [
+      ['连枝立方布商',[511,2],%w[6 79 1 6 72 12 2 432 79]],
+      ['带本约息',[500000000,1,1000,65,100000000],%w[32500000 1 532500000 1 100000000 1 432500000 1]],
+      ['累收库本',[500000000,1000,65,100000000],%w[7 632480751320757 25600000]],
+      ['累收库本',[9,1,1,12],%w[2 12 1]],
+      ['推知籴数',sample,%w[120000 1 25000 1 3600000 1 144 1 115200 1]],
+      ['推知籴数',[27,1,1,8000],%w[18 1 3 2 18 1 12 1 12 1]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    {'base'=>%w[72000000000000000 4608],'alt'=>%w[15625000000000 1]}.each do |mode,expected|
+      r = m.answer('fn'=>'籴价立式','values'=>sample,'mode'=>mode)
+      abort "籴价立式 #{mode} 有异 #{r[:output]}" unless r[:ok] && r[:result][mode]==expected
+    end
+    r = m.answer('fn'=>'推知籴数','values'=>[10000000000000000,1,1,10000],'mode'=>'alt')
+    abort '籴本先消合数有异。' unless r[:ok] && r[:result]['alt']==%w[100000000000 1 100000 1 100000000000 1 1000000 1 1000000 1]
+    [
+      ['累收库本',[10,10,1,1],'月纳不逾首息，不能纳足'],
+      ['推知籴数',[3000000000,30,800,4680],'石价不能以分数尽'],
+      ['连枝立方布商',[7,0],'从隅须正']
+    ].each do |name,values,reason|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'base')
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(reason)
+    end
+    puts '过  连枝立方布商、籴价两式、推知籴数五量、库本七月与三停'
+    loan = '200 4 10 3 88 800 1670 15 52 58 8 24'
+    [
+      ['通分定率',['2970 2130 3056',2,1,4,1470000,1],%w[792 568 815 392000]],
+      ['互借四价',[424000,loan],%w[480 1 250 1 50 1 1500 1]],
+      ['对乘列衰',['775 3 304 1 2470 1 67 1','480 1 250 1 50 1 1500 1'],%w[124000 1 76000 1 123500 1 100500 1 248 152 247 201]],
+      ['均货推本',[424000,loan,'5088 10430 212'],%w[480 1 250 1 50 1 1500 1 124000 1 76000 1 123500 1 100500 1 248 152 247 201 1488 1 912 1 1482 1 1206 1 161665 53 99085 53 1288105 424 1048215 424 62 1 38 1 247 4 201 4]],
+      ['均货推本',[1,'3 1 1 3 1 1 3 1 3 1 0 24','5 7 9'],%w[1 16 1 16 1 16 1 16 1 4 1 4 1 4 1 4 1 1 1 1 5 4 5 4 5 4 5 4 7 4 7 4 7 4 7 4 9 4 9 4 9 4 9 4]],
+      ['推求物价',[1470000,'3500 2200 375 2970 2130 3056 1 4 3200 1500 3750'],%w[300 1 180 1 64 1]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    r = m.answer('fn'=>'通分定率','values'=>['1 2',0,4,4,1,1],'mode'=>'base')
+    abort "通分定率停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('尾分已满一')
+    puts '过  均货四价、三货分还、三次支物与尾分满一'
+  end
+
+  def self.check_xiangdang(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    pairs = [4,7,3,4,5,3,6,5]
+    [
+      ['相当通率',[pairs],%w[7 4 3 5 6]],
+      ['减行同物',[[1,0,4,-3,0,4],[7,4,3,5,6],0],%w[1 1 0 1 12 7 -15 7 0 1 4 7 7 1]],
+      ['相当定价',[[3,5,7,6,4,116],[2,5,3,9,4,112],pairs,0],%w[7 1 4 1 3 1 5 1 6 1]],
+      ['相当定价',[[4,1,8],[1,5,8],[3,4],1],%w[32 19 24 19]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 答异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    r = m.answer('fn'=>'相当定价','values'=>[[3,5,7,6,4,117],[2,5,3,9,4,113],pairs,0],'mode'=>'base')
+    abort "两实同添一钱未拦 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('相当数与两行不合')
+    puts '过  相当通率、减行同物、五谷与雀燕还价，两实同添一钱停'
+  end
+
+  def self.check_huanying(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['中平定行',['减',194,1,15],%w[2910 105 105 2805]],
+      ['还迎试草',[6000,386,26,194,1,15],%w[8520 2805 2520 5325 675 0]],
+      ['还迎试草',[6,4,0,2,0,1],%w[4 2 -2 0 6 0]],
+      ['还迎寻日',[6000,386,26,194,1,2],%w[15 675 280 3000 191 866040 191 279960 191]],
+      ['还迎寻日',[8,5,0,4,2,1],%w[1 7 0 2 1 10 1 6 1]],
+      ['还迎寻日',[29,9,4,5,1,7],%w[3 7 16 76 23 1044 161 290 161]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 定行、去齐或相逢有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['中平定行',['减',4,2,3],'base','减行至试日已不能行'],
+      ['还迎寻日',[9,5,0,4,2,1],'alt','驽马能行的末日仍不足']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  中平定行、还迎试草与寻日，另核未至齐、末日恰足与驽马止步'
+    check_ceyu(lu)
+  end
+end
+
+module Suan
+  def self.check_ceyu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['水面求径',[5,6,3,1],'both',%w[17 3]],
+      ['天池测雨草',[28,12,18,9],'base',%w[216 360 20 1 254016 2286144 762048 3 0]],
+      ['天池测雨',[28,12,18,9],'both',%w[3 1]],
+      ['天池测雨',[4,1,6,1],'both',%w[19 192]],
+      ['圆罂测雨',[21,48,16,32,24],'both',%w[69 2 53248 1323 218 7 94450 1323]],
+      ['圆罂测雨',[3,5,2,7,4],'both',%w[33 7 91 18 3469 2646 8423 1323]],
+      ['圆罂旧草',[21,2,24,8,8,12],'both',%w[73216 42 138 1 192 906444 1 2688 5592268 1 296352 1 1398067 74088]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 面径或实法有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['天池测雨',[4,1,6,7],'base','水逾器深'],
+      ['圆罂测雨',[3,2,2,7,4],'alt','腹径小于端径'],
+      ['圆罂旧草',[21,2,24,8,8,8],'base','旧草须水过腹']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  天池、圆罂旧草与按语，另核口窄、半深有奇、水逾口与水齐腹'
+    check_yanxue(lu)
+  end
+end
+
+module Suan
+  def self.check_yanxue(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['三乘方命分',[7325,1],'both',%w[9 764 2916 486 36 1 3439]],
+      ['三乘方命分',[2930000,400],'both',%w[9 305600 1166400 194400 14400 400 1375600]],
+      ['竹器验雪草',[11,2,4,3],'base',%w[27 2 729 4 11745 4 145 9]],
+      ['竹器验雪',[16,12,17,10],'both',%w[7325 9 764 2916 486 36 1 3439]],
+      ['竹器验雪',[16,12,17,1],'both',%w[293 2 229 128 96 32 4 260]],
+      ['竹器验雪',[8,1,12,7],'both',%w[625 5 0 500 150 20 1 671]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 实隅、方廉或命分有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['三乘方命分',[15,0],'base','隅须正'],
+      ['竹器验雪',[2,2,5,1],'alt','口径须大于底径'],
+      ['竹器验雪',[2,1,5,6],'base','雪逾箩深']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  竹器验雪、三乘方命分与原隅复算，另核零隅、等径和雪逾箩'
+    check_junji(lu)
+  end
+end
+
+module Suan
+  def self.check_junji(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['峻积验雪草',[120,50,4],'base',%w[2500 14400 16900 16 270400 100 2704 25]],
+      ['峻积验雪',[120,50,4],'both',%w[52 5 0]],
+      ['峻积验雪',[12,5,4],'both',%w[52 5 0]],
+      ['峻积验雪',[1200,500,40],'both',%w[104 1 0]],
+      ['峻积验雪',[1,6,2],'both',%w[6 3 1]],
+      ['峻积验雪',[1,2,0],'both',%w[0 1 0]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 实隅、还制或余积有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['峻积验雪',[1,0,1],'alt','边与母须正'],
+      ['峻积验雪',[1,2,-1],'base','木上雪厚为负'],
+      ['峻积验雪草',[4000000000,4000000000,1],'base','相乘越界']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  峻积验雪、墙尺雪寸、三量通分与小弦余积'
+    check_guchi(lu)
+  end
+end
+
+module Suan
+  def self.check_guchi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['投胎布商',[23104,304],'base',%w[366 412 429 100 3 -400 -1200 24304 29600 10 6 3560 21360 2944 4160 1 6 422 2532 412 428]],
+      ['投胎平方',[23104,304],'both',%w[366 412 429]],
+      ['投胎平方',[100,105],'both',%w[105 100 106]],
+      ['投胎平方',[0,133],'both',%w[133 0 134]],
+      ['古池推元',[76],'both',%w[157426 429 157426 429 222634 429]],
+      ['古池推元',[11],'both',%w[478 9 478 9 676 9]],
+      ['古池推元',[760],'both',%w[15775630 4299 15775630 4299 22310110 4299]]
+    ].each do |name,values,mode,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 投实、命分或方斜有异 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['投胎平方',[1,-1],'alt','益方不可负'],
+      ['投胎布商',[-1,0],'base','实不可负'],
+      ['古池推元',[0],'base','隔斜须正']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  投胎布商、古池推元、空位、命分同约与换格'
+    check_kuiri(lu)
+  end
+end
+
+module Suan
+  def self.check_kuiri(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['景差定率',[108225,9100,91314400,11252750],%w[102567150 966440 3554000 9340 6273600]],
+      ['节幂求景',[9100,9340,25,100],%w[106160000 10300 70000]],
+      ['节幂求景',[9100,9340,25,1],%w[106160000 10303 8191]],
+      ['并景取日',[13587,18781,5],'148855000'],
+      ['两景求时',[145608750,148855000,147790000],%w[270520 10 8 17090 1 3]],
+      ['两景求时',[3,27,15],%w[2 0 6 0 1 1]],
+      ['揆日究微',[108225,9100,91314400,11252750,25,109,289,14779,19576,25331],%w[9340 10300 13587 18781 4 145608750 148855000 270520 10 8 17090 5 3 148855000 210147500 61292500]],
+      ['揆日究微',[2000,1000,1000000,0,3,24,440,5500,5500,5600],%w[10000 2000 5000 21000 1 50000000 60000000 833333 4 6 2 2 1 60000000 55062500 -4937500]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 取位、余或换日有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['景差定率',[2,1,100001,0],'base','节率取空'],
+      ['并景取日',[1,2,18],'alt','日在立秋后'],
+      ['两景求时',[0,13,12],'alt','时法舍余后已满十二辰'],
+      ['揆日究微',[2000,1000,1000000,0,3,24,440,21000,21001,21200],'base','目标已及立秋']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  揆日两制、节幂取格、并景、时余、换日与异号之较'
+    check_jidi(lu)
+  end
+end
+
+module Suan
+  def self.check_jidi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['积步给户',[1439,2,240,1],%w[1439 480 2 0 479 2]],
+      ['积步给户',[1440,2,240,1],%w[3 1 3 0 0 1]],
+      ['积步给户',[3598800,1,240,15],%w[14995 1 999 10 0 1]],
+      ['沙洲分积',[1920,3600,2500,1820],%w[3456000 1 16646400 1428000 1 0]],
+      ['沙洲分积',[3,4,5,5],%w[6 1 25 43 4 26]],
+      ['计地容民',[1920,3600,2500,1820,240,15],%w[4884000 1 20350 1 1356 10 0 1]],
+      ['计地容民',[1920,3600,2500,1820,120,15],%w[4884000 1 40700 1 2713 5 0 1]],
+      ['计地容民',[3,4,4,3,5,2],%w[12 1 12 5 1 0 2 1]]
+    ].each do |name,values,expected|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>'both')
+      abort "#{name} 分积、开方、容户或余地有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['积步给户',[1,1,0,1],'alt','亩法须正'],
+      ['沙洲分积',[3,4,3,2],'base','三幂不成田'],
+      ['计地容民',[3,4,5,5,240,15],'alt','斜积未开尽，余积见沙洲分积']
+    ].each do |name,values,mode,why|
+      r = m.answer('fn'=>name,'values'=>values,'mode'=>mode)
+      abort "#{name} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  沙洲分积、加寄、两种亩法与容户留余'
+    check_qinshan(lu)
+  end
+
+  def self.check_qinshan(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    q = [230,50,8200,309,313]
+    [
+      ['寸实还步',[462213360,920,50,360],'both',%w[27 328 67 575]],
+      ['寸实还步',[641963,1,50,360],'both',%w[35 239 13 50]],
+      ['寸实还步',[641963,1,60,300],'both',%w[35 199 23 60]],
+      ['望山实法',q,'base',%w[1476720 4 462213360 920 720]],
+      ['望山依草',q,'both',%w[369180 1 11555334 23]],
+      ['望山高远',q,'both',%w[369180 1 369230 1 633450 1 641650 1 641963 1]],
+      ['望山高远',[11,4,13,2,7],'both',%w[126 5 146 5 26 5 91 5 126 5]],
+      ['望山依草',[11,4,13,2,7],'both',%w[126 5 882 55]]
+    ].each do |fn,values,mode,expected|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 高、远或里步不合 #{r[:output]}" unless r[:ok] && (mode=='base' || r[:same]) && r[:result]['base']==expected
+    end
+    [
+      ['寸实还步',[1,1,0,360],'base','每步寸数须正'],
+      ['望山依草',[5,5,10,2,3],'alt','木须高于目'],
+      ['望山高远',[6,5,10,2,2],'base','后退须多于前退']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因不合 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  秦氏望山，两远法、五长与两种里步'
+    check_xuanji(lu)
+  end
+
+  def self.check_xuanji(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    row = %w[103000 1 114500 1 91500 1 11500 1 11500 1 23000 1 69000 1]
+    [
+      ['南北过不及',[207,229,183,2,1000],%w[103500 1 114500 1 91500 1 11000 1 12000 1]],
+      ['璇玑四游',[46,206,229,183,2,1000],row],
+      ['璇玑四游',[230,1030,1145,915,10,1000],row],
+      ['璇玑四游',[2,2,3,1,6,1],%w[1 3 1 2 1 6 1 6 1 6 1 3 1 1]]
+    ].each do |fn,values,expected|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>'both')
+      abort "#{fn} 里数或子母有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==expected
+    end
+    [
+      ['南北过不及',[2,2,1,1,1],'base','北游须过枢'],
+      ['璇玑四游',[46,207,229,183,2,1000],'alt','枢不在中折处'],
+      ['璇玑四游',[45,206,229,183,2,1000],'base','东西与南北两径不合']
+    ].each do |fn,values,mode,why|
+      r = m.answer('fn'=>fn,'values'=>values,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  璇玑四游，两格、移枢、异径与分里'
+    check_zhoudu(lu)
+    check_riguang(lu)
+  end
+  def self.check_zhoudu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    methods = m.list('法')[:items].select { |i| i[:file]=='周天历度法' }
+    abort '周天历度法漏列。' unless methods.map { |i| i[:fn] }.sort == %w[位径定度 游仪量宿].sort
+    [
+      ['位径定度',[12175,100],%w[1461 4 1461 16]],
+      ['游仪量宿',[487,4,32],%w[1461 4 1461 16 8 1]],
+      ['游仪量宿',[5,6,14],%w[5 2 5 8 7 3]],
+      ['日道三径',[103000,16000,135000],%w[238000 714000 357000 1071000 476000 1428000]],
+      ['日道三径',[1,0,1],%w[2 6 3 9 4 12]]
+    ].each do |fn,v,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>'both')
+      abort "#{fn} 周径或度数有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==want
+    end
+    [
+      ['游仪量宿',[5,6,15],'alt','所至须不满一周'],
+      ['日道三径',[1,2,2],'base','冬至去周须远于夏至']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  周天历度与日道三径，周尺、方度、宿度及内中外三衡'
+  end
+
+  def self.check_jingyue(machine,take)
+    year = take.call('积岁求日',[365,3,366,1],'both',%w[1461 4])
+    months = take.call('积周求月',[76,1016],'both',%w[940 254 19 235 19])
+    take.call('积周求经月',[76,1016]+year,'both',months+%w[27759 940])
+    take.call('积周求经月',[152,2032,2922,8],'both',%w[1880 254 19 235 19 27759 940])
+    short = take.call('积岁求日',[2,2,3,1],'both',%w[7 3])
+    part = take.call('积周求经月',[5,17]+short,'both',%w[12 17 5 12 5 35 36])
+    [['积岁求日',[2,0,3,0],'两种岁数不可俱零'],['积周求月',[3,3],'月周须多于日周'],
+     ['积周求经月',[5,17,7,0],'周天母须正']].each do |fn,values,why|
+      r = machine.answer('fn'=>fn,'values'=>values,'mode'=>'alt')
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?("月后天术：#{why}")
+    end
+    take.call('月后天',[part[3],part[4],1],'base',%w[3 2 5])
+  end
+
+  def self.check_riguang(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    methods = m.list('古术')[:items].select { |i| i[:file]=='日光相及术' }
+    abort '日光相及术漏列。' unless methods.map { |i| i[:fn] }.sort == %w[日光相及 从周所望].sort
+    take = lambda do |fn,v,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>'both')
+      abort "#{fn} 所及里数有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==want
+      r[:result]['base']
+    end
+    d = take.call('日道三径',[103000,16000,135000],%w[238000 714000 357000 1071000 476000 1428000])
+    s = take.call('日光相及',[d[0],167000],%w[48000 1 96000])
+    w = take.call('日光相及',[d[4],167000],%w[-71000 1 -142000])
+    e = take.call('日光相及',[d[2],167000],%w[-11500 1 -23000])
+    take.call('从周所望',[103000,16000,135000,167000],%w[64000 32000 48000 16000 151000]+[s[0],'-7000',w[0],s[2],w[2],e[2]])
+    take.call('日光相及',[5,2],%w[-1 2 -1])
+    take.call('从周所望',[1,0,1,1],%w[0 0 0 0 1 0 -1 -1 0 -2 -1])
+    [
+      ['日光相及',[0,1],'base','日光相及术：日道径须正'],
+      ['从周所望',[1,2,2,1],'alt','衡度术：冬至去周须远于夏至']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  日光相及，三径、从周所望、半里与二分'
+  end
+
+  def self.check_hegai(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    got = m.list('古术')[:items].select { |i| i[:file]=='合盖术' }
+    abort '合盖术漏列。' unless got.map { |i| i[:fn] }.sort == %w[横断四棋 八棋合盖 合盖求丸].sort
+    take = lambda do |fn,v,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>'both')
+      abort "#{fn} 断面、积或所占之率有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==want
+      r[:result]['base']
+    end
+    take.call('横断四棋',[10,6],%w[64 36])
+    take.call('横断四棋',[5,5],%w[0 25])
+    take.call('八棋合盖',[1,2],%w[1 24 1 12 1 1 2 3])
+    [[4,3,%w[2 3 1 2 4 1]],[14,11,%w[2 3 11 21 88 21]]].each do |p,q,want|
+      row = take.call('合盖求丸',[1,1,p,q],want)
+      take.call('开立圆',row.last(2)+[row[3],row[2]],%w[2 1 0])
+    end
+    [
+      ['横断四棋',[5,6],'base','合盖术：余高过棱'],
+      ['八棋合盖',[1,0],'alt','方堢壔术：尺度母须正'],
+      ['合盖求丸',[1,1,3,4],'alt','合盖术：圆幂率须小于方幂率']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  横断内外、八棋合盖、疏密两丸各还二寸径'
+    check_wantian(lu)
+  end
+
+  def self.check_wantian(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    set = m.list('古术')[:items].select { |i| i[:file]=='宛田术' }
+    abort '宛田注漏列。' unless set.map { |i| i[:fn] }.sort == %w[宛田 正面邪 方锥见幂 圆锥见幂].sort
+    take = lambda do |fn,v,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>'both')
+      abort "#{fn} 斜高、余积或锥面有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==want
+      r[:result]['base']
+    end
+    slant = take.call('正面邪',[6,1,4,1],%w[5 1 0])
+    sq = take.call('方锥见幂',[6,1,4,1],slant+%w[60 1 0])
+    round = take.call('圆锥见幂',[6,1,4,1,4,3],sq+%w[45 1 0])
+    take.call('宛田',[18,1,slant[0].to_i*2,1],round[6,2])
+    take.call('圆锥见幂',[2,1,1,1,4,3],%w[1 1 1 5 1 7 4 1 2])
+    take.call('方锥见幂',[5,7,3,2],%w[21 14 25 107 49 201])
+    [
+      ['正面邪',[6,1,0,1],'base','句股术：边与母须正'],
+      ['圆锥见幂',[6,1,4,1,3,4],'alt','合盖术：圆幂率须小于方幂率'],
+      ['宛田',[6000000000,1,2000000000,1],'base','正负术：相乘越界']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  宛田正面邪、方圆两锥见幂、过顶全径与余积'
+    check_sumi(lu)
+  end
+
+  def self.check_sumi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    fs = m.list('法')[:items].select { |i| i[:file]=='粟米之法' }
+    abort '粟米之法漏列。' unless fs.map { |i| i[:fn] }.sort == %w[粟米取率 粟米约率 粟米约率草 粟米互求].sort
+    names = %w[粟 糲米 粺米 糳米 御米 小䵂 大䵂 糲飯 粺飯 糳飯 御飯 菽 荅 麻 麥 稻 䜴 飱 熟菽 糵]
+    fs.each do |f|
+      fields = f[:fields].select { |k| k[:kind]=='choice' }
+      abort '粟米二十物有异。' unless fields.size==(f[:fn]=='粟米取率' ? 1 : 2) &&
+        fields.all? { |k| k[:choices].sort==names.sort }
+    end
+    [
+      ['粟米取率',['小䵂'],'base',%w[6 27 2]],
+      ['粟米取率',['荅'],'base',%w[13 45 1]],
+      ['粟米约率草',['菽','熟菽'],'base',%w[45 1 207 2 2 90 207 9 23 10]],
+      ['粟米约率',['糳米','粟'],'both',%w[25 12]],
+      ['粟米约率',['熟菽','小䵂'],'both',%w[3 23]],
+      ['粟米互求',[91,3,'糳米','粟'],'both',%w[2275 36]],
+      ['粟米互求',[79,1,'粟','御米'],'both',%w[1659 50]],
+      ['粟米互求',[5000000000000000000,3000000000000000000,'粟','糲米'],'alt',%w[1 1]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 不合 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    [
+      [[1,0,'粟','糲米'],'alt','用徒术：母须正'],
+      [[3074457345618258603,1,'粟','糲米'],'base','方堢壔术：逐因相乘越界']
+    ].each do |v,mode,why|
+      r = m.answer('fn'=>'粟米互求','values'=>v,'mode'=>mode)
+      abort "粟米停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    r = m.answer('fn'=>'粟米取率','values'=>['米'],'mode'=>'base')
+    abort '米未辨物名。' unless r[:status]=='invalid'
+    puts '过  粟米二十物、率中之半与分升、十二与十三、两处停因'
+    check_dianben(lu)
+  end
+
+  def self.check_dianben(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    fs = m.list('推求典本术')[:items].select { |i| i[:file]=='推求典本术' }
+    abort '推求典本入口有异。' unless fs.map { |i| i[:fn] }.sort == %w[乘本实法 约息实法 按日求息 推求典本草 推求典本].sort
+    [
+      ['乘本实法',[1000,30,30,750,9],'base',%w[202500 30000]],
+      ['约息实法',[1000,20,30,750,9],'base',%w[13500 3000]],
+      ['按日求息',[1000,30,30,750,1,9],'both',%w[27 4]],
+      ['按日求息',[18,7,29,1,2,3],'both',%w[7 348]],
+      ['推求典本草',[23,2,6,1,4,3],'base',%w[24 3 27 552 54 10 12]],
+      ['推求典本',[160832,1,1000,22,30,464],'both',%w[120000 1]],
+      ['推求典本',[160832,1,1000,22,29,464],'both',%w[20104000 169]],
+      ['推求典本',[1001,1,4000000000,4000000000,4000000000,4000000000],'alt',%w[1001 2]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    [
+      ['按日求息',[1000,22,0,35,1,4],'both','卷三率：每月日数须正'],
+      ['推求典本',[1,1,4611686018427387904,4611686018427387904,1,1],'base','均输术：相并越界'],
+      ['推求典本',[1,0,1000,22,30,464],'alt','卷三率：钱母须正']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  卷三乘本约息、秦书典本、换月日、原法余实与三处停因'
+    check_lianran(lu)
+  end
+
+  def self.check_lianran(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    fs = m.list('练染术')[:items].select { |i| i[:file]=='练染术' }
+    abort '练染入口有异。' unless fs.map { |i| i[:fn] }.sort == %w[折出率 练染草 练染 还本丝].sort
+    [
+      ['折出率',[16,4,384,12],'base',%w[16 12 384 396]],
+      ['练染草',[6332,7,16,5,16,3],'base',%w[11 19 1323388 1792 738 892]],
+      ['练染',[6332,7,16,5,16,3],'both',%w[330847 448]],
+      ['练染',[7,3,5,1,7,2],'both',%w[12 5]],
+      ['还本丝',[1,1,16,4,384,12],'both',%w[128 99]],
+      ['还本丝',[12,5,5,1,7,2],'both',%w[7 3]],
+      ['练染',[15,7,8,8,1,0],'both',%w[0 1]],
+      ['练染',[3,2,2,1,4611686018427387904,4611686018427387904],'alt',%w[3 2]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 练染数异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    [
+      ['练染草',[1,1,16,5,0,3],'base','损益术：本率须正'],
+      ['练染',[1,1,16,17,384,12],'both','损益术：所损超过本率'],
+      ['还本丝',[0,1,8,8,1,0],'alt','练染术：折尽不能还本']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  练染实法、两铢分率、换数还本、折尽及三处停因'
+    check_juanzhi(lu)
+  end
+
+  def self.check_juanzhi(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    fs = m.list('绢直术')[:items].select { |i| i[:file]=='绢直术' }
+    abort '绢直入口有异。' unless fs.map { |i| i[:fn] }.sort == %w[扣直求余 裨钱求绢草 裨钱求绢 过限求直草 过限求直].sort
+    [
+      ['扣直求余',[2,12,10,1],'both',%w[4 5]],
+      ['扣直求余',[30,16,24,40],'both',%w[10 3]],
+      ['裨钱求绢草',[24,40,16,30,50,1000],'base',%w[640 24 10 3 10000 150 66 100]],
+      ['裨钱求绢',[24,40,16,30,50,1000],'both',%w[200 3]],
+      ['裨钱求绢',[24,40,16,30,5000,1000],'both',%w[2 3]],
+      ['过限求直草',[3,3,7,2,40,300],'base',%w[63 1 17 1 12000 17 705 15]],
+      ['过限求直',[3,3,7,2,40,300],'both',%w[12000 17]],
+      ['过限求直',[3,3,7,2,48,300],'both',%w[4800 11]],
+      ['过限求直',[3,30,7,2,400,300],'both',%w[12000 17]],
+      ['过限求直',[2,4000000000,1,3,4000000000,4000000000],'alt',%w[4000000000 1]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 绢直有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    [
+      ['扣直求余',[2,2,0,1],'both','绢直术：有率须正'],
+      ['裨钱求绢',[24,40,16,30,0,1000],'base','绢直术：折余的钱须正'],
+      ['过限求直',[3,3,9,2,40,300],'alt','盈金术：实取须多于应取']
+    ].each do |fn,v,mode,why|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 停因有异 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?(why)
+    end
+    puts '过  扣直求余、五十与五千、过限分钱、换匹尺与三处停因'
+    check_banqing(lu)
+  end
+
+  def self.check_banqing(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['半轻列草',[7,9,7,1],'base',%w[63 7 2 441 2 14 18]],
+      ['半轻求重',[7,9,7,1],'both',%w[63 4 49 4]],
+      ['半轻求重',[12,15,23,2],'both',%w[115 4 23 1]],
+      ['半轻求重',[70000000000000000,90000000000000000,168,1],'alt',%w[378 1 294 1]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 半轻有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    r = m.answer('fn'=>'半轻求重','values'=>[9,7,7,1],'mode'=>'both')
+    abort "方数颠倒应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('金银术：银枚须多于金枚')
+    puts '过  张书半轻、共实两法、单边与盘差、玉鉴倍方和方数颠倒'
+    check_chapin(lu)
+  end
+
+  def self.check_chapin(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['差品草',[192,588,72],'base',%w[396 792 864 72 12 0]],
+      ['差品草',[1,4,4],'base',%w[3 6 10 4 2 2]],
+      ['差品求数',[3,100,1],'both','195'],
+      ['差品求数',[192,588,72],'both','12'],
+      ['差品求数',[16,49,6],'both','12'],
+      ['差品求数',[1,4611686018427387905,4611686018427387904],'alt','3']
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 差品有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    r = m.answer('fn'=>'差品求数','values'=>[1,4,4],'mode'=>'alt')
+    abort "不整应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('差品术：余不尽，人数或户数不整')
+    puts '过  差品转多、出银、换制、原余和非整停因'
+    check_chase(lu)
+  end
+
+  def self.check_chase(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['两刻相减',[1,7,2,5],'base',%w[5 14 9 35]],
+      ['相及求日行',[45,1,1,7,2,5],'both',%w[175 1 225 2]],
+      ['相及求先行',[50,70,175,2],'both',%w[25 1]],
+      ['异发列草',[5,8,2,6,4,6],'base',%w[12 24 12 36 60 480 108 4 48]],
+      ['异发相及',[70,90,1,5,2,3],'both',%w[49 30 147 1]],
+      ['递折列衰',[64,1,2,7],'base',%w[64 32 16 8 4 2 1]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 迟疾有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result]['base']==want
+    end
+    r = m.answer('fn'=>'异发相及','values'=>[70,90,1,5,2,10],'mode'=>'alt')
+    abort "同时发应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('追及术：晚刻须后于早刻')
+    puts '过  张书迟疾、两刻、原余、越日、同刻停因与转迟列衰'
+    check_yizhu(lu)
+  end
+
+  def self.check_yizhu(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['已筑上广',[10,30,40,15],%w[45 2]],
+      ['已筑求高',[20,60,200,36],%w[120 1]],
+      ['方锥斩高',[6,20,30],%w[9 1]],
+      ['方亭接高',[10,30,25],%w[25 2]],
+      ['已筑上广',[3,3,4,2],%w[3 1]]
+    ].each do |fn,v,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>'both')
+      abort "#{fn} 已筑有异 #{r[:output]}" unless r[:ok] && r[:same] && r[:result]['base']==want
+    end
+    r = m.answer('fn'=>'已筑求高','values'=>[3,3,4,3],'mode'=>'alt')
+    abort "等广求高应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('已筑术：等广不能定高')
+    puts '过  张书城墙求广求高、锥亭斩接与等广两问'
+    check_danlei(lu)
+  end
+
+  def self.check_danlei(lu)
+    require_relative '机读'
+    m = Machine.new(lu)
+    [
+      ['单垒草',[400,200,5,11,2],'base',%w[405 1620 324000 22 14727 6]],
+      ['四面单垒',[400,200,5,11,2],'both',%w[162000 11]],
+      ['四面单垒',[5,7,5,1,3],'both',%w[280 3]],
+      ['四面单垒',[4000000000000000000,2,1,4000000000000000001,2],'alt',%w[4 1]]
+    ].each do |fn,v,mode,want|
+      r = m.answer('fn'=>fn,'values'=>v,'mode'=>mode)
+      abort "#{fn} 单垒有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) &&
+        r[:result][mode=='alt' ? 'alt' : 'base']==want
+    end
+    r = m.answer('fn'=>'四面单垒','values'=>[5,7,1,5,0],'mode'=>'base')
+    abort "零厚应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('均输术：取衰之量须正')
+    puts '过  单垒增方、中周、实法商余、换长广、大周与零厚'
   end
 end
