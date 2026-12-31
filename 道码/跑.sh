@@ -1190,8 +1190,9 @@ fi
 # 答卷回到这里才与原应比对。目录分开只为隔开输入，不限制宿主文件权限。
 jin_exam() {
     local room="$work/闭卷" src name rc key
-    mkdir -p "$room/术" "$room/验用"
-    for src in 术/{今有术,其率术,合分术,均输术,损益术,方堢壔术,约分术,衰分术}.dao \
+    mkdir -p "$room/术/九章" "$room/验用"
+    for src in 术/{今有术,其率术,合分术,均输术,损益术,方堢壔术,正负术,约分术,衰分术}.dao \
+               术/九章/{商余,有号}.dao \
                验用/{丝帛,互核,五曹读数,少广,市物,损益还量,斗升,正脚还辞,还制,金曹闭卷,金曹题面}.dao; do
         cp "$src" "$room/$src"
     done

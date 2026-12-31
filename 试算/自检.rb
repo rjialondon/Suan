@@ -386,8 +386,8 @@ module Suan
       [full,[[1,3,2]],'base','子母不成对'],
       [short,[[1,0,2,3]],'base','母为零'],
       [split,[[1,2]],'alt','不足两分'],
-      [split,big,'base','整数乘溢出'],
-      [split,large,'base','整数加溢出'],
+      [split,big,'base','正负术：相乘越界'],
+      [split,large,'base','正负术：相并越界'],
       [split,[[1,4000000000000000000,1,3999999999999999999]],'alt','正负术：相乘越界'],
       [merge,[8,[1,0]],'base','通全之母为零'],
       [share,[8,[1,3],1,-1,1],'base','人份为零'],
@@ -834,7 +834,7 @@ module Suan
       abort "#{name} 取同或并齐有异 #{r[:output]}" unless r[:ok] && (mode!='both' || r[:same]) && r[:result][k]==expected
     end
     [
-      ['依数令同',big,'base','整数乘溢出'],
+      ['依数令同',big,'base','正负术：相乘越界'],
       ['各渠日满',[[1,3,0,1]],'alt','同齐术：率的子母须正']
     ].each do |name,values,mode,why|
       r = machine.answer('fn'=>name,'values'=>values,'mode'=>mode)
@@ -2118,7 +2118,7 @@ module Suan
     solve.call('依衰禀粟',[2,1,1,2],'both',[%w[3 4],%w[6 7 8 7],%w[18 35 36 35]])
     [
       ['齐粟同米',[0,rates],'base','衰分术：衰非正'],
-      ['径求等米',big,'base','整数乘溢出'],
+      ['径求等米',big,'base','正负术：相乘越界'],
       ['径求等米',[7,0,50,rates],'alt','衰分术：母非正'],
       ['反费乘户',[[8,7],[20,1,35]],'base','均赋术：每县须有一对费数'],
       ['反费乘户',[[8,7],[20,1,35,0]],'alt','均输术：取衰之量须正'],
@@ -4080,7 +4080,7 @@ module Suan
       [gold,[30,0],'alt','单边厚须正'],
       [gold,[30,6],'base','上下厚超过外径'],
       [gold,[30,6],'alt','上下厚超过外径'],
-      [gold,[200000003,1],'base','整数乘溢出'],
+      [gold,[200000003,1],'base','正负术：相乘越界'],
       [form,[7,36,1],'base','问次限八至十三'],
       [form,[8,1,0],'base','积母须正'],
       [back,[9,1,1],'base','未成正底或正周'],
@@ -4951,7 +4951,7 @@ module Suan
       rows[0].dig('result','base') == %w[9007199254740993 2] && rows[0]['code'].include?('9007199254740993 2') &&
       !rows[1].key?('result') && rows[1]['output'].include?('母为零') &&
       rows.last['same'] && rows.last['result'] == {'base'=>%w[9 14], 'alt'=>%w[9 14]}
-
+    check_levels(machine)
     first = machine.answer('fn'=>'逐等商余', 'values'=>[35983,437,[10,10]])
     back = machine.answer('fn'=>'逐等还实', 'values'=>[first.dig(:result,'base'),437,[10,10]])
     abort '逐等未能还实。' unless first.dig(:result,'base') == %w[82 3 4 42] && back.dig(:result,'base') == '35983'
@@ -5630,5 +5630,31 @@ module Suan
     r = m.answer('fn'=>'四面单垒','values'=>[5,7,1,5,0],'mode'=>'base')
     abort "零厚应停 #{r[:output]}" unless r[:status]=='stopped' && r[:output].include?('均输术：取衰之量须正')
     puts '过  单垒增方、中周、实法商余、换长广、大周与零厚'
+  end
+
+  def self.check_levels(machine)
+    # 单等、进列长至二百五十六。按整量除二先定各位，实答原列再交逆法。
+    take = lambda do |name,values,want|
+      r = machine.answer('fn'=>name, 'values'=>values)
+      abort "#{name} 逐等回传有异。#{r[:error]}" unless r.dig(:result,'base') == want
+      r.dig(:result,'base')
+    end
+    [0,256].each do |n|
+      rates = [2]*n
+      amount = n.zero? ? ['5'] : ['0']*(n-2)+%w[1 0 1]
+      digits = take.call('逐等拆末',['5',rates],amount)
+      take.call('逐等通末',[digits,rates],'5')
+      plain = take.call('逐等商余',[5,2,rates],%w[2 1]+['0']*n)
+      take.call('逐等还实',[plain,2,rates],'5')
+      expected = n.zero? ? %w[2 1] : ['0']*(n-1)+%w[1 0 1]
+      parts = take.call('逐等纳分',[digits,2,rates],expected)
+      take.call('逐等还列',[parts,2,rates],amount)
+    end
+    [['合分',[[]]],['逐等通末',[[],[]]],['逐等拆末',[1,[2]*257]],
+     ['逐等通末',[[0]*258,[2]*256]],['逐等还实',[[0]*259,1,[2]*256]],
+     ['合分',[[1]*258]],['逐等拆末',[1,'']]].each do |name,values|
+      abort "#{name} 误收空列或长列。" unless machine.answer('fn'=>name,'values'=>values)[:status] == 'invalid'
+    end
+    puts '过  单等与二百五十六级逐等互递、空列和长列分栏核验'
   end
 end

@@ -61,7 +61,7 @@ module Suan
       fields.zip(values).map do |f,v|
         next scalar(v) unless v.is_a?(Array)
         case f[:kind]
-        when 'list' then row(v)
+        when 'list' then v.empty? && f[:allow_empty] ? '[]' : row(v)
         when 'matrix' then v.map { |r| row(r) }.join("\n")
         else raise InputError, "#{f[:title]} 不收数组。"
         end

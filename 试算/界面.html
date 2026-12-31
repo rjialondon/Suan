@@ -356,6 +356,7 @@ function choose(item){
   });
   let hint='填整数，分数分填子、母';
   if(item.fields.some(f=>f.kind==='list'))hint='各项以空格或逗号分开';
+  if(item.fields.some(f=>f.allow_empty))hint='各项以空格或逗号分开。只算一等，进率列填 []。最多给 256 道进率';
   if(item.fn==='分和求边')hint='每行填句和子、母、股和子、母、实步，以空格分开。减项的子写负数';
   if(item.fields.some(f=>f.title==='诸分'))hint='分子、分母成对填，用空格分开';
   if(item.fields.some(f=>f.kind==='matrix'))hint='每行一式，末项为实，列间空格';

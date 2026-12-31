@@ -81,6 +81,12 @@ module Suan
         raise "选字有异" unless choices.all? { |w| /\A\p{Han}+\z/.match?(w) }
         { title: title, kind: kind, choices: choices, sample: choices.first || raw.delete('[]').gsub('; ', "\n") }
       end
+      # 只有进率列可空。每加一级多一个量，分列还须带末余。
+      if %w[逐等通末 逐等拆末 逐等商余 逐等还实 逐等纳分 逐等还列].include?(fn)
+        fields.last[:allow_empty] = true
+        fields.first[:max_items] = 257 if %w[逐等通末 逐等纳分].include?(fn)
+        fields.first[:max_items] = 258 if %w[逐等还实 逐等还列].include?(fn)
+      end
       {id: id, file: file, fn: fn, category: kind_name, folder: folder, fields: fields, returns: returns,
        entry: section || file+'.dao', alt: methods[fn+'先约'] == signature, meaning: meta['义'], limits: meta['停'],
        book: meta['出处'], rule: meta['原文'] || meta['命题'], units: meta['原制']}.merge(nameset)
@@ -98,10 +104,10 @@ module Suan
     s
   end
 
-  def row(s, label)
+  def row(s, label, limit = 256)
     raise InputError, "#{label}须用空格或逗号分开整数，不能缺项。" unless /\A-?[0-9]+(?:(?:[ \t]*[,，][ \t]*|[ \t]+)-?[0-9]+)*\z/.match?(s)
     parts = s.split(/[ \t,，]+/)
-    raise InputError, "#{label}每行至多 256 项。" if parts.size > 256
+    raise InputError, "#{label}每行至多 #{limit} 项。" if parts.size > limit
     parts.map { |p| integer(p,label) }.join(' ')
   end
 
@@ -126,7 +132,11 @@ module Suan
         raise InputError, "请重新选择#{label}。" unless field[:choices].include?(s)
         %Q("#{s}")
       when 'list'
-        code << %Q(小畜 "#{name}" #{row(s,label)})
+        if field[:allow_empty] && s == '[]'
+          code << %Q(小畜 "#{name}")
+        else
+          code << %Q(小畜 "#{name}" #{row(s,label,field.fetch(:max_items,256))})
+        end
         name
       when 'matrix'
         lines = s.split(/\r?\n|[;；]/,-1)
